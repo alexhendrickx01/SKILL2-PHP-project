@@ -2,9 +2,9 @@
 
 ## Project information:
 
-- **Team**: XXX-Y
-- **Client**: ......
-- **Subject**: ......
+- **Team**: MCL-B
+- **Client**: Michael Cloots
+- **Subject**: Ping pong club
 
 ## Team members:
 
