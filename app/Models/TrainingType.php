@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class TrainingsType extends Model
+class TrainingType extends Model
 {
     //
 }

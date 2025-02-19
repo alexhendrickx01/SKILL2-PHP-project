@@ -6,7 +6,7 @@ use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
-class TrainingsTypeSeeder extends Seeder
+class TrainingTypeSeeder extends Seeder
 {
     /**
      * Run the database seeds.
@@ -15,9 +15,10 @@ class TrainingsTypeSeeder extends Seeder
     {
         DB::table('trainings_types')->insert(
             [
-                ['naam' => 'geleide training'],
-                ['naam' => 'vrije training']
+                ['name' => 'geleide training'],
+                ['name' => 'vrije training']
             ]
         );
     }
+
 }

@@ -11,9 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('trainings_dags', function (Blueprint $table) {
+        Schema::create('training_days', function (Blueprint $table) {
             $table->id();
-            $table->date('datum')->unique();
+            $table->date('date')->unique();
             $table->timestamps();
         });
     }
@@ -23,6 +23,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('trainings_dags');
+        Schema::dropIfExists('training_days');
     }
 };

@@ -21,10 +21,10 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $this->call([
-            TrainingsTypeSeeder::class,
-            TrainingsDagSeeder::class,
+            TrainingTypeSeeder::class,
+            TrainingDaySeeder::class,
             TrainingSeeder::class,
-            TrainingAanwezigheidSeeder::class
+            TrainingAttendanceSeeder::class,
         ]);
     }
 }
