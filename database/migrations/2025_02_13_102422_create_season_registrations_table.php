@@ -15,7 +15,7 @@ return new class extends Migration
             // Define foreign keys
             $table->foreign('user_id')->references('id')->on('users');
             $table->foreign('season_id')->references('id')->on('seasons');
-            $table->integer('ranking_id')->nullable(); // some users don't have a ranking assigned to them
+            $table->integer('ranking_id')->nullable(); // some users don't have a rank assigned to them
             $table->foreign('ranking_id')->references('id')->on('rankings')->onDelete('set null');
             $table->foreign('seasonType_id')->references('id')->on('season_types')->onDelete('restrict');
             // Set combined primary key
