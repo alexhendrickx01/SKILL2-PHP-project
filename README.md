@@ -4,18 +4,18 @@
 
 - **Team**: MCL-B
 - **Client**: Michael Cloots
-- **Subject**: Ping pong club
+- **Subject**: Tafeltennisclub Westel - LK060
 
 ## Team members:
 
-| Role          | Name  | Email  | Github Username   |
-|:--------------|:------|:-------|:------------------|
-| Scrum Master  | ....  | ....   | ....              |
-| Document lead | ....  | ....   | ....              |
-| Member        | ....  | ....   | ....              |
-| Member        | ....  | ....   | ....              |
-| Member        | ....  | ....   | ....              |
-| Member        | ....  | ....   | ....              |
+| Role          | Name                | Email                          | Github Username |
+|:--------------|:--------------------|:-------------------------------|:----------------|
+| Scrum Master  | Senne Fabri         | r0987051@student.thomasmore.be | r0987051        |
+| Document lead | Youssouf Nait Salah | r1011105@student.thomasmore.be | Star00F         |
+| Member        | Alex Hendrickx      | r0892196@student.thomasmore.be | alexhendrickx01 |
+| Member        | Brent Paessens      | r0888481@student.thomasmore.be | BrentPaessens   |
+| Member        | Asan Yousoupov      | r0915550@student.thomasmore.be | Asyche          |
+| Member        | Ömer Ziya Ünlü      | r0983508@student.thomasmore.be | OmerUnlu2005    |
 
 ## Hosting: 
 - [https://myDomain.be](https://myDomain.be)

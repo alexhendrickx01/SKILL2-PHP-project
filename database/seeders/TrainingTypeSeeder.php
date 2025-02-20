@@ -13,7 +13,7 @@ class TrainingTypeSeeder extends Seeder
      */
     public function run(): void
     {
-        DB::table('trainings_types')->insert(
+        DB::table('training_types')->insert(
             [
                 ['name' => 'geleide training'],
                 ['name' => 'vrije training']
