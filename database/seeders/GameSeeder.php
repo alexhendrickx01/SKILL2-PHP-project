@@ -15,35 +15,35 @@ class GameSeeder extends Seeder
     {
         DB::table('games')->insert([
             [
-                'game_id' => 1,
+                'id' => 1,
                 'selection_id' => 1,
                 'away_score' => 3,
                 'home_score' => 6,
                 'order' => 2,
                 'opponent_person_id' => 1,
             ],[
-                'game_id' => 2,
+                'id' => 2,
                 'selection_id' => 2,
                 'away_score' => 8,
                 'home_score' => 2,
                 'order' => 3,
                 'opponent_person_id' => 2,
             ],[
-                'game_id' => 3,
+                'id' => 3,
                 'selection_id' => 3,
                 'away_score' => 10,
                 'home_score' => 4,
                 'order' => 1,
                 'opponent_person_id' => 3,
             ],[
-                'game_id' => 4,
+                'id' => 4,
                 'selection_id' => 4,
                 'away_score' => 8,
                 'home_score' => 4,
                 'order' => 6,
                 'opponent_person_id' => 4,
             ],[
-                'game_id' => 5,
+                'id' => 5,
                 'selection_id' => 5,
                 'away_score' => 12,
                 'home_score' => 16,

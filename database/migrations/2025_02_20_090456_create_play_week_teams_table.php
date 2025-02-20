@@ -12,11 +12,14 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('play_week_teams', function (Blueprint $table) {
-            $table->primary(['team_id', 'play_week_id']);
+            $table->foreignId('team_id')->constrained('teams');
+            $table->foreignId('play_week_id')->constrained('play_weeks');
             $table->date('play_day');
             $table->time('play_hour');
             $table->boolean('home')->default(true);
+            $table->foreignId('opponent_id');
             $table->timestamps();
+            $table->primary(['team_id', 'play_week_id']);
         });
     }
 

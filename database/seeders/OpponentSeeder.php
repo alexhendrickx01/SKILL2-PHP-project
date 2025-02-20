@@ -15,43 +15,43 @@ class OpponentSeeder extends Seeder
     {
         DB::table('opponents')->insert([
             [
-                'opponent_id' => 1,
+                'id' => 1,
                 'name' => 'Geel A',
             ],
             [
-                'opponent_id' => 2,
+                'id' => 2,
                 'name' => 'Geel B',
             ],
             [
-                'opponent_id' => 3,
+                'id' => 3,
                 'name' => 'Geel C',
             ],
             [
-                'opponent_id' => 4,
+                'id' => 4,
                 'name' => 'Geel D',
             ],
             [
-                'opponent_id' => 5,
+                'id' => 5,
                 'name' => 'Geel E',
             ],
             [
-                'opponent_id' => 6,
+                'id' => 6,
                 'name' => 'Lommel A',
             ],
             [
-                'opponent_id' => 7,
+                'id' => 7,
                 'name' => 'Lommel B',
             ],
             [
-                'opponent_id' => 8,
+                'id' => 8,
                 'name' => 'Lommel C',
             ],
             [
-                'opponent_id' => 9,
+                'id' => 9,
                 'name' => 'Lommel D',
             ],
             [
-                'opponent_id' => 10,
+                'id' => 10,
                 'name' => 'Lommel E',
             ],
         ]);

@@ -15,23 +15,23 @@ class TeamSeeder extends Seeder
     {
         DB::table('teams')->insert([
             [
-                'team_id' => 1,
+                'id' => 1,
                 'name' => 'A',
             ],
             [
-                'team_id' => 2,
+                'id' => 2,
                 'name' => 'B',
             ],
             [
-                'team_id' => 3,
+                'id' => 3,
                 'name' => 'C',
             ],
             [
-                'team_id' => 4,
+                'id' => 4,
                 'name' => 'D',
             ],
             [
-                'team_id' => 5,
+                'id' => 5,
                 'name' => 'E',
             ],
         ]);
