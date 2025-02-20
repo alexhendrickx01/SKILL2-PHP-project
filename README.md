@@ -10,7 +10,7 @@
 
 | Role          | Name  | Email  | Github Username   |
 |:--------------|:------|:-------|:------------------|
-| Scrum Master  | ....  | ....   | ....              |
+| Scrum Master  | Senne Fabri  | r0987051@student.thomasmore.be   | r097051              |
 | Document lead | ....  | ....   | ....              |
 | Member        | ....  | ....   | ....              |
 | Member        | ....  | ....   | ....              |
