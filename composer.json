@@ -9,7 +9,7 @@
         "blade-ui-kit/blade-heroicons": "^2.5",
         "blade-ui-kit/blade-icons": "^1.7",
         "codeat3/blade-phosphor-icons": "^2.2",
-        "codeat3/blade-simple-icons": "^6.3",
+        "codeat3/blade-simple-icons": "^6.5",
         "intervention/image-laravel": "^1.4",
         "laravel/framework": "^11.0",
         "laravel/jetstream": "5",

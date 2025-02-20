@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "22617915ebdf9beb3465c84a034704e6",
+    "content-hash": "1a9bce0581a4ea9437a9864f75b814a4",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -412,16 +412,16 @@
         },
         {
             "name": "codeat3/blade-simple-icons",
-            "version": "6.3.0",
+            "version": "6.5.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/codeat3/blade-simple-icons.git",
-                "reference": "c5623cccf77cfcefe8fd4f560cbc748542824baf"
+                "reference": "ea7993a9e2f35e628cec96c320822b531df8bc7a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/codeat3/blade-simple-icons/zipball/c5623cccf77cfcefe8fd4f560cbc748542824baf",
-                "reference": "c5623cccf77cfcefe8fd4f560cbc748542824baf",
+                "url": "https://api.github.com/repos/codeat3/blade-simple-icons/zipball/ea7993a9e2f35e628cec96c320822b531df8bc7a",
+                "reference": "ea7993a9e2f35e628cec96c320822b531df8bc7a",
                 "shasum": ""
             },
             "require": {
@@ -471,7 +471,7 @@
             ],
             "support": {
                 "issues": "https://github.com/codeat3/blade-simple-icons/issues",
-                "source": "https://github.com/codeat3/blade-simple-icons/tree/6.3.0"
+                "source": "https://github.com/codeat3/blade-simple-icons/tree/6.5.0"
             },
             "funding": [
                 {
@@ -479,7 +479,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2025-01-20T16:33:47+00:00"
+            "time": "2025-02-10T11:08:43+00:00"
         },
         {
             "name": "dasprid/enum",

@@ -17,5 +17,12 @@ class DatabaseSeeder extends Seeder
             TypeSeeder::class,
             UserSeeder::class,
         ]);
+
+        $this->call([
+            TrainingTypeSeeder::class,
+            TrainingDaySeeder::class,
+            TrainingSeeder::class,
+            TrainingAttendanceSeeder::class,
+        ]);
     }
 }
