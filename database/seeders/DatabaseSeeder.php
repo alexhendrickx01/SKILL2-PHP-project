@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\SeasonRegistration;
 use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -17,20 +18,23 @@ class DatabaseSeeder extends Seeder
             TypeSeeder::class,
             UserSeeder::class,
 
-            TrainingTypeSeeder::class,
-            TrainingDaySeeder::class,
-            TrainingSeeder::class,
-            TrainingAttendanceSeeder::class,
-
-            PriceSeeder::class,
             SeasonTypeSeeder::class,
             SeasonSeeder::class,
             RankingSeeder::class,
+            SeasonRegistrationSeeder::class,
+            PriceSeeder::class,
 
             MaterialSeeder::class,
             GroupPurchaseSeeder::class,
             PersonGroupPurchaseSeeder::class,
 
+            TrainingTypeSeeder::class,
+            TrainingDaySeeder::class,
+            TrainingSeeder::class,
+            TrainingAttendanceSeeder::class,
+
+            MailSeeder::class,
+            ParameterSeeder::class,
         ]);
     }
 }

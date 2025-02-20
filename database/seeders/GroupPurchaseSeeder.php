@@ -13,7 +13,7 @@ class GroupPurchaseSeeder extends Seeder
      */
     public function run(): void
     {
-        DB::table('groups_purchases')->insert([
+        DB::table('group_purchases')->insert([
             ['deadline' => '31-12-2025', 'active' => true],
             ['deadline' => '30-02-2025', 'active' => false],
         ]);
