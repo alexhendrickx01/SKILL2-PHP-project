@@ -12,8 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('person_group_purchases', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('person_id')->constrained();
+            //$table->id();
+            $table->foreignId('user_id')->constrained();
             $table->foreignId('group_purchase_id')->constrained();
             $table->foreignId('material_id')->constrained();
             $table->integer('quantity')->nullable(false);
@@ -21,7 +21,7 @@ return new class extends Migration
             $table->double('price')->nullable();
             $table->timestamps();
 
-            $table->primary(['person_id', 'group_purchase_id', 'material_id']);
+            $table->primary(['user_id', 'group_purchase_id', 'material_id']);
         });
     }
 
