@@ -8,14 +8,14 @@
 
 ## Team members:
 
-| Role          | Name  | Email  | Github Username   |
-|:--------------|:------|:-------|:------------------|
-| Scrum Master  | ....  | ....   | ....              |
-| Document lead | ....  | ....   | ....              |
-| Member        | ....  | ....   | ....              |
-| Member        | ....  | ....   | ....              |
-| Member        | ....  | ....   | ....              |
-| Member        | ....  | ....   | ....              |
+| Role          | Name           | Email                          | Github Username |
+|:--------------|:---------------|:-------------------------------|:----------------|
+| Scrum Master  | ....           | ....                           | ....            |
+| Document lead | ....           | ....                           | ....            |
+| Member        | Alex Hendrickx | r0892196@student.thomasmore.be | alexhendrickx01 |
+| Member        | ....           | ....                           | ....            |
+| Member        | ....           | ....                           | ....            |
+| Member        | ....           | ....                           | ....            |
 
 ## Hosting: 
 - [https://myDomain.be](https://myDomain.be)
