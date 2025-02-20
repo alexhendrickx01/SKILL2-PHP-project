@@ -13,11 +13,11 @@ return new class extends Migration
     {
         Schema::create('season_registrations', function (Blueprint $table) {
             // Define foreign keys
-            $table->foreign('user_id')->references('id')->on('users');
-            $table->foreign('season_id')->references('id')->on('seasons');
-            $table->integer('ranking_id')->nullable(); // some users don't have a rank assigned to them
-            $table->foreign('ranking_id')->references('id')->on('rankings')->onDelete('set null');
-            $table->foreign('seasonType_id')->references('id')->on('season_types')->onDelete('restrict');
+            $table->foreignId('user_id')->references('id')->on('users');
+            $table->foreignId('season_id')->references('id')->on('seasons');
+            // $table->integer('ranking_id')->nullable(); // some users don't have a rank assigned to them
+            $table->foreignId('ranking_id')->references('id')->on('rankings')->onDelete('set null');
+            $table->foreignId('seasonType_id')->references('id')->on('season_types')->onDelete('restrict');
             // Set combined primary key
             $table->primary(['user_id', 'season_id']);
             $table->string('description')->nullable();
