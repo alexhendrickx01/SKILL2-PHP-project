@@ -13,10 +13,10 @@ return new class extends Migration
     {
         Schema::create('prices', function (Blueprint $table) {
 
-            $table->foreignId('seasonTypeId')->constrained('season_types');
-            $table->foreignId('seasonId')->constrained('seasons');
-            $table->double('price')->notNull();
-            $table->primary(['seasonTypeId', 'seasonId']);
+            $table->foreignId('season_type_id')->constrained('season_types');
+            $table->foreignId('season_id')->constrained('seasons');
+            $table->double('price');
+            $table->primary(['season_type_id', 'season_id']);
         });
     }
 

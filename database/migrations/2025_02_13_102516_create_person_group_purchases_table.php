@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('person_group_purchases', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('person_id')->constrained();
+            $table->foreignId('user_id')->constrained();
             $table->foreignId('group_purchase_id')->constrained();
             $table->foreignId('material_id')->constrained();
             $table->integer('quantity')->nullable(false);

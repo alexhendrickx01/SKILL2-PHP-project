@@ -13,16 +13,16 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('firstname')->collation('nocase');
-            $table->string('lastname')->collation('nocase');
+            $table->string('first_name')->collation('nocase');
+            $table->string('last_name')->collation('nocase');
             $table->string('email')->collation('nocase')->unique();
-            $table->string('telephonenumber')->collation('nocase')->unique();
+            $table->string('telephone_number')->collation('nocase')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->boolean('active')->default(true);
             $table->foreignId('type_id')->constrained()->onDelete('restrict')->onUpdate('cascade');
             $table->rememberToken();
-            $table->foreignId('current_team_id')->nullable();
+//            $table->foreignId('current_team_id')->nullable();
             $table->string('profile_photo_path', 2048)->nullable();
             $table->timestamps();
         });

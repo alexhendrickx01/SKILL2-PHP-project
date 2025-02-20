@@ -16,13 +16,21 @@ class DatabaseSeeder extends Seeder
         $this->call([
             TypeSeeder::class,
             UserSeeder::class,
-        ]);
 
-        $this->call([
             TrainingTypeSeeder::class,
             TrainingDaySeeder::class,
             TrainingSeeder::class,
             TrainingAttendanceSeeder::class,
+
+            PriceSeeder::class,
+            SeasonTypeSeeder::class,
+            SeasonSeeder::class,
+            RankingSeeder::class,
+
+            MaterialSeeder::class,
+            GroupPurchaseSeeder::class,
+            PersonGroupPurchaseSeeder::class,
+
         ]);
     }
 }
