@@ -17,6 +17,7 @@ return new class extends Migration
             $table->foreignId('seasonId')->constrained('seasons');
             $table->double('price')->notNull();
             $table->primary(['seasonTypeId', 'seasonId']);
+            $table->timestamps();
         });
     }
 
