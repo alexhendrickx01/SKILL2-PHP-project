@@ -21,6 +21,6 @@ class TTCWestelLayout extends Component
      */
     public function render(): View|Closure|string
     {
-        return view('components.t-t-c-westel-layout');
+        return view('layouts.ttc-westel-layout');
     }
 }
