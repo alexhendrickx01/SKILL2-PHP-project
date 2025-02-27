@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\Route;
 
 route::view('/', 'home') -> name('home');
-
+Route::view('/registration', 'livewire.registration') -> name('Registration');
 
 Route::middleware([
     'auth:sanctum',

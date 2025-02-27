@@ -6,7 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="{{ $description ?? 'Welcome to TTC Westel' }}">
     <title>{{ $title ?? 'TTC Westel' }}</title>
-{{--    <x-layout.favicons />--}}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    {{--    <x-layout.favicons />--}}
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
 </head>
@@ -18,9 +19,6 @@
     </header>
     <main class="container mx-auto flex-1 px-4">
         {{-- Title --}}
-        <h1 class="text-3xl mb-4">
-            {{ $subtitle ?? $title ?? "This page has no (sub)title" }}
-        </h1>
         {{-- Main content --}}
         {{ $slot }}
     </main>
