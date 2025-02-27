@@ -29,27 +29,27 @@
     <div class="relative flex items-center space-x-2">
 
         {{-- dropdown navigation--}}
-        @auth
+{{--        @auth--}}
             <x-dropdown align="right" width="48">
                 {{-- avatar --}}
                 <x-slot name="trigger">
-                    @livewire('partials.avatar')
+{{--                    @livewire('partials.avatar')--}}
                 </x-slot>
                 <x-slot name="content">
                     {{-- all users --}}
                     <x-dropdown-link href="{{ route('profile.show') }}">Account</x-dropdown-link>
                     <div class="border-t border-gray-100"></div>
                     {{-- admins only (lid) --}}
-                    @if(auth()->user()->type_id == 2)
+{{--                    @if(auth()->user()->type_id == 2)--}}
                         <div class="block px-4 py-2 text-xs text-gray-400">Admin</div>
                         <x-dropdown-link>Home</x-dropdown-link>
                         <x-dropdown-link>Aanwezigheid</x-dropdown-link>
                         <x-dropdown-link>Materiaal</x-dropdown-link>
                         <x-dropdown-link>Inschrijven</x-dropdown-link>
                         <x-dropdown-link>Wedstrijd</x-dropdown-link>
-                    @endif
+{{--                    @endif--}}
                     {{-- beheren only (bestuurslid) --}}
-                    @if(auth()->user()->type_id == 5)
+{{--                    @if(auth()->user()->type_id == 5)--}}
                         <div class="block px-4 py-2 text-xs text-gray-400">Beheren</div>
                         <x-dropdown-link>Home</x-dropdown-link>
                         <x-dropdown-link>Inschrijvingen</x-dropdown-link>
@@ -57,7 +57,7 @@
                         <x-dropdown-link>Inplannen</x-dropdown-link>
                         <x-dropdown-link>Ploegopstellingen</x-dropdown-link>
                         <x-dropdown-link>Competitiedata</x-dropdown-link>
-                    @endif
+{{--                    @endif--}}
 
                     {{-- logout --}}
                     <div class="border-t border-gray-100"></div>
@@ -68,6 +68,6 @@
                     <div class="border-t border-gray-100"></div>
                 </x-slot>
             </x-dropdown>
-        @endauth
+{{--        @endauth--}}
     </div>
 </nav>

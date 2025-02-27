@@ -15,6 +15,3 @@ Route::middleware([
     })->name('dashboard');
 });
 
-Route::get('nav', function () {
-    return view('components.layout.nav');
-});
