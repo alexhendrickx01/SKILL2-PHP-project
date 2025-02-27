@@ -14,7 +14,7 @@
 <div class="flex flex-col space-y-2 min-h-screen text-gray-800 bg-gray-100">
     <header class="shadow bg-white/70 sticky inset-0 backdrop-blur-sm z-10">
         {{--  Navigation  --}}
-{{--        <x-layout.nav />--}}
+        <x-layout.nav />
     </header>
     <main class="container mx-auto flex-1 px-4">
         {{-- Title --}}
