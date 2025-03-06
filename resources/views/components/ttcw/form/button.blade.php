@@ -6,6 +6,7 @@
 @php
     $disabled = filter_var($disabled, FILTER_VALIDATE_BOOLEAN);
     $options = [
+        'dark' => 'bg-gray-800 hover:bg-gray-700 active:bg-gray-900 focus:border-gray-900 focus:ring-gray-300',
         'primary_filled' => 'bg-primary hover:bg-primary-dark active:bg-primary-darker focus:border-primary-dark focus:ring-primary-dark',
         'primary' => 'bg-white text-primary border-2 border-primary hover:bg-primary-darker active:bg-primary-dark focus:border-primary focus:ring-primary',
         'secondary_filled' => 'bg-secondary hover:bg-secondary-dark active:bg-secondary-darker focus:border-secondary-dark focus:ring-secondary-dark',
@@ -19,6 +20,7 @@
         $style .= $options['black2'] .' cursor-not-allowed disabled:opacity-25 ';
     }
 @endphp
+
 
 <button
     {{ $attributes->merge([
