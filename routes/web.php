@@ -1,8 +1,11 @@
 <?php
 
+use App\Livewire\TrainingAanwezigheid;
 use Illuminate\Support\Facades\Route;
 
 route::view('/', 'home') -> name('home');
+
+Route::view('trainingen', 'training')->name('training');
 
 
 Route::middleware([
