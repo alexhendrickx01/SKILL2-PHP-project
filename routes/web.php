@@ -5,7 +5,7 @@ use Illuminate\Support\Facades\Route;
 
 route::view('/', 'home') -> name('home');
 
-Route::view('trainingen', 'training')->name('training');
+Route::view('/trainingen', 'livewire.training-aanwezigheid')->name('training');
 
 
 Route::middleware([
@@ -18,6 +18,3 @@ Route::middleware([
     })->name('dashboard');
 });
 
-Route::get('nav', function () {
-    return view('components.layout.nav');
-});
