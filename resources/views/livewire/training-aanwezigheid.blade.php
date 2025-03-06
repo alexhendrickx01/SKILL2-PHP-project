@@ -1,6 +1,4 @@
 <x-t-t-c-westel-layout>
-    <x-slot name="title">Training aanwezigheid</x-slot>
-
     <div class="flex w-full flex-col gap-4 text-on-surface dark:text-on-surface-dark bg-gray-300 rounded-2xl p-3">
         <div class="overflow-hidden rounded-radius border border-outline max-h-[500px] overflow-y-auto">
             @foreach($trainings as $training)
