@@ -17,19 +17,18 @@ class SeasonRegistrationSeeder extends Seeder
         $season_types = DB::table('season_types')->pluck('id');
 
         foreach (range(1, 10) as $index) {
-            $registrationDate = now();
-            $approvalDate = now()->addDay(); // $approvalDate adds 1 day to the current date
+            $registrationDate = now()->toDateString();
+            $approvalDate = now()->addDay()->toDateString(); // $approvalDate adds 1 day to the current date
         }
         DB::table('season_registrations')->insert([
             'user_id' => 2,
             'season_id' => 2,
             'description' => 'this is dummy code',
-            'paymentDate' => true,
-            'registrationDate' => $registrationDate,
-            'approvalDate' => $approvalDate,
+            'payment_date' => now()->toDateString(),
+            'registration_date' => now()->toDateString(),
+            'approval_date' => now()->addDay()->toDateString(),
             'ranking_id' => $rankings->random(),
-            'seasonType_id' => $season_types->random(),
-            'created_at' => now(),
+            'season_type_id' => $season_types->random(),
         ]);
     }
 }
