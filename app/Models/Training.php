@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use voku\helper\ASCII;
 
 class Training extends Model
 {
@@ -11,19 +12,24 @@ class Training extends Model
 
     protected $guarded = ['id'];
 
-    public function trainingAttendance()
+    public function trainingAttendances()
     {
-        return $this->hasMany(TrainingAttendance::class);
+        return $this->hasMany(TrainingAttendance::class, 'training_day_id', 'training_type_id')
+            ->where('training_type_id', $this->trainingsTypeId);
     }
 
-    public function  trainingsType()
+    public function trainingType()
     {
-        return $this->belongsTo(TrainingType::class);
+        return $this->belongsTo(TrainingType::class, 'training_type_id');
     }
 
-    public function  trainingsDay()
+    public function trainingDay()
     {
-        return $this->belongsTo(TrainingDay::class);
+        return $this->belongsTo(TrainingDay::class, 'training_day_id');
     }
 
+    public function users()
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
 }
