@@ -4,7 +4,8 @@ use App\Livewire\TrainingAanwezigheid;
 use Illuminate\Support\Facades\Route;
 
 route::view('/', 'home') -> name('home');
-
+Route::view('/registration', 'livewire.registration') -> name('Registration');
+Route::view('/registrations', 'livewire.admin.registrations') -> name('Registrations');
 Route::view('/trainingen', 'livewire.training-aanwezigheid')->name('training');
 
 
