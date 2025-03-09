@@ -62,4 +62,9 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function type()
+    {
+        return $this->belongsTo(Type::class);
+    }
 }
