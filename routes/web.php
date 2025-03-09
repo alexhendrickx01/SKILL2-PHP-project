@@ -1,4 +1,6 @@
 <?php
+
+use App\Livewire\Admin\Users;
 use Illuminate\Support\Facades\Route;
 
 route::view('/', 'home') -> name('home');
@@ -7,7 +9,7 @@ Route::view('/registrations', 'livewire.admin.registrations') -> name('Registrat
 
 
 //Route::view('/users','livewire.admin.users') -> name('Users');
-//Route::get('/users',Users::class) -> name('users');
+Route::get('/users',Users::class) -> name('users');
 
 
 Route::middleware([
