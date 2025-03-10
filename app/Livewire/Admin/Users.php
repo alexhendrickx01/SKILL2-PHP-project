@@ -22,7 +22,26 @@ class Users extends Component
     //public $selectedRecord;
     //public $showModal = false;
 
+    // toggle active/inactive users
+    public function toggleActive($userId)
+    {
+        $user = User::find($userId);
+        $user->active = !$user->active;
+        $user->save();
 
+        if ($user->active) {
+            $this->swalToast("<b><i>{$user->name}</i></b> has been activated",
+                'info', [
+                    'icon' => 'success'
+                ]);
+        } else {
+            $this->swalToast("<b><i>{$user->name}</i></b> has been deactivated",
+                'info', [
+                    'icon' => 'info'
+                ]);
+        }
+
+    }
 
 
     #[Layout('layouts.ttc-westel-layout')]
@@ -51,6 +70,5 @@ class Users extends Component
             });
 
         return view('livewire.admin.users', compact('users', 'allTypes', 'uniqueTypes'));
-
     }
 }

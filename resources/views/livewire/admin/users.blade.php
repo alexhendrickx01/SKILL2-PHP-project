@@ -80,7 +80,8 @@
                                 </td>
                                 <td>
                                     <label class="relative inline-flex items-center cursor-pointer">
-                                        <x-ttcw.form.toggle-switch color="custom"/>
+                                        <x-ttcw.form.toggle-switch color="custom" :checked="$user->active" unchecked
+                                        wire:click="toggleActive({{ $user->id  }})"/>
                                     </label>
                                 </td>
                                 <td>
