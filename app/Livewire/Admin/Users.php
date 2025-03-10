@@ -10,6 +10,7 @@ use Livewire\WithPagination;
 
 class Users extends Component
 {
+    use SweetAlertTrait;
     // sort properties
     public $sortColumn = 'name';
     public $sortOrder = 'asc';
