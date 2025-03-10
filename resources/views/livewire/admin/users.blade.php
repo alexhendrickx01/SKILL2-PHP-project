@@ -8,15 +8,13 @@
             <div class="flex gap-4 py-4">
                 {{--Filters hier--}}
                 <!-- Search Bar -->
-                <div class="relative w-full md:w-32">
-                    <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-                        <svg class="w-4 h-4 text-gray-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
-                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/>
-                        </svg>
+                <div class="relative w-full md:w-36">
+                    <div class="absolute inset-y-0 left-0 flex items-center pl-3">
+                        <x-ttcw.form.search
+                            id="filter"
+                            wire:model.live.debounce.250ms="filter"
+                            placeholder="Filter name" />
                     </div>
-                    <x-input type="search" id="search" class="block w-full p-2 pl-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-white focus:ring-2 focus:ring-gray-500 focus:border-gray-500" placeholder="Zoeken...">
-
-                    </x-input>
                 </div>
                 {{-- toggle switch --}}
                 <div class="flex items-center">
@@ -26,14 +24,17 @@
                     </label>
                 </div>
                 {{--Dropdown--}}
-                <div class="relative inline-block">
-                    <div class="flex items-center">
-                        <button id="dropdown-button" class="inline-flex items-center px-4 py-2 bg-white border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500">
-                            <span>Type</span>
-                            <svg class="ml-2 -mr-1 h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
-                        </button>
-                    </div>
-                </div>
+                <x-ttcw.form.select id="type"
+                                    wire:model.live="type"
+                                   class="block mt-1">
+                    <option value="%">Alle Types</option>
+                    @foreach($allTypes as $t)
+                        <option value="{{ $t->id }}">
+                            {{ $t->name }}
+                        </option>
+                    @endforeach
+                </x-ttcw.form.select>
+
             </div>
 
 
@@ -101,7 +102,6 @@
     </div>
 
 
-
     <div class="w-1/5 p-4 mt-24">
         <div>
             <div>
@@ -129,9 +129,9 @@
                         </tr>
                         </thead>
                         <tbody>
-                        @foreach($users as $user)
+                        @foreach($uniqueTypes as $type)
                             <tr class="border-t border-gray-300 [&>td]:p-2">
-                                <td>{{$user->type_name}}</td>
+                                <td>{{ $type->name }}</td>
                                 <td>
                                     <div class="flex gap-1 justify-center">
                                         <x-phosphor-pencil-line-duotone class="w-5 text-gray-500 hover:text-black"/>
