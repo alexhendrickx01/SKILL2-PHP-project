@@ -11,6 +11,8 @@
         'success' => 'peer-checked:bg-success',
         'primary' => 'peer-checked:bg-primary',
         'secondary' => 'peer-checked:bg-secondary',
+
+        'custom' => 'peer-checked:bg-green-500 bg-red-500',
     ];
     $checkedBackground = $checkedBackground[$color] ?? $checkedBackground['primary'];
     $dotBackground = [
@@ -18,6 +20,8 @@
         'success' => 'bg-gray-600 peer-checked:bg-green-600',
         'danger' => 'bg-gray-600 peer-checked:bg-red-600',
         'info' => 'bg-gray-600 peer-checked:bg-blue-600',
+
+        'custom' => 'bg-gray-300 peer-checked:bg-gray-100',
     ];
     $dotBackground = $dotBackground[$color] ?? $dotBackground['dark'];
     $model =  $attributes->wire('model')->value();

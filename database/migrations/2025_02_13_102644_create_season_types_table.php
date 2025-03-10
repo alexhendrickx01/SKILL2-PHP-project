@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('season_types', function (Blueprint $table) {
             $table->id();
-            $table->string('name')->unique();
+            $table->string('name')->collation('nocase')->unique();
             $table->timestamps();
         });
     }

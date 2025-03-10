@@ -21,9 +21,9 @@ return new class extends Migration
             // Set combined primary key
             $table->primary(['user_id', 'season_id']);
             $table->string('description')->nullable();
-            $table->boolean('paymentDate')->nullable();
-            $table->date('registrationDate');
-            $table->date('approvalDate')->nullable();
+            $table->date('payment_date')->nullable();
+            $table->date('registration_date');
+            $table->date('approval_date')->nullable();
             $table->timestamps();
         });
     }

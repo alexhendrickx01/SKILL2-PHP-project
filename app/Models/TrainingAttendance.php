@@ -13,11 +13,11 @@ class TrainingAttendance extends Model
 
     public function training()
     {
-        return $this->belongsTo(Training::class);
+        return $this->belongsTo(Training::class, ['training_type_id', 'training_day_id'], ['training_type_id', 'training_day_id']);
     }
 
     public function user()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'user_id');
     }
 }

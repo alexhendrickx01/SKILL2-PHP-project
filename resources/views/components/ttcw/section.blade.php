@@ -1,3 +1,3 @@
-<section {{ $attributes->merge(['class' => "p-4 bg-white border border-gray-300 rounded overflow-hidden shadow-md"]) }} >
+<section {{ $attributes->merge(['class' => "bg-gray-100 shadow-md rounded-md overflow-hidden"]) }} >
     {{ $slot }}
 </section>

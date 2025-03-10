@@ -18,6 +18,17 @@ class User extends Authenticatable
     use Notifiable;
     use TwoFactorAuthenticatable;
 
+    public function attendedTrainings()
+    {
+        return $this->hasMany(TrainingAttendance::class, 'user_id');
+    }
+
+    public function trainings()
+    {
+        return $this->hasMany(Training::class, 'user_id');
+    }
+
+
     /**
      * The attributes that are mass assignable.
      *
