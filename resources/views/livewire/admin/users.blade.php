@@ -20,7 +20,7 @@
                 <div class="flex items-center">
                     <span class="mr-2">Actief:</span>
                     <label class="relative inline-flex items-center cursor-pointer">
-                        <x-ttcw.form.toggle-switch color="custom"/>
+                        <x-ttcw.form.toggle-switch color="custom" wire:click="showActive"/>
                     </label>
                 </div>
                 {{--Dropdown--}}
@@ -34,7 +34,6 @@
                         </option>
                     @endforeach
                 </x-ttcw.form.select>
-
             </div>
 
 
@@ -69,7 +68,6 @@
                         </thead>
                         <tbody>
                         @foreach($users as $user)
-
                             <tr class="border-t border-gray-300 [&>td]:p-2">
                                 <td class="text-left font-semibold">{{$user->name}}</td>
                                 <td>
@@ -87,7 +85,6 @@
                                 <td>
                                     {{$user->type_name}}
                                 </td>
-
                                 <td>
                                     <div class="flex gap-1 justify-center">
                                         <x-phosphor-pencil-line-duotone class="w-5 text-gray-500 hover:text-black"/>

@@ -4,6 +4,7 @@ namespace App\Livewire\Admin;
 
 use App\Models\Type;
 use App\Models\User;
+use App\Traits\SweetAlertTrait;
 use Livewire\Component;
 use Livewire\Attributes\Layout;
 use Livewire\WithPagination;
@@ -11,13 +12,12 @@ use Livewire\WithPagination;
 class Users extends Component
 {
     use SweetAlertTrait;
-    // sort properties
+    // public properties
     public $sortColumn = 'name';
     public $sortOrder = 'asc';
-
-    // public properties
     public $filter;
     public $type = '%';
+    public $showActive = false;
 
     //public $loading = 'Please wait...';
     //public $selectedRecord;
@@ -29,28 +29,26 @@ class Users extends Component
         $user = User::find($userId);
         $user->active = !$user->active;
         $user->save();
+        $fullName = "{$user->first_name} {$user->last_name}";
 
         if ($user->active) {
-            $this->swalToast("<b><i>{$user->name}</i></b> has been activated",
+            $this->swalToast("<b><i>{$fullName}</i></b> has been activated",
                 'info', [
                     'icon' => 'success'
                 ]);
         } else {
-            $this->swalToast("<b><i>{$user->name}</i></b> has been deactivated",
+            $this->swalToast("<b><i>{$fullName}</i></b> has been deactivated",
                 'info', [
                     'icon' => 'info'
                 ]);
         }
-
     }
-
 
     #[Layout('layouts.ttc-westel-layout')]
     public function render()
     {
         // fetch unique types
         $uniqueTypes = Type::orderBy('name')->get();
-
         // dropdown with all types
         $allTypes = Type::has('users')
             ->withCount('users')
@@ -58,11 +56,13 @@ class Users extends Component
             ->get();
 
 
-        $users = User::with('type')
+
+        $query = User::with('type')
             ->orderBy('name')
             ->searchName($this->filter)
-            ->where('type_id', 'like', $this->type)
+            ->where('type_id', 'like', $this->type);
 
+        $users = $query
             ->get()
             ->map(function ($user) {
                 $user->name = $user->first_name . ' ' . $user->last_name;
