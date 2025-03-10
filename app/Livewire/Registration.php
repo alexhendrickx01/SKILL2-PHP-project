@@ -65,8 +65,10 @@ class Registration extends Component
 
         $this->dispatch('swal:toast', [
             'background' => 'success',
-            'html' => "The Season Registration for <b><i>{$activeSeason}</i></b> has succeeded",
+            'html' => "The Season Registration has succeeded",
         ]);
+
+        $this->reset(['type', 'remarks']);
     }
 
 
