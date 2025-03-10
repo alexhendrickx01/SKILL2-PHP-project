@@ -1,9 +1,10 @@
 <?php
 
+use App\Livewire\Registration;
 use Illuminate\Support\Facades\Route;
 
 route::view('/', 'home') -> name('home');
-Route::view('/registration', 'livewire.registration') -> name('Registration');
+Route::get('/registration', Registration::class)->name('registration');
 
 Route::middleware([
     'auth:sanctum',
