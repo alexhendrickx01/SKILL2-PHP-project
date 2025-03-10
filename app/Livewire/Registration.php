@@ -58,7 +58,7 @@ class Registration extends Component
         $query->insert([
             'user_id' => Auth::id(),
             'season_id' => $activeSeason->id,
-            'seasonType_id' => $this->type,
+            'season_type_id' => $this->type,
             'description' => $this->remarks,
             'registrationDate' => now(),
         ]);
@@ -79,7 +79,7 @@ class Registration extends Component
         $seasonTypes = SeasonType::all();
         $activeSeason = Season::where('active', 1)->first();
         $activeSeasonId = $activeSeason ? $activeSeason->id : null;
-        $prices = Price::where('seasonId', $activeSeasonId)->get()->keyBy('seasonTypeId');
+        $prices = Price::where('seasonId', $activeSeasonId)->get()->keyBy('season_type_id');
 
         return view('livewire.registration', [
             'seasons' => $seasons,
