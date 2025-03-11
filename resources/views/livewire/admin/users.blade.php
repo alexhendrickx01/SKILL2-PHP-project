@@ -36,7 +36,6 @@
                 </x-ttcw.form.select>
             </div>
 
-
             <x-ttcw.section>
                 <!-- Scrollbare container toegevoegd rondom de tabel -->
                 <div class="h-96 overflow-y-auto
@@ -62,6 +61,7 @@
                             <th class="text-center">
                                 <a href="" class="flex justify-center">
                                     <x-phosphor-plus-circle class="w-6 text-gray-500 hover:text-success"/>
+
                                 </a>
                             </th>
                         </tr>

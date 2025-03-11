@@ -18,9 +18,11 @@ class Users extends Component
     public $type = '%';
     public $showActive = false;
 
+    public $showModal = false;
+
     //public $loading = 'Please wait...';
     //public $selectedRecord;
-    //public $showModal = false;
+
 
     // toggle active/inactive users
     public function toggleActive($userId)
@@ -54,24 +56,21 @@ class Users extends Component
             ->orderBy('name')
             ->get();
 
-
-
         $query = User::with('type')
             ->orderBy('name')
-            ->searchName($this->filter)
-            ->where('type_id', 'like', $this->type)
-            ->when($this->showActive, function ($query) {
-            $query->where('active', true);
-        });
+            ->searchName($this->filter) // filter on name
+            ->where('type_id', 'like', $this->type) // filter on type
+            ->when($this->showActive, function ($query) { // filter on active
+                $query->where('active', true);
+            });
 
         $users = $query
             ->get()
             ->map(function ($user) {
-                $user->name = $user->first_name . ' ' . $user->last_name;
+                $user->name = $user->first_name . ' ' . $user->last_name; //concat first and last name
                 $user->type_name = $user->type->name;
                 return $user;
             });
-
         return view('livewire.admin.users', compact('users', 'allTypes', 'uniqueTypes'));
     }
 }
