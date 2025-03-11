@@ -1,16 +1,18 @@
 <?php
 
-use App\Livewire\Admin\Users;
+use App\Livewire\Registration;
+use App\Livewire\Admin\Registrations;
+use App\Livewire\TrainingAanwezigheid;
 use Illuminate\Support\Facades\Route;
 
 route::view('/', 'home') -> name('home');
-Route::view('/registration', 'livewire.registration') -> name('Registration');
-Route::view('/registrations', 'livewire.admin.registrations') -> name('Registrations');
-
-
-//Route::view('/users','livewire.admin.users') -> name('Users');
-Route::get('/users',Users::class) -> name('users');
-
+Route::get('/registration', Registration::class)->name('registration');
+Route::get('trainingen', TrainingAanwezigheid::class)->name('training');
+Route::prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+        Route::get('registrations', Registrations::class)->name('registrations');
+    });
 
 Route::middleware([
     'auth:sanctum',

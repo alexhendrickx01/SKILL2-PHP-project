@@ -9,13 +9,13 @@ class SeasonType extends Model
 {
     use HasFactory;
 
-    protected $guarded = ['id'];
+    protected $guarded = ['id', 'name'];
 
     public function prices()
     {
         return $this->hasMany(Price::class);
     }
-    public function seasonregistrations()
+    public function season_registrations()
     {
         return $this->hasMany(SeasonRegistration::class);
     }
