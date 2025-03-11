@@ -33,13 +33,18 @@
 
                     <div class="flex items-center space-x-4">
                         <span class="text-white text-sm px-3 py-1 rounded-full {{ $season->active ? 'bg-green-500' : 'bg-gray-500' }}">
-                            {{ $season->active ? 'Actief Seizoen' : 'Verlopen' }}
+                            @if($season->active)
+                                {{ $alreadyRegistered ? 'Actief Seizoen (Ingeschreven)' : 'Actief Seizoen (Niet ingeschreven)' }}
+                            @else
+                                Verlopen
+                            @endif
                         </span>
 
                         <button type="button" class="focus:outline-none">
                             <span :class="open ? 'rotate-180' : ''" class="transform transition-transform">▼</span>
                         </button>
                     </div>
+
                 </div>
 
                 <div x-show="open" x-collapse class="bg-white border-t">
@@ -49,7 +54,7 @@
                                 <div>
                                     <label class="block font-semibold text-gray-700">Type lidmaatschap</label>
                                     <x-ttcw.form.select id="type"
-                                                        wire:model="type" class="mt-1 p-2 w-48 border rounded">
+                                                        wire:model="type" class="mt-1 p-2 w-60 border rounded">
                                         <option value="" selected disabled>Selecteer</option>
                                         @foreach($seasonTypes as $type)
                                             <option value="{{ $type->id }}">
@@ -68,14 +73,34 @@
                                     <button type="button" class="border border-red-500 text-red-500 px-4 py-2 rounded" @click="open = false">Annuleren</button>
                                 </div>
                             @else
-                                <p class="text-gray-700">
-                                    Je bent al geregistreerd voor een actieve seizoen. Je kunt je niet opnieuw inschrijven.
-                                </p>
+                                <div class="bg-green-100 p-4 rounded-lg shadow-md flex items-center space-x-4">
+                                    <i class="fa-solid fa-calendar-check text-green-600 text-2xl"></i>
+                                    <div class="text-gray-700">
+                                        <p class="font-semibold">Je bent ingeschreven voor dit seizoen:</p>
+                                        <p class="text-sm">
+                                            <i class="fa-solid fa-calendar text-gray-500"></i> Seizoen: <span class="font-medium">{{ $season->year }}</span>
+                                        </p>
+                                        <p class="text-sm">
+                                            <i class="fa-solid fa-hourglass-start text-gray-500"></i> Startdatum: <span class="font-medium">{{ $season->startDate }}</span>
+                                        </p>
+                                        <p class="text-sm">
+                                            <i class="fa-solid fa-hourglass-end text-gray-500"></i> Einddatum: <span class="font-medium">{{ $season->endDate }}</span>
+                                        </p>
+                                    </div>
+                                </div>
                             @endif
                         @else
-                            <p class="text-gray-700">
-                                Dit seizoen is inactief. Je kunt je hier niet voor inschrijven.
-                            </p>
+                            <div class="bg-gray-200 p-4 rounded-lg shadow-md flex items-center space-x-4">
+                                <i class="fa-solid fa-lock text-gray-600 text-2xl"></i>
+                                <div class="text-gray-700">
+                                    <p class="font-semibold">Seizoen - {{ $season->year }}</p>
+                                    <span class="bg-gray-500 text-white text-xs px-3 py-1 rounded-full">Verlopen</span>
+                                    <p class="text-sm text-gray-600 mt-2">
+                                        <i class="fa-solid fa-info-circle text-gray-500"></i> Dit seizoen is verlopen.
+                                    </p>
+                                </div>
+                            </div>
+
                         @endif
                     </div>
                 </div>
