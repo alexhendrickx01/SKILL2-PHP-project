@@ -20,7 +20,7 @@
                 <div class="flex items-center">
                     <span class="mr-2">Actief:</span>
                     <label class="relative inline-flex items-center cursor-pointer">
-                        <x-ttcw.form.toggle-switch color="custom" wire:click="showActive"/>
+                        <x-ttcw.form.toggle-switch color="custom" wire:model.live="showActive"/>
                     </label>
                 </div>
                 {{--Dropdown--}}
@@ -78,7 +78,7 @@
                                 </td>
                                 <td>
                                     <label class="relative inline-flex items-center cursor-pointer">
-                                        <x-ttcw.form.toggle-switch color="custom" :checked="$user->active" unchecked
+                                        <x-ttcw.form.toggle-switch color="custom" :checked="$user->active"  unchecked
                                         wire:click="toggleActive({{ $user->id  }})"/>
                                     </label>
                                 </td>

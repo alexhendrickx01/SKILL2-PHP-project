@@ -7,7 +7,6 @@ use App\Models\User;
 use App\Traits\SweetAlertTrait;
 use Livewire\Component;
 use Livewire\Attributes\Layout;
-use Livewire\WithPagination;
 
 class Users extends Component
 {
@@ -60,7 +59,10 @@ class Users extends Component
         $query = User::with('type')
             ->orderBy('name')
             ->searchName($this->filter)
-            ->where('type_id', 'like', $this->type);
+            ->where('type_id', 'like', $this->type)
+            ->when($this->showActive, function ($query) {
+            $query->where('active', true);
+        });
 
         $users = $query
             ->get()
