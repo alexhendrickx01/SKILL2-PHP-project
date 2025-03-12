@@ -73,4 +73,17 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function type()
+    {
+        return $this->belongsTo(Type::class);
+    }
+
+
+    public function scopeSearchName($query, $search = '%')
+    {
+        return $query->whereRaw('first_name || " " || last_name LIKE ?', ["%{$search}%"]);
+    }
+
+
 }

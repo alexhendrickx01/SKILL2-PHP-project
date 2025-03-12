@@ -58,6 +58,7 @@ window.addEventListener('swal:confirm', event => {
         });
 });
 
+
 function convertAttributes(attributes) {
     // convert predefined 'words' to a real color
     const colorMap = {
