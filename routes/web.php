@@ -1,6 +1,7 @@
 <?php
 
 use App\Livewire\Approval;
+use App\Livewire\Admin\Users;
 use App\Livewire\Registration;
 use App\Livewire\Admin\Registrations;
 use App\Livewire\TrainingAanwezigheid;
@@ -14,6 +15,7 @@ Route::prefix('admin')
     ->name('admin.')
     ->group(function () {
         Route::get('registrations', Registrations::class)->name('registrations');
+        Route::get('users', Users::class)->name('users');
     });
 
 Route::middleware([
@@ -25,4 +27,5 @@ Route::middleware([
         return view('dashboard');
     })->name('dashboard');
 });
+
 
