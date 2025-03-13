@@ -1,9 +1,8 @@
-<div class="flex">
+<div class="flex items-start">
     <div class="w-4/5 p-4">
-        <div>
             <div>
                 <p class="font-bold text-xl pb-2">Leden</p>
-                <div class="text-xl font-medium mb-2">Filters</div>
+                <p class="text-xl font-medium mb-2">Filters</p>
             </div>
             <div class="flex gap-4 py-4">
                 {{--Filters hier--}}
@@ -35,7 +34,6 @@
                     @endforeach
                 </x-ttcw.form.select>
             </div>
-
             <x-ttcw.section>
                 <!-- Scrollbare container toegevoegd rondom de tabel -->
                 <div class="h-96 overflow-y-auto
@@ -61,7 +59,6 @@
                             <th class="text-center">
                                 <a href="" class="flex justify-center">
                                     <x-phosphor-plus-circle class="w-6 text-gray-500 hover:text-success"/>
-
                                 </a>
                             </th>
                         </tr>
@@ -96,15 +93,15 @@
                     </table>
                 </div>
             </x-ttcw.section>
-        </div>
     </div>
 
-
-    <div class="w-1/5 p-4 mt-24">
+    <div class="w-1/5 p-4">
         <div>
-            <div>
-                <p class="font-bold text-xl pb-2">Type</p>
+            <p class="font-bold text-xl pb-2">Type</p>
+            <p class="text-xl font-medium mb-2" style="visibility: hidden">Filters</p>
+            <div class="py-4" style="visibility: hidden; height: 76px;">
             </div>
+        </div>
             <x-ttcw.section>
                 <!-- Scrollbare container toegevoegd rondom de tabel -->
                 <div class="h-96 overflow-y-auto
@@ -142,6 +139,13 @@
                     </table>
                 </div>
             </x-ttcw.section>
-        </div>
     </div>
+    {{-- modal --}}
+
+
+
+
+
+
+
 </div>
