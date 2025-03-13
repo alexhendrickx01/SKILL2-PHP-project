@@ -22,7 +22,7 @@
         {{-- Main content --}}
         {{ $slot }}
     </main>
-{{--    <x-layout.footer />--}}
+    <x-layout.footer />
 </div>
 @stack('script')
 @livewireScripts
