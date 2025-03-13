@@ -3,7 +3,7 @@
     <div class="flex items-center space-x-2 flex-1">
         {{-- Logo en tekst links --}}
         <a>
-            <x-ttcw.logo class="w-8 h-8"/>
+            <x-ttcw.logo class="w-4 h-4"/>
         </a>
         <a class="hidden sm:block font-medium text-lg">
             TTC Westel
@@ -64,12 +64,13 @@
         </x-dropdown>
         @endauth
         @guest
-                    <a href="{{ route('login') }}" class="inline-flex items-center px-4 py-2 bg-gray-800 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700 focus:bg-gray-700 active:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 transition ease-in-out duration-150">
-                        Inloggen
-                    </a>
-                    <a href="{{ route('register') }}" class="inline-flex items-center px-4 py-2 bg-blue-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-blue-500 focus:bg-blue-500 active:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition ease-in-out duration-150">
-                        Registreren
-                    </a>
+            <x-ttcw.form.button href="{{ route('login') }}" color="primary_filled">
+                Login
+            </x-ttcw.form.button>
+
+                <x-ttcw.form.button href="{{ route('register') }}" color="primary">
+                    Registreren
+                </x-ttcw.form.button>
         @endguest
     </div>
 </nav>
