@@ -2,58 +2,80 @@
 
 namespace App\Livewire;
 
+use App\Models\Price;
 use App\Models\SeasonRegistration;
 use App\Models\Season;
 use App\Models\SeasonType;
+use App\Models\User;
+use App\Traits\SweetAlertTrait;
+use Illuminate\Support\Facades\DB;
+use Livewire\Attributes\Layout;
 use Livewire\Component;
-use Livewire\WithPagination;
 
 class Approval extends Component
 {
-    use WithPagination;
-
+    use SweetAlertTrait;
     public $registrations;
-    public $perPage = 10; // Aantal per pagina
-    public $activeSeason;
 
-    public function mount()
+    public function togglePayment($userId)
     {
-        // Haal het actieve seizoen op
-        $this->activeSeason = Season::where('active', 1)->first();
+        $activeSeason2 = Season::where('active', 1)->first();
+        $activeSeasonId2 = $activeSeason2 ? $activeSeason2->id : null;
 
-        if ($this->activeSeason) {
-            // Haal alle inschrijvingen van het actieve seizoen op, gesorteerd per type
-            $this->registrations = SeasonRegistration::where('season_id', $this->activeSeason->id)
-                ->with(['user', 'seasonType']) // Zorg dat de relaties bestaan!
-                ->orderBy('season_type_id')
-                ->paginate($this->perPage);
-        } else {
-            $this->registrations = collect(); // Lege collectie als er geen seizoen is
-        }
-    }
+        // Retrieve the registration
+        $registration = SeasonRegistration::where('user_id', $userId)
+            ->where('season_id', $activeSeasonId2)
+            ->first();
 
-    public function togglePayment($id)
-    {
-        $registration = SeasonRegistration::find($id);
         if ($registration) {
-            $registration->payment_date = $registration->payment_date ? null : now();
-            $registration->save();
+            // Assign the current date to payment_date
+            DB::table('season_registrations')
+                ->where('user_id', $userId)
+                ->where('season_id', $activeSeasonId2)
+                ->update(['paymentDate' => now()]);
+            // Show success toast
+            $this->swalToast("The payment has been verified",
+                'info', [
+                    'icon' => 'success'
+                ]);
         }
     }
 
-    public function toggleApproval($id)
+    public function toggleApproval($userId)
     {
-        $registration = SeasonRegistration::find($id);
+        $activeSeason2 = Season::where('active', 1)->first();
+        $activeSeasonId2 = $activeSeason2 ? $activeSeason2->id : null;
+
+        $registration = SeasonRegistration::where('user_id', $userId)
+            ->where('season_id', $activeSeasonId2)
+            ->first();
         if ($registration) {
-            $registration->approval_date = $registration->approval_date ? null : now();
-            $registration->save();
+            DB::table('season_registrations')
+                ->where('user_id', $userId)
+                ->where('season_id', $activeSeasonId2)
+                ->update(['approvalDate' => now()]);
+
+            $this->swalToast("The Registration has been Approved",
+                'info', [
+                    'icon' => 'success'
+                ]);
         }
     }
 
+    #[Layout("layouts.ttc-westel-layout")]
     public function render()
     {
+        $seasonTypes = SeasonType::all();
+        $activeSeason = Season::where('active', 1)->first();
+        $activeSeasonId = $activeSeason ? $activeSeason->id : null;
+        $prices = Price::where('seasonId', $activeSeasonId)->get()->keyBy('season_type_id');
+        $approval = SeasonRegistration::where("season_id", $activeSeasonId)->get();
+
         return view('livewire.approval', [
-            'registrations' => $this->registrations,
+            'seasonTypes' => $seasonTypes,
+            'prices' => $prices,
+            'userRegistrations' => $approval,  // Pass the grouped registrations
         ]);
     }
 }
+
