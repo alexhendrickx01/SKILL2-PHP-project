@@ -34,6 +34,8 @@
                     @endforeach
                 </x-ttcw.form.select>
             </div>
+
+        {{-- Table with users --}}
             <x-ttcw.section>
                 <!-- Scrollbare container toegevoegd rondom de tabel -->
                 <div class="h-96 overflow-y-auto
@@ -56,16 +58,16 @@
                             <th>Telefoonnummer</th>
                             <th>Actief</th>
                             <th>Type</th>
-                            <th class="text-center">
-                                <a href="" class="flex justify-center">
-                                    <x-phosphor-plus-circle class="w-6 text-gray-500 hover:text-success"/>
-                                </a>
+                            <th class="text-center flex justify-center">
+                                    <x-phosphor-plus-circle class="w-6 text-gray-500 hover:text-success cursor-pointer"
+                                        wire:click="newUser()"/>
                             </th>
                         </tr>
                         </thead>
                         <tbody>
                         @foreach($users as $user)
-                            <tr class="border-t border-gray-300 [&>td]:p-2">
+                            <tr wire:key="{{ $user->id }}"
+                                class="border-t border-gray-300 [&>td]:p-2">
                                 <td class="text-left font-semibold">{{$user->name}}</td>
                                 <td>
                                     {{$user->email}}
@@ -84,7 +86,9 @@
                                 </td>
                                 <td>
                                     <div class="flex gap-1 justify-center">
-                                        <x-phosphor-pencil-line-duotone class="w-5 text-gray-500 hover:text-black"/>
+                                        <x-phosphor-pencil-line-duotone
+                                            wire:click="editUser({{ $user->id }})"
+                                            class="w-5 text-gray-500 hover:text-black cursor-pointer"/>
                                     </div>
                                 </td>
                             </tr>
@@ -140,12 +144,66 @@
                 </div>
             </x-ttcw.section>
     </div>
-    {{-- modal --}}
 
 
 
+    {{-- Modal for add and update user--}}
+    <x-dialog-modal id="userModal" wire:model.live="showModal">
+        <x-slot name="title">
+            <h2>{{ is_null($form->id) ? 'New user' : 'Edit user' }}</h2>
+        </x-slot>
+        <x-slot name="content">
+            {{-- show only if $form->id is empty --}}
+            @if(!$form->id)
+                {{-- name fields (same line)--}}
+                <div class="flex  gap-4 ">
+                    <div class="flex-1">
+                        <x-label for="first_name" value="Voornaam"/>
+                        <x-input wire:model="form.first_name" id="first_name" class="block mt-1 w-full "/>
+                    </div>
+                    <div class="flex-1">
+                        <x-label for="last_name" value="Famillienaam"/>
+                        <x-input wire:model="form.last_name" id="last_name" class="block mt-1 w-full "/>
+                    </div>
+                </div>
+            @endif
+                {{-- Email field (full width)--}}
+                <div class="mt-4">
+                    <x-label for="email" value="email"/>
+                    <x-input wire:model="form.email" id="email" type="email" class="block mt-1 w-full "/>
+                </div>
 
+                {{-- Phone Number & type on sam line --}}
+                <div class="flex gap-4 mt-4">
+                    <div class="flex-1">
+                        <x-label for="Telefoonnummer" value="Telefoonnummer"/>
+                        <x-input wire:model="form.telephone_number" id="Telefoonnummer" class="block mt-1 w-full" />
+                    </div>
+                    <div class="flex-1">
+                        <x-label for="type_id" value="Type" />
+                        <x-ttcw.form.select wire:model="form.type_id" id="type_id" class="block mt-1 w-full">
+                            <option value="">Selecteer een type</option>
+                            @foreach($uniqueTypes as $type_id)
+                                <option value="{{ $type_id->id }}">{{ $type_id->name }}</option>
+                            @endforeach
+                        </x-ttcw.form.select>
+                    </div>
+                </div>
+        </x-slot>
 
-
-
+        <x-slot name="footer">
+            <x-secondary-button @click="$wire.showModal = false">Cancel</x-secondary-button>
+            @if(is_null($form->id))
+            <x-ttcw.form.button color="success"
+                                wire:click="createUser()"
+                               class="ml-2">Save
+            </x-ttcw.form.button>
+            @else
+                <x-ttcw.form.button color="info"
+                                   wire:click="updateUser({{ $form->id }})"
+                                   class="ml-2">Save changes
+                </x-ttcw.form.button>
+            @endif
+        </x-slot>
+    </x-dialog-modal>
 </div>
