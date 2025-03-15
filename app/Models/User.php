@@ -41,6 +41,8 @@ class User extends Authenticatable
         'telephone_number',
         'type_id',
         'password',
+        'telephonenumber',
+        'type_id',
     ];
 
     /**
