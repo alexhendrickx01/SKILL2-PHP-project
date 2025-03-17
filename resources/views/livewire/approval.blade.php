@@ -39,13 +39,13 @@
                             <div class="flex items-center space-x-8">
                                 <div class="flex items-center space-x-2">
                                     <p class="text-gray-600">Betaald:</p>
-                                    <x-ttcw.form.toggle-switch color="custom" :checked="!is_null($registration->paymentDate)"
+                                    <x-ttcw.form.toggle-switch color="custom" :checked="!is_null($registration->payment_date)"
                                                                wire:model="togglePayment({{ $registration->user_id }})" />
                                 </div>
                                 <div class="flex items-center space-x-2">
                                     <p class="text-gray-600">Goedgekeurd:</p>
                                     <x-ttcw.form.toggle-switch color="custom"
-                                                               :checked="!is_null($registration->approvalDate)"
+                                                               :checked="!is_null($registration->approval_date)"
                                                                wire:click="toggleApproval({{ $registration->user_id }})" />
                                 </div>
                             </div>

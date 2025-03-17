@@ -46,7 +46,7 @@ class SeasonRegistrationSeeder extends Seeder
             'description' => 'this is dummy code',
             'payment_date' => now()->toDateString(),
             'registration_date' => now()->toDateString(),
-            'approval_date' => now()->addDay()->toDateString(),
+            'approval_date' => null,
             'ranking_id' => $rankings->random(),
             'season_type_id' => $season_types->random(),
         ]);
