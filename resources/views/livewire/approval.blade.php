@@ -35,12 +35,6 @@
                                 </div>
                             </div>
 
-                            <!-- Membership Type & Fee -->
-                            <div class="text-gray-700 text-sm">
-                                <p>{{ $registration->seasonType->name }}</p>
-                                <p class="font-bold">&euro;{{ $registration->seasonType->fee }}</p>
-                            </div>
-
                             <!-- Payment and Approval Toggles -->
                             <div class="flex items-center space-x-8">
                                 <div class="flex items-center space-x-2">

@@ -30,5 +30,25 @@ class SeasonRegistrationSeeder extends Seeder
             'ranking_id' => $rankings->random(),
             'season_type_id' => $season_types->random(),
         ]);
+        DB::table('season_registrations')->insert([
+            'user_id' => 1,
+            'season_id' => 10,
+            'description' => 'this is dummy code',
+            'payment_date' => now(),
+            'registration_date' => now()->toDateString(),
+            'approval_date' => now(),
+            'ranking_id' => $rankings->random(),
+            'season_type_id' => $season_types->random(),
+        ]);
+        DB::table('season_registrations')->insert([
+            'user_id' => 3,
+            'season_id' => 10,
+            'description' => 'this is dummy code',
+            'payment_date' => now()->toDateString(),
+            'registration_date' => now()->toDateString(),
+            'approval_date' => now()->addDay()->toDateString(),
+            'ranking_id' => $rankings->random(),
+            'season_type_id' => $season_types->random(),
+        ]);
     }
 }

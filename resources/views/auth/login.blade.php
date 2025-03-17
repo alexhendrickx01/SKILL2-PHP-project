@@ -42,7 +42,7 @@
 {{--            </div>--}}
 
             <x-danger-button class="w-full py-3 mt-2">
-                {{ __('Log in') }}
+                {{ __('Login') }}
             </x-danger-button>
 
             @if (Route::has('password.request'))
