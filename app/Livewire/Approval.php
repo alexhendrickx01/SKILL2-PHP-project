@@ -32,7 +32,7 @@ class Approval extends Component
             DB::table('season_registrations')
                 ->where('user_id', $userId)
                 ->where('season_id', $activeSeasonId2)
-                ->update(['paymentDate' => now()]);
+                ->update(['payment_date' => now()]);
             // Show success toast
             $this->swalToast("The payment has been verified",
                 'info', [
@@ -53,7 +53,7 @@ class Approval extends Component
             DB::table('season_registrations')
                 ->where('user_id', $userId)
                 ->where('season_id', $activeSeasonId2)
-                ->update(['approvalDate' => now()]);
+                ->update(['approval_date' => now()]);
 
             $this->swalToast("The Registration has been Approved",
                 'info', [
