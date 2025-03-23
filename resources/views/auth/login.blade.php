@@ -25,7 +25,6 @@
         <form method="POST" action="{{ route('login') }}" class="py-36">
             @csrf
 
-
             <div class="pt-2">
                 <x-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" placeholder="Email"/>
             </div>
@@ -41,9 +40,11 @@
 {{--                </label>--}}
 {{--            </div>--}}
 
-            <x-danger-button class="w-full py-3 mt-2">
+
+            <x-ttcw.form.button class="w-full py-3 mt-2" color="primary_filled">
                 {{ __('Log in') }}
-            </x-danger-button>
+            </x-ttcw.form.button>
+
 
             @if (Route::has('password.request'))
                 <div class="pt-2 block text-center">
