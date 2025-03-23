@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Traits\SweetAlertTrait;
 use Livewire\Component;
 use Livewire\Attributes\Layout;
+use App\Livewire\Forms\UserForm;
 
 class Users extends Component
 {
@@ -19,30 +20,63 @@ class Users extends Component
     public $showActive = false;
 
     public $showModal = false;
+    public UserForm $form;
 
-    //public $loading = 'Please wait...';
-    //public $selectedRecord;
 
 
     // toggle active/inactive users
-    public function toggleActive($userId)
+    public function toggleActive($userId): void
     {
         $user = User::find($userId);
         $user->active = !$user->active;
         $user->save();
-        $fullName = "{$user->first_name} {$user->last_name}";
+        $fullName = "$user->first_name $user->last_name";
 
         if ($user->active) {
-            $this->swalToast("<b><i>{$fullName}</i></b> has been activated",
+            $this->swalToast("<b><i>$fullName</i></b> has been activated",
                 'info', [
                     'icon' => 'success'
                 ]);
         } else {
-            $this->swalToast("<b><i>{$fullName}</i></b> has been deactivated",
+            $this->swalToast("<b><i>$fullName</i></b> has been deactivated",
                 'info', [
                     'icon' => 'info'
                 ]);
         }
+    }
+    // shows modal to create new user -- works 15-03-2025
+    public  function newUser(): void
+    {
+        $this->form->reset();
+        $this->resetErrorBag();
+        $this->showModal = true;
+    }
+
+    public function createUser(): void
+    {
+        $this->form->create();
+        $this->showModal = false;
+        $this->swalToast("The user <b><i>{$this->form->first_name} {$this->form->last_name}</i></b> has been created",
+            'info', [
+                'icon' => 'success'
+            ]);
+    }
+
+    public function editUser(User $user): void
+    {
+        $this->resetErrorBag();
+        $this->form->fill($user);
+        $this->showModal = true;
+    }
+
+    public function updateUser(User $user): void
+    {
+        $this->form->update($user);
+        $this->showModal = false;
+        $this->swalToast("The user <b><i>{$this->form->first_name}</i></b>  has been updated",
+            'info', [
+                'icon' => 'success'
+            ]);
     }
 
     #[Layout('layouts.ttc-westel-layout')]

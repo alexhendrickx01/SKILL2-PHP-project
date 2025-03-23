@@ -1,6 +1,8 @@
 <?php
 
+
 use App\Livewire\Admin\TrainingAttendance;
+use App\Livewire\Approval;
 use App\Livewire\Admin\Users;
 use App\Livewire\Registration;
 use App\Livewire\Admin\Registrations;
@@ -9,6 +11,7 @@ use Illuminate\Support\Facades\Route;
 
 route::view('/', 'home') -> name('home');
 Route::get('/registration', Registration::class)->name('registration');
+Route::get('/approval', Approval::class)->name('approval');
 Route::get('trainingen', TrainingAanwezigheid::class)->name('training');
 Route::prefix('admin')
     ->name('admin.')
