@@ -22,6 +22,7 @@ class Training extends Model
         return $this->belongsTo(TrainingType::class, 'training_type_id');
     }
 
+
     public function trainingDay()
     {
         return $this->belongsTo(TrainingDay::class, 'training_day_id');
