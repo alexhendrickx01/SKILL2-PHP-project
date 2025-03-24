@@ -35,9 +35,14 @@ class User extends Authenticatable
      * @var array<int, string>
      */
     protected $fillable = [
-        'name',
+        'first_name',
+        'last_name',
         'email',
+        'telephone_number',
+        'type_id',
         'password',
+        'telephonenumber',
+        'type_id',
     ];
 
     /**
@@ -73,4 +78,17 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function type()
+    {
+        return $this->belongsTo(Type::class);
+    }
+
+
+    public function scopeSearchName($query, $search = '%')
+    {
+        return $query->whereRaw('first_name || " " || last_name LIKE ?', ["%{$search}%"]);
+    }
+
+
 }
