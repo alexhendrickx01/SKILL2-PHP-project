@@ -41,9 +41,9 @@
 {{--                </label>--}}
 {{--            </div>--}}
 
-            <x-danger-button class="w-full py-3 mt-2">
+            <x-ttcw.form.button class="w-full py-3 mt-2 text-center" color="primary_filled">
                 {{ __('Log in') }}
-            </x-danger-button>
+            </x-ttcw.form.button>
 
             @if (Route::has('password.request'))
                 <div class="pt-2 block text-center">
