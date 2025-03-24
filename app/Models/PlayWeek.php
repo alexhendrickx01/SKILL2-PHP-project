@@ -12,8 +12,4 @@ class PlayWeek extends Model
     {
         return $this->hasMany(PlayWeekTeam::class);
     }
-    public function selections()
-    {
-        return $this->hasMany(Selection::class);
-    }
 }
