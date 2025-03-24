@@ -1,12 +1,14 @@
 <?php
 
-use App\Livewire\TrainingAanwezigheid;
+use App\Livewire\TrainingsAttendance;
+use App\Livewire\GamesAttendance;
 use Illuminate\Support\Facades\Route;
 
 route::view('/', 'home') -> name('home');
 Route::view('/registration', 'livewire.registration') -> name('Registration');
 Route::view('/registrations', 'livewire.admin.registrations') -> name('Registrations');
-Route::get('trainingen', TrainingAanwezigheid::class)->name('training');
+Route::get('trainings', TrainingsAttendance::class)->name('trainings');
+Route::get('matches', GamesAttendance::class)->name('matches');
 
 
 Route::middleware([

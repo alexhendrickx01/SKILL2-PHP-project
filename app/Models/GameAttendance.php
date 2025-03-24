@@ -8,4 +8,14 @@ use Illuminate\Database\Eloquent\Model;
 class GameAttendance extends Model
 {
     protected $guarded = ['id', 'remark'];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
+
+    public function playweekTeam()
+    {
+        return $this->belongsTo(PlayWeekTeam::class);
+    }
 }
