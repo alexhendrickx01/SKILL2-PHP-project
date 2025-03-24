@@ -9,7 +9,7 @@ class TrainingAttendance extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['comment' ];
+    protected $fillable = ['training_day_id', 'training_type_id', 'user_id' , 'comment' ];
 
     public function training()
     {

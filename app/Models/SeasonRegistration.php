@@ -2,15 +2,18 @@
 
 namespace App\Models;
 
+use App\Livewire\Forms\RegistrationForm;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Livewire\Attributes\Validate;
 
 class SeasonRegistration extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['user_id', 'ranking_id', 'season_id'];
+    protected $guarded = ['id'];
+    protected $fillable = ['user_id', 'ranking_id', 'season_id', 'season_type_id','description','payment_date','registration_date','approval_date'];
 
     // relation to user
     public  function user()
