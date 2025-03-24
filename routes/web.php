@@ -1,6 +1,8 @@
 <?php
+
 use App\Livewire\Admin\TrainingAttendance;
 use App\Livewire\Approval;
+
 use App\Livewire\Admin\Users;
 use App\Livewire\Registration;
 use App\Livewire\Admin\Registrations;
@@ -10,14 +12,18 @@ use Illuminate\Support\Facades\Route;
 
 route::view('/', 'home') -> name('home');
 Route::get('/registration', Registration::class)->name('registration');
+
+
+Route::get('training-attendance', TrainingAttendance::class)->name('training-attendance');
+
 Route::get('/approval', Approval::class)->name('approval');
 Route::get('trainings', TrainingsAttendance::class)->name('trainings');
 Route::get('matches', GamesAttendance::class)->name('matches');
+
 Route::prefix('admin')
     ->name('admin.')
     ->group(function () {
         Route::get('registrations', Registrations::class)->name('registrations');
-        Route::get('users', Users::class)->name('users');
     });
 
 Route::middleware([

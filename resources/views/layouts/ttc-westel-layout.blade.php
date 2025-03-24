@@ -19,6 +19,9 @@
     </header>
     <main class="container mx-auto flex-1 px-4">
         {{-- Title --}}
+        <h1 class="text-3xl mb-4">
+            {{ $subtitle ?? $title ?? "" }}
+        </h1>
         {{-- Main content --}}
         {{ $slot }}
     </main>
