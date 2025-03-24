@@ -24,14 +24,14 @@ class GamesAttendance extends Component
 
     public function toggleAttendance($teamId, $userId, $playweekId)
     {
-        $attendance = GamesAttendance::where([
+        $attendance = GameAttendance::where([
             'team_id' => $teamId,
             'play_week_id' => $playweekId,
             'user_id' => $userId,
         ])->first();
 
         if (!$attendance) {
-            GamesAttendance::create([
+            GameAttendance::create([
                 'team_id' => $teamId,
                 'play_week_id' => $playweekId,
                 'user_id' => $userId,
