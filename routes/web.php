@@ -14,7 +14,6 @@ route::view('/', 'home') -> name('home');
 Route::get('/registration', Registration::class)->name('registration');
 
 
-Route::get('training-attendance', TrainingAttendance::class)->name('training-attendance');
 
 Route::get('/approval', Approval::class)->name('approval');
 Route::get('trainings', TrainingsAttendance::class)->name('trainings');
@@ -24,6 +23,9 @@ Route::prefix('admin')
     ->name('admin.')
     ->group(function () {
         Route::get('registrations', Registrations::class)->name('registrations');
+        Route::get('users', Users::class)->name('users');
+        Route::get('training-attendance', TrainingAttendance::class)->name('training-attendance');
+
     });
 
 Route::middleware([
