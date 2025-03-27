@@ -88,7 +88,6 @@ class Users extends Component
         $this->typeform->fill($type);
         $this->showTypeModal = true;
     }
-
     public function updateType(Type $type): void
     {
         $this->typeform->update($type);
@@ -98,7 +97,6 @@ class Users extends Component
                 'icon' => 'success'
             ]);
     }
-
 
     public function deleteType(Type $type): void
     {
