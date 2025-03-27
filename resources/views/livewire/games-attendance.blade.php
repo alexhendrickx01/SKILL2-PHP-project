@@ -1,6 +1,4 @@
 <div x-data="{ showForm: false }" class="flex flex-col gap-4 w-full max-w-4xl mx-auto">
-    <h1 class="text-4xl font-bold mb-4 text-center my-4 text-secondary">Overzicht aanwezigheid wedstrijden</h1>
-
     <!-- Knoppen om te wisselen -->
     <div class="flex justify-between">
         <x-button class="bg-primary mb-3" x-show="!showForm" x-on:click="showForm = true">Aanwezigheid indienen</x-button>
