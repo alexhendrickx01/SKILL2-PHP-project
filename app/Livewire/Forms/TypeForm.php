@@ -20,8 +20,7 @@ class TypeForm extends Form
             'name' => $this->name,
         ]);
     }
-
-// update type
+    // update type
     public function update(Type $type): void
     {
         $this->validate();
@@ -29,8 +28,5 @@ class TypeForm extends Form
             'name' => $this->name,
         ]);
     }
-
-
-
 }
 

@@ -202,7 +202,6 @@
         </x-slot>
     </x-dialog-modal>
 
-
     {{-- Modal for types --}}
     <x-dialog-modal id="showTypeModal" wire:model.live="showTypeModal">
         <x-slot name="title">
@@ -223,15 +222,4 @@
             @endif
         </x-slot>
     </x-dialog-modal>
-
-
-
-
-
-
-
-
-
-
-
 </div>
