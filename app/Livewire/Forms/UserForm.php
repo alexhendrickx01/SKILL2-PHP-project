@@ -24,20 +24,6 @@ class UserForm extends Form
     #[Validate('required|exists:types,id', as: 'type')]
     public $type_id = null;
 
-    // make new user
-    public function create(): void
-    {
-            $this->validate();
-            User::create([
-                'first_name' => $this->first_name,
-                'last_name' => $this->last_name,
-                'email' => $this->email,
-                'telephone_number' => $this->telephone_number,
-                'type_id' => $this->type_id,
-                'password' => bcrypt(Str::random(10)), // Generate a random password
-            ]);
-    }
-
     // update selected user
     public function update(User $user): void
     {
