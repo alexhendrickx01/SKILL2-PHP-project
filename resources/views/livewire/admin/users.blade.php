@@ -119,7 +119,7 @@
                         <tr class="text-left bg-gray-200 [&>th]:p-2">
                             <th>Naam</th>
                             <th class="text-center">
-                                    <x-phosphor-plus-circle class="w-6 text-gray-500 hover:text-success"
+                                    <x-phosphor-plus-circle class="w-6 text-gray-500 hover:text-success "
                                                             wire:click="newType()"/>
                             </th>
                         </tr>
@@ -201,7 +201,6 @@
             @endif
         </x-slot>
     </x-dialog-modal>
-
     {{-- Modal for types --}}
     <x-dialog-modal id="showTypeModal" wire:model.live="showTypeModal">
         <x-slot name="title">
