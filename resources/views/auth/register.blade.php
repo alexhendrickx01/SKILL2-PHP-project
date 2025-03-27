@@ -6,6 +6,13 @@
         </div>
 
         <x-validation-errors class="mb-4" />
+        @if ($errors->any())
+            <div class="mb-4">
+                <ul class="list-disc list-inside text-sm text-red-600">
+                    <li>{{ $error }}</li>
+                </ul>
+            </div>
+        @endif
 
         <form method="POST" action="{{ route('register') }}">
             @csrf
