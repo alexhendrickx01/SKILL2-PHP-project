@@ -47,7 +47,6 @@ class Users extends Component
         }
     }
 
-
     // edit user
     public function editUser(User $user): void
     {
@@ -106,15 +105,6 @@ class Users extends Component
                 'icon' => 'info'
             ]);
     }
-
-
-
-
-
-
-
-
-
 
     #[Layout('layouts.ttc-westel-layout')]
     public function render()
