@@ -1,5 +1,4 @@
 <div>
-    <h1 class="text-4xl font-bold mb-4 text-center my-4 text-secondary">Overzicht aanwezigheid trainingen</h1>
     <div class="flex w-full flex-col gap-4 bg-gray-400 rounded-2xl p-3 overflow-hidden max-h-[500px] overflow-y-auto">
         <div class="overflow-hidden rounded-radius max-h-[500px] overflow-y-auto">
             @foreach($trainings as $training)
