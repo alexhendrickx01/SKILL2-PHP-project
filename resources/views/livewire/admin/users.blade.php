@@ -27,7 +27,7 @@
                                     wire:model.live="type"
                                    class="block mt-1">
                     <option value="%">Alle Types</option>
-                    @foreach($allTypes as $t)
+                    @foreach($uniqueTypes as $t)
                         <option value="{{ $t->id }}">
                             {{ $t->name }}
                         </option>
@@ -59,8 +59,6 @@
                             <th>Actief</th>
                             <th>Type</th>
                             <th class="text-center flex justify-center">
-                                    <x-phosphor-plus-circle class="w-6 text-gray-500 hover:text-success cursor-pointer"
-                                        wire:click="newUser()"/>
                             </th>
                         </tr>
                         </thead>
@@ -121,9 +119,8 @@
                         <tr class="text-left bg-gray-200 [&>th]:p-2">
                             <th>Naam</th>
                             <th class="text-center">
-                                <a href="" class="flex justify-center">
-                                    <x-phosphor-plus-circle class="w-6 text-gray-500 hover:text-success"/>
-                                </a>
+                                    <x-phosphor-plus-circle class="w-6 text-gray-500 hover:text-success "
+                                                            wire:click="newType()"/>
                             </th>
                         </tr>
                         </thead>
@@ -133,8 +130,10 @@
                                 <td>{{ $type->name }}</td>
                                 <td>
                                     <div class="flex gap-1 justify-center">
-                                        <x-phosphor-pencil-line-duotone class="w-5 text-gray-500 hover:text-black"/>
-                                        <x-phosphor-trash-duotone class="w-5 text-gray-500 hover:text-error"/>
+                                        <x-phosphor-pencil-line-duotone class="w-5 text-gray-500 hover:text-black"
+                                                                        wire:click="editType({{ $type->id }})"/>
+                                        <x-phosphor-trash-duotone class="w-5 text-gray-500 hover:text-error"
+                                                                  wire:click="deleteType({{ $type->id }})"/>
                                     </div>
                                 </td>
                             </tr>
@@ -145,8 +144,6 @@
             </x-ttcw.section>
     </div>
 
-
-
     {{-- Modal for add and update user--}}
     <x-dialog-modal id="userModal" wire:model.live="showModal">
         <x-slot name="title">
@@ -154,8 +151,8 @@
         </x-slot>
         <x-slot name="content">
             {{-- show only if $form->id is empty --}}
+            {{--
             @if(!$form->id)
-                {{-- name fields (same line)--}}
                 <div class="flex  gap-4 ">
                     <div class="flex-1">
                         <x-label for="first_name" value="Voornaam"/>
@@ -166,13 +163,12 @@
                         <x-input wire:model="form.last_name" id="last_name" class="block mt-1 w-full "/>
                     </div>
                 </div>
-            @endif
+            @endif--}}
                 {{-- Email field (full width)--}}
                 <div class="mt-4">
                     <x-label for="email" value="email"/>
                     <x-input wire:model="form.email" id="email" type="email" class="block mt-1 w-full "/>
                 </div>
-
                 {{-- Phone Number & type on sam line --}}
                 <div class="flex gap-4 mt-4">
                     <div class="flex-1">
@@ -190,7 +186,6 @@
                     </div>
                 </div>
         </x-slot>
-
         <x-slot name="footer">
             <x-secondary-button @click="$wire.showModal = false">Cancel</x-secondary-button>
             @if(is_null($form->id))
@@ -203,6 +198,26 @@
                                    wire:click="updateUser({{ $form->id }})"
                                    class="ml-2">Save changes
                 </x-ttcw.form.button>
+            @endif
+        </x-slot>
+    </x-dialog-modal>
+    {{-- Modal for types --}}
+    <x-dialog-modal id="showTypeModal" wire:model.live="showTypeModal">
+        <x-slot name="title">
+            <h2>{{ is_null($typeform->id) ? 'New Type' : 'Edit Type' }}</h2>
+        </x-slot>
+        <x-slot name="content">
+            <div class="mt-4">
+                <x-label for="name" value="Name"/>
+                <x-input wire:model="typeform.name" id="name" class="block mt-1 w-full"/>
+            </div>
+        </x-slot>
+        <x-slot name="footer">
+            <x-secondary-button @click="$wire.showTypeModal = false">Cancel</x-secondary-button>
+            @if(is_null($typeform->id))
+                <x-ttcw.form.button color="success" wire:click="createType()" class="ml-2">Save</x-ttcw.form.button>
+            @else
+                <x-ttcw.form.button color="info" wire:click="updateType({{ $typeform->id }})" class="ml-2">Save changes</x-ttcw.form.button>
             @endif
         </x-slot>
     </x-dialog-modal>
