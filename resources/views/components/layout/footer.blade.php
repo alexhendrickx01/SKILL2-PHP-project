@@ -1,4 +1,4 @@
-<footer class="container mx-auto p-4 text-sm border-t bg-white">
+<footer class="w-full mx-auto p-4 text-sm border-t bg-white">
     <div class="flex justify-center items-center text-center space-x-2 my-2">
         <div>
             <x-ttcw.logo class="w-8 h-8"/>

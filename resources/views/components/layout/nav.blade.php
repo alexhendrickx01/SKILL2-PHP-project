@@ -91,13 +91,13 @@
 {{--            <x-ttcw.form.button href="{{ route('login') }}" :active="request()->routeIs('login')"  color="primary_filled">--}}
 {{--                Login--}}
 {{--            </x-ttcw.form.button>--}}
-            <x-nav-link href="{{ route('login') }}" :active="request()->routeIs('login')" color="primary_filled">
+            <x-ttcw.form.button href="{{ route('login') }}" :active="request()->routeIs('login')" color="primary_filled">
                 Login
+            </x-ttcw.form.button>
 
-            </x-nav-link>
-                <x-ttcw.form.button href="{{ route('register') }}" class="bg-white text-red-700 border-y-primary border-x-primary hover:bg-red-500/10">
-                    Registreren
-                </x-ttcw.form.button>
+            <x-ttcw.form.button href="{{ route('register') }}" class="bg-white !text-red-700 border-y-primary border-x-primary hover:bg-red-500/10">
+                Registreren
+            </x-ttcw.form.button>
 
         @endguest
     </div>
