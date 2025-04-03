@@ -14,6 +14,8 @@
         'secondary' => 'bg-white text-[#7BBCC4] hover:bg-secondary/10 active:bg-secondary/20 focus:border-secondary focus:ring-secondary',
         'success' => 'bg-success hover:bg-success-dark active:bg-success-darker focus:border-success-dark focus:ring-success-dark',
         'black2' => 'bg-black2 hover:bg-black2-dark active:bg-black2-darker focus:border-black2-dark focus:ring-black2-dark',
+        'secondary_filled' => 'bg-secondary hover:bg-secondary-darker active:bg-secondary-darker focus:border-secondary-dark focus:ring-secondary-dark',
+
     ];
     $style = $options[$color] ?? $options['dark'];
     if($disabled) {

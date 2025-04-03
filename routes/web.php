@@ -2,6 +2,7 @@
 
 use App\Livewire\Admin\Mail;
 use App\Livewire\Admin\TrainingAttendance;
+use App\Livewire\Admin\TrainingBooking;
 use App\Livewire\Approval;
 use App\Livewire\Admin\Users;
 use App\Livewire\Registration;
@@ -26,6 +27,7 @@ Route::prefix('admin')
         Route::get('training-attendance', TrainingAttendance::class)->name('training-attendance');
         Route::get('approval', Approval::class)->name('approval');
         Route::get('mails', Mail::class)->name('mails');
+        Route::get('training-inplannen', TrainingBooking::class)->name('training-inplannen');
     });
 
 Route::middleware([

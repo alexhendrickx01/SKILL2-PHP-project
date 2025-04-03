@@ -148,6 +148,7 @@
     <x-dialog-modal id="userModal" wire:model.live="showModal">
         <x-slot name="title">
             <h2>{{ is_null($form->id) ? 'New user' : 'Edit user' }}</h2>
+            <p>{{ $form->id }}</p>
         </x-slot>
         <x-slot name="content">
             {{-- show only if $form->id is empty --}}
