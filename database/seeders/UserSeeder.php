@@ -17,12 +17,12 @@ class UserSeeder extends Seeder
         DB::table('users')->insert(
             [
                 [
-                    'first_name' => 'Gebruiker',
+                    'first_name' => 'dummyTrainer',
                     'last_name' => 'Test',
                     'email' => 'gebruiker@test.com',
                     'telephone_number' => '+32411111111',
                     'password' => Hash::make('1234'),
-                    'type_id' => 1,
+                    'type_id' => 3,
                     'active' => True,
                     'created_at' => now(),
                 ],
@@ -53,6 +53,16 @@ class UserSeeder extends Seeder
                     'telephone_number' => '+32444444444',
                     'password' => Hash::make('1234'),
                     'type_id' => 4,
+                    'active' => True,
+                    'created_at' => now(),
+                ],
+                [
+                    'first_name' => 'Basje',
+                    'last_name' => 'Test',
+                    'email' => 'basje@test.com',
+                    'telephone_number' => '+32411111112',
+                    'password' => Hash::make('1234'),
+                    'type_id' => 3,
                     'active' => True,
                     'created_at' => now(),
                 ],
