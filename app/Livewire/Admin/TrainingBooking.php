@@ -22,7 +22,7 @@ class TrainingBooking extends Component
     public $currentTraining;
 
 
-    #[Layout('layouts.ttc-westel-layout', ['title' => 'Training Inplannen', 'description' => 'Als trainer kan ik mijn eigen trainingen inplannen.',])]
+    #[Layout('layouts.ttc-westel-layout', ['title' => 'Training Inplannen', 'description' => 'Als trainer kan ik mijn eigen trainingen inplannen.'])]
 
     public function mount()
     {
