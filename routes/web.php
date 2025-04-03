@@ -1,5 +1,6 @@
 <?php
 
+use App\Livewire\Admin\Mail;
 use App\Livewire\Admin\TrainingAttendance;
 use App\Livewire\Admin\TrainingBooking;
 use App\Livewire\Approval;
@@ -15,7 +16,6 @@ Route::get('/registration', Registration::class)->name('registration');
 
 
 
-Route::get('/approval', Approval::class)->name('approval');
 Route::get('trainings', TrainingsAttendance::class)->name('trainings');
 Route::get('matches', GamesAttendance::class)->name('matches');
 
@@ -24,8 +24,10 @@ Route::prefix('admin')
     ->group(function () {
         Route::get('registrations', Registrations::class)->name('registrations');
         Route::get('users', Users::class)->name('users');
+        Route::get('training-attendance', TrainingAttendance::class)->name('training-attendance');
+        Route::get('approval', Approval::class)->name('approval');
+        Route::get('mails', Mail::class)->name('mails');
         Route::get('training-inplannen', TrainingBooking::class)->name('training-inplannen');
-
     });
 
 Route::middleware([
