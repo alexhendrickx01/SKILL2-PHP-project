@@ -55,7 +55,7 @@
                                     <label class="block font-semibold text-gray-700">Type lidmaatschap</label>
                                     <x-ttcw.form.select id="type"
                                                         wire:model="type" class="mt-1 p-2 w-60 border rounded">
-                                        <option value="" selected disabled>Selecteer</option>
+                                        <option value="" selected>Selecteer</option>
                                         @foreach($seasonTypes as $type)
                                             <option value="{{ $type->id }}">
                                                 {{ $type->name }} - €{{ $prices[$type->id]->price ?? 'N/A' }}
