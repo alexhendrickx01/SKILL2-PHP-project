@@ -1,5 +1,6 @@
 <?php
 
+use App\Livewire\Admin\Seizoenen;
 use App\Livewire\Admin\TrainingAttendance;
 use App\Livewire\Approval;
 use App\Livewire\Admin\Users;
@@ -24,7 +25,7 @@ Route::prefix('admin')
         Route::get('registrations', Registrations::class)->name('registrations');
         Route::get('users', Users::class)->name('users');
         Route::get('training-attendance', TrainingAttendance::class)->name('training-attendance');
-
+        Route::get('seizoenen', Seizoenen::class)->name('seizoenen');
     });
 
 Route::middleware([
