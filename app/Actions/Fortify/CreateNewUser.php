@@ -24,9 +24,10 @@ class CreateNewUser implements CreatesNewUsers
             'last_name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'password' => $this->passwordRules(),
-            'phonenumber' => ['required', 'string', 'max:255'],
+            'phonenumber' => ['required', 'string', 'max:255', 'unique:users'],
             'terms' => Jetstream::hasTermsAndPrivacyPolicyFeature() ? ['accepted', 'required'] : '',
         ])->validate();
+
 
         return User::create([
             'firstname' => $input['first_name'],

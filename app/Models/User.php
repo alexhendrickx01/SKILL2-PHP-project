@@ -16,7 +16,6 @@ class User extends Authenticatable
     use HasFactory;
     use HasProfilePhoto;
     use Notifiable;
-    use TwoFactorAuthenticatable;
 
     public function attendedTrainings()
     {
@@ -35,10 +34,9 @@ class User extends Authenticatable
      * @var array<int, string>
      */
     protected $fillable = [
-        'first_name',
-        'last_name',
+        'firstname',
+        'lastname',
         'email',
-        'telephone_number',
         'type_id',
         'password',
         'telephonenumber',

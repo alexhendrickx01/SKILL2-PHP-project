@@ -3,7 +3,6 @@
 use App\Livewire\Admin\TrainingAttendance;
 use App\Livewire\Admin\TrainingBooking;
 use App\Livewire\Approval;
-
 use App\Livewire\Admin\Users;
 use App\Livewire\Registration;
 use App\Livewire\Admin\Registrations;
