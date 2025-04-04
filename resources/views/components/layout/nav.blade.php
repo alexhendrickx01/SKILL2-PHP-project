@@ -14,7 +14,7 @@
     <div class="flex space-x-4">
         <x-nav-link href="{{  route('home')}}" :active="request()->routeIs('home')">Home</x-nav-link>
         <div x-data="{ open: false }" class="relative">
-            <x-nav-link :active="request()->routeIs('aanwezigheid') || request()->routeIs('trainings') || request()->routeIs('matches')" x-on:click="open = !open" x-on:click.away="open = false" class="relative">
+            <x-nav-link :active="request()->routeIs('aanwezigheid') || request()->routeIs('trainings') || request()->routeIs('matches')" x-on:click="open = !open" x-on:click.away="open = false" class="relative cursor-pointer">
                 Aanwezigheid
                 <x-phosphor-caret-down class="size-4" x-show="!open"/>
                 <x-phosphor-caret-up class="size-4" x-show="open"/>
@@ -28,7 +28,7 @@
         <x-nav-link href=" {{ route('registration') }}" :active="request()->routeIs('registration')">Inschrijven</x-nav-link>
         <x-nav-link href="" :active="request()->routeIs('trainingen')" >Trainingen</x-nav-link>
         <div x-data="{ open: false }" class="relative">
-            <x-nav-link :active="request()->routeIs('wedstrijden')" x-on:click="open = !open" x-on:click.away="open = false" class="relative">
+            <x-nav-link :active="request()->routeIs('wedstrijden')" x-on:click="open = !open" x-on:click.away="open = false" class="relative cursor-pointer">
                 Wedstrijden
                 <x-phosphor-caret-down class="size-4" x-show="!open"/>
                 <x-phosphor-caret-up class="size-4" x-show="open"/>

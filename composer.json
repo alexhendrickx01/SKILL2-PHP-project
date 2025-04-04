@@ -7,7 +7,7 @@
     "require": {
         "php": "^8.2",
         "blade-ui-kit/blade-heroicons": "^2.5",
-        "blade-ui-kit/blade-icons": "^1.7",
+        "blade-ui-kit/blade-icons": "^1.8",
         "codeat3/blade-microns": "^1.6",
         "codeat3/blade-phosphor-icons": "^2.2",
         "codeat3/blade-simple-icons": "^6.5",

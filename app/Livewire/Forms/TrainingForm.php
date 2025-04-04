@@ -6,12 +6,15 @@ use App\Models\Training;
 use App\Models\TrainingDay;
 use App\Models\TrainingType;
 use App\Models\User;
+use App\Traits\SweetAlertTrait;
 use Carbon\Carbon;
 use Livewire\Attributes\Validate;
 use Livewire\Form;
 
 class TrainingForm extends Form
 {
+    use SweetAlertTrait;
+
     public $id = null;
 
     #[Validate('required')]
@@ -20,7 +23,7 @@ class TrainingForm extends Form
     #[Validate('required|exists:training_types,id')]
     public $training_type_id = null;
 
-    #[Validate('nullable|exists:users,id')]
+    #[Validate('required|exists:users,id')]
     public $user_id = null;
 
     #[Validate('required|date_format:H:i')]
@@ -32,23 +35,43 @@ class TrainingForm extends Form
     #[Validate('required|date_format:d-m-Y')]
     public $date = null;
 
-    public function create(): void
+    // Optimalisatie nodig
+    public function create(): bool
     {
-        if ($this->user_id == null) {
-            $this->training_type_id = 2;
-            $this->user_id = null;
-        } else {
-            $this->training_type_id = 1;
-        }
+        // Training type bepalen op basis van user_id
+        $this->training_type_id = ($this->user_id === 1) ? 2 : 1;
 
-        // Convert the date to the desired format
+        // Datum formatteren
         $formattedDate = Carbon::createFromFormat('Y-m-d', $this->date)->format('d/m/Y');
 
-        $trainingDay = TrainingDay::create([
-            'date' => $formattedDate,
-        ]);
+        // Bestaat de dag al?
+        $existingDay = TrainingDay::where('date', $formattedDate)->first();
 
-        $this->training_day_id = $trainingDay->id;
+        if ($existingDay) {
+            $this->training_day_id = $existingDay->id;
+
+            // Check op overlappingen met bestaande trainingen op deze dag
+            $overlap = Training::where('training_day_id', $this->training_day_id)
+                ->where(function ($query) {
+                    $query->whereBetween('startTime', [$this->startTime, $this->endTime])
+                        ->orWhereBetween('endTime', [$this->startTime, $this->endTime])
+                        ->orWhere(function ($query) {
+                            $query->where('startTime', '<=', $this->startTime)
+                                ->where('endTime', '>=', $this->endTime);
+                        });
+                })->exists();
+
+            if ($overlap) {
+                // Er is een overlapping, dus training mag niet worden aangemaakt
+                return false;
+            }
+        } else {
+            // Maak nieuwe training_day aan
+            $newDay = TrainingDay::create(['date' => $formattedDate]);
+            $this->training_day_id = $newDay->id;
+        }
+
+        // Training aanmaken
         Training::create([
             'training_day_id' => $this->training_day_id,
             'training_type_id' => $this->training_type_id,
@@ -56,18 +79,42 @@ class TrainingForm extends Form
             'startTime' => $this->startTime,
             'endTime' => $this->endTime,
         ]);
+
+        return true;
     }
 
-    public function update(Training $training): void
+
+
+
+    public function update(Training $training): bool
     {
-        $this->validate();
+        // Zorg dat beide tijden correct geïnterpreteerd worden als Carbon-objecten
+        $start = Carbon::createFromFormat('H:i', $this->startTime);
+        $end = Carbon::createFromFormat('H:i', $this->endTime);
+
+        // Valideer dat eindtijd na starttijd ligt
+        if ($end->lessThanOrEqualTo($start)) {
+            return false;
+        }
+
+
+        $formattedDate = Carbon::createFromFormat('Y-m-d', $this->date)->format('d/m/Y');
+
+
+        // Update de datum in de gekoppelde tabel
+        $training->trainingDay->update([
+            'date' => $formattedDate,
+        ]);
+
+        // Update de Training zelf
         $training->update([
             'training_day_id' => $this->training_day_id,
             'training_type_id' => $this->training_type_id,
             'user_id' => $this->user_id,
             'startTime' => $this->startTime,
             'endTime' => $this->endTime,
-            'date' => $this->date,
         ]);
+        return true;
+
     }
 }

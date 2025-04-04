@@ -13,17 +13,17 @@
                 </div>
 
                 <!-- Tijdstip Van en Tot -->
-                <div class="flex flex-row w-2/3 gap-4">
-                    <div class="w-1/2">
+                <div class="flex flex-row w-2/3 gap-3">
+                    <div class="w-full">
                         <p>Tijdstip*</p>
-                        <div class="flex items-center">
-                            <label for="startTime" class="block text-sm font-medium text-gray-700">Van</label>
+                        <div class="flex items-center gap-x-2">
+                            <label for="startTime" class="block text-sm font-medium text-gray-700">Van: </label>
                             <input wire:model="form.startTime" id="startTime" type="time" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
                         </div>
                     </div>
-                    <div class="w-1/2">
-                        <div class="flex items-center p-6">
-                            <label for="endTime" class="block text-sm font-medium text-gray-700">Tot</label>
+                    <div class="w-full">
+                        <div class="flex items-center pt-6 gap-x-2">
+                            <label for="endTime" class="block text-sm font-medium text-gray-700">Tot: </label>
                             <input wire:model="form.endTime" id="endTime" type="time" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
                         </div>
                     </div>
@@ -41,12 +41,11 @@
                 <div class="w-2/3">
                     <label for="trainer" class="block text-sm font-medium text-gray-700">Trainer</label>
                     <select wire:model.live="form.user_id" id="trainer" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
-                        <option value="">Geen trainer</option>
+                        <option>Kies een optie</option>
 
-                        @foreach($unique_trainings as $unique_training)
-                            @if($unique_training->user)
-                                <option value="{{ $unique_training->user->id }}">{{ $unique_training->user->first_name }}</option>
-                            @endif
+                        @foreach($trainers as $trainer)
+                            <option value="{{ $trainer->id }}">{{ $trainer->first_name }}</option>
+
                         @endforeach
                     </select>
                 </div>
@@ -57,11 +56,15 @@
 
         <!-- Training inplannen knop -->
         <div class="mt-4">
-            <x-ttcw.form.button color="primary_filled"
-                                wire:click="createTraining()"
-                                class="w-full">Training Inplannen
+            <x-ttcw.form.button
+                color="primary_filled"
+                wire:click="createTraining"
+                class="w-full"
+                :disabled="!$this->formIsValid">
+                Training Inplannen
             </x-ttcw.form.button>
         </div>
+
     </div>
 
     <div class="h-96 overflow-y-auto
@@ -106,89 +109,80 @@
 
     <x-dialog-modal id="trainingModal"
                     wire:model.live="showModal">
-        <x-slot name="title">
-            <h2>Bijwerken
 
-            </h2>
+        <x-slot name="title">
+            <div class="flex justify-between items-start">
+                <h2>Bijwerken</h2>
+                <x-microns-delete
+                    class="w-8 h-8 cursor-pointer transition"
+                    wire:click="deleteTraining({{ $form->id }})"
+                />
+            </div>
         </x-slot>
+
         <x-slot name="content">
-            <p>{{ $form->id }}</p>
-            <div class="p-4 border border-gray-300 rounded-lg shadow-md">
+            <div>
                 <div class="flex flex-col gap-4 mb-4">
                     <!-- Datum en Tijdstip naast elkaar -->
-                    <div class="flex flex-row justify-between w-full gap-4">
+                    <div class="grid grid-cols-2 gap-4 w-full">
                         <!-- Datum -->
-                        <div class="w-1/3">
+                        <div>
                             <label for="date" class="block text-sm font-medium text-gray-700">Datum*</label>
-                            <input type="date" id="date" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" value="{{ \Carbon\Carbon::parse($form->date)->format('Y-m-d') }}">
+                            <input type="date" id="date"
+                                   wire:model.defer="form.date"
+                                   class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
                         </div>
-
-
 
                         <!-- Tijdstip Van en Tot -->
-                        <div class="flex flex-row w-2/3 gap-4">
+                        <div class="flex flex-row gap-4">
+                            <!-- Van -->
                             <div class="w-1/2">
-                                <p>Tijdstip*</p>
-                                <div class="flex items-center">
-                                    <label for="startTime" class="block text-sm font-medium text-gray-700">Van</label>
-                                    <input type="time" id="startTime" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" value="{{ $form->startTime }}">
-                                </div>
+                                <label for="startTime" class="block text-sm font-medium text-gray-700">Van</label>
+                                <input type="time" id="startTime"
+                                       wire:model.defer="form.startTime"
+                                       class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
                             </div>
+
+                            <!-- Tot -->
                             <div class="w-1/2">
-                                <div class="flex items-center p-6">
-                                    <label for="endTime" class="block text-sm font-medium text-gray-700">Tot</label>
-                                    <input type="time" id="endTime" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" value="{{ $form->endTime }}">
-                                </div>
+                                <label for="endTime" class="block text-sm font-medium text-gray-700">Tot</label>
+                                <input type="time" id="endTime"
+                                       wire:model.defer="form.endTime"
+                                       class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
                             </div>
                         </div>
-                    </div>
-
-                    <div class="flex flex-row justify-start gap-4 items-end">
-                        <!-- Herhaling knop -->
-                        <div class="w-1/3">
-                            <x-ttcw.form.button class="w-full px-4 py-2" color="secondary_filled">
-                                Herhaling
-                            </x-ttcw.form.button>
-                        </div>
-                        <!-- Trainer select -->
-                        <div class="w-2/3">
-                            <label for="trainer" class="block text-sm font-medium text-gray-700">Trainer</label>
-                            <select id="trainer" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
-                                <option>Geen trainer</option>
-
-                                @foreach($unique_trainings as $unique_training)
-                                    @if($unique_training->user)
-                                        <option value="{{ $unique_training->user->id }}" {{ $unique_training->user->id == $form->user_id ? 'selected' : '' }}>
-                                            {{ $unique_training->user->first_name }}
-                                        </option>
-                                    @else
-                                        <option>Geen trainer</option>
-                                    @endif
-                                @endforeach
-
-                                <!-- Als je een specifieke user_id hebt die niet in $unique_trainings zit -->
-                                @if($form->user_id && !$unique_trainings->contains('user_id', $form->user_id))
-                                    <option value="{{ $form->user_id }}" selected>
-                                        {{ $form->user->first_name }}
-                                    </option>
-                                @endif
-                            </select>
 
                     </div>
-
 
                 </div>
+            </div>
 
-                <!-- Training inplannen knop -->
-                <div class="mt-4">
-                    <button class="bg-red-500  w-full text-white px-6 py-2 rounded-md shadow hover:bg-red-600">Training Inplannen</button>
+            <div class="flex flex-row gap-4">
+                <div class="w-1/2">
+                    <x-ttcw.form.button class="w-full mr-10" color="secondary_filled">
+                        Herhaling
+                    </x-ttcw.form.button>
+                </div>
+                <div class="w-1/2">
+                    <p class="w-full"></p>
                 </div>
             </div>
 
         </x-slot>
+
+
+
+        <!-- class: Tijdelijk vraag stellen aan groep over dialog-modal.blade.php -->
         <x-slot name="footer">
-            <x-secondary-button @click="$wire.showModal = false">Cancel</x-secondary-button>
+
+            <x-ttcw.form.button @click="$wire.showModal = false" class="w-full px-4 py-2 border-2 !border-[#7BBCC4]" color="secondary">
+                Annuleren
+            </x-ttcw.form.button>
+            <x-ttcw.form.button wire:click="updateTraining({{ $form->id }})" class="w-full px-4 py-2" color="primary_filled">
+                Training Bijwerken
+            </x-ttcw.form.button>
         </x-slot>
+
     </x-dialog-modal>
 
 </div>

@@ -17,7 +17,7 @@ class UserSeeder extends Seeder
         DB::table('users')->insert(
             [
                 [
-                    'first_name' => 'dummyTrainer',
+                    'first_name' => 'Geen trainer',
                     'last_name' => 'Test',
                     'email' => 'gebruiker@test.com',
                     'telephone_number' => '+32411111111',
