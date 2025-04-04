@@ -5,6 +5,7 @@ use App\Livewire\Approval;
 use App\Livewire\Admin\Users;
 use App\Livewire\Registration;
 use App\Livewire\Admin\Registrations;
+use App\Livewire\Selections;
 use App\Livewire\TrainingsAttendance;
 use App\Livewire\GamesAttendance;
 use Illuminate\Support\Facades\Route;
@@ -17,6 +18,11 @@ Route::get('/registration', Registration::class)->name('registration');
 Route::get('/approval', Approval::class)->name('approval');
 Route::get('trainings', TrainingsAttendance::class)->name('trainings');
 Route::get('matches', GamesAttendance::class)->name('matches');
+
+
+
+Route::get('selectie', Selections::class)->name('selectie');
+
 
 Route::prefix('admin')
     ->name('admin.')
