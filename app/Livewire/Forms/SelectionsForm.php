@@ -2,7 +2,7 @@
 
 namespace App\Livewire\Forms;
 
-use App\Models\Selection;
+use App\Models\PlayWeekTeam;
 use Livewire\Form;
 
 class SelectionsForm extends Form
@@ -23,24 +23,17 @@ class SelectionsForm extends Form
         $this->loadMatchDates();
     }
 
+    // loads the match dates from the database to show them as red dots on the calendar
     public function loadMatchDates(): void
     {
-        // This would be replaced with your actual database query
-        // Example: get all dates from the current month that have matches
-        // $this->matchDates = Selection::whereMonth('match_date', $this->currentMonth)
-        //                    ->whereYear('match_date', $this->currentYear)
-        //                    ->pluck('match_date')
-        //                    ->map(fn($date) => date('Y-m-d', strtotime($date)))
-        //                    ->toArray();
-
-        // For demo, let's add some sample dates
-        $this->matchDates = [
-            date('Y-m-d', strtotime($this->currentYear . '-' . $this->currentMonth . '-03')),
-            date('Y-m-d', strtotime($this->currentYear . '-' . $this->currentMonth . '-17')),
-            date('Y-m-d', strtotime($this->currentYear . '-' . $this->currentMonth . '-18')),
-        ];
+        $this->matchDates = PlayWeekTeam::whereMonth('play_day', $this->currentMonth)
+            ->whereYear('play_day', $this->currentYear)
+            ->pluck('play_day')
+            ->map(fn($date) => date('Y-m-d', strtotime($date)))
+            ->toArray();
     }
 
+    // gets the next month
     public function nextMonth(): void
     {
         $date = \DateTime::createFromFormat('Y-m', "$this->currentYear-$this->currentMonth");
@@ -52,6 +45,7 @@ class SelectionsForm extends Form
         $this->loadMatchDates();
     }
 
+    // gets the previous month
     public function previousMonth(): void
     {
         $date = \DateTime::createFromFormat('Y-m', "$this->currentYear-$this->currentMonth");
@@ -63,17 +57,19 @@ class SelectionsForm extends Form
         $this->loadMatchDates();
     }
 
-    public function selectDate($date): void
-    {
-        $this->selectedDate = $date;
-        $this->dispatch('dateSelected', date: $date);
-    }
-
+    // uses selectDate to navigate to the ploeg-opstelling page
     public function navigateToTeamGeneration($date)
     {
-        // This method will handle the double-click event
-        // Redirect to the ploeg-opstelling page for the selected date
-        return redirect()->route('selectie.ploeg-opstelling', ['date' => $date]);
-    }
+        //checking if there is a match on the selected date
+        $hasMatch = PlayWeekTeam::whereDate('play_day', $date)
+            ->exists();
 
+        if ($hasMatch) {
+            // This method will handle the double click event
+            // Redirect to the ploeg-opstelling page for the selected date
+            return redirect()->route('selectie.ploeg-opstelling', ['date' => $date]);
+        } else {
+            return ['error' => 'Geen wedstrijden op deze datum'];
+        }
+    }
 }

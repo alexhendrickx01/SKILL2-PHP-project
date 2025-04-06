@@ -22,8 +22,8 @@ Route::get('matches', GamesAttendance::class)->name('matches');
 
 // Team Generation Routes
 Route::get('selectie', Selections::class)->name('selectie');
-Route::get('/selectie/ploeg-opstelling/{$date}', function ($date) {
-    return view('selectie.ploeg-opstelling', ['date' => $date]);
+Route::get('/selectie/team-arrangement/{date}', function ($date) {
+    return view('livewire.team-arrangement', ['date' => $date]);
 })->name('selectie.ploeg-opstelling');
 
 

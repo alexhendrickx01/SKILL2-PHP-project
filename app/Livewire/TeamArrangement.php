@@ -8,6 +8,6 @@ class TeamArrangement extends Component
 {
     public function render()
     {
-        return view('livewire.ploeg-opstelling');
+        return view('livewire.team-arrangement');
     }
 }

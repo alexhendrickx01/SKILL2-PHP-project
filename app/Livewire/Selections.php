@@ -2,41 +2,60 @@
 
 namespace App\Livewire;
 
+use App\Traits\SweetAlertTrait;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
-use App\Models\Selection;
 use App\Livewire\Forms\SelectionsForm;
 
 class Selections extends Component
 {
+    use sweetAlertTrait;
+
     public  SelectionsForm $form;
 
-    public function mount()
+    public function mount(): void
     {
         $this->form ->mount();
     }
 
-    public function nextMonth()
+    //calling method to get the next month
+    public function nextMonth(): void
     {
         $this->form->nextMonth();
     }
 
-    public function previousMonth()
+    //calling method to get the previous month
+    public function previousMonth(): void
     {
         $this->form->previousMonth();
     }
 
-    public function selectDate($date)
+    //calling method to get the selected date
+    public function selectDate($date): void
     {
         $this->form->selectedDate = $date;
     }
 
+    //calling method to use the selected date to navigate to ploeg-opstelling page
     public  function navigateToTeamGeneration($date)
     {
-        return $this->form->navigateToTeamGeneration($date);
+        $result = $this->form->navigateToTeamGeneration($date);
+
+        // Check the result from the form method
+        if (is_array($result)) {
+            // If the result contains an error message
+            if (isset($result['error'])) {
+                // Display a warning toast notification to the user
+                $this->swalToast($result['error'], 'warning', [
+                    'icon' => 'warning'
+                ]);
+                // Stop further processing and return nothing
+                return null;
+            }
+        }
+        // If there was no error, continue with the original result
+        return $result;
     }
-
-
 
 
     #[Layout('layouts.ttc-westel-layout')]
