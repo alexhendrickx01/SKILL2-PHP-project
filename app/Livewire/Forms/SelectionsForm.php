@@ -13,7 +13,7 @@ class SelectionsForm extends Form
     public $matchDates = []; // Will store dates that have matches
 
     // geeft de huidige datum
-    public function mount()
+    public function mount(): void
     {
         // Set default values to current month/year
         $this->selectedDate = now()->format('Y-m-d');
@@ -23,7 +23,7 @@ class SelectionsForm extends Form
         $this->loadMatchDates();
     }
 
-    public function loadMatchDates()
+    public function loadMatchDates(): void
     {
         // This would be replaced with your actual database query
         // Example: get all dates from the current month that have matches
@@ -41,7 +41,7 @@ class SelectionsForm extends Form
         ];
     }
 
-    public function nextMonth()
+    public function nextMonth(): void
     {
         $date = \DateTime::createFromFormat('Y-m', "$this->currentYear-$this->currentMonth");
         $date->modify('+1 month');
@@ -52,7 +52,7 @@ class SelectionsForm extends Form
         $this->loadMatchDates();
     }
 
-    public function previousMonth()
+    public function previousMonth(): void
     {
         $date = \DateTime::createFromFormat('Y-m', "$this->currentYear-$this->currentMonth");
         $date->modify('-1 month');
@@ -63,7 +63,7 @@ class SelectionsForm extends Form
         $this->loadMatchDates();
     }
 
-    public function selectDate($date)
+    public function selectDate($date): void
     {
         $this->selectedDate = $date;
         $this->dispatch('dateSelected', date: $date);
@@ -72,8 +72,8 @@ class SelectionsForm extends Form
     public function navigateToTeamGeneration($date)
     {
         // This method will handle the double-click event
-        // Redirect to the team generation page for the selected date
-        return redirect()->route('team.generate', ['date' => $date]);
+        // Redirect to the ploeg-opstelling page for the selected date
+        return redirect()->route('selectie.ploeg-opstelling', ['date' => $date]);
     }
 
 }
