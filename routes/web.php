@@ -20,8 +20,9 @@ Route::get('trainings', TrainingsAttendance::class)->name('trainings');
 Route::get('matches', GamesAttendance::class)->name('matches');
 
 
-
+// Team Generation Routes
 Route::get('selectie', Selections::class)->name('selectie');
+Route::get('selectie/ploeg-opstelling', Selections::class)->name('selectie.ploeg-opstelling');
 
 
 Route::prefix('admin')
