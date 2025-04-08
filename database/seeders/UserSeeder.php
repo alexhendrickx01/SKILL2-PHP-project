@@ -33,7 +33,7 @@ class UserSeeder extends Seeder
                     'password' => Hash::make('1234'),
                     'telephone_number' => '+32422222222',
                     'type_id' => 2,
-                    'active' => True,
+                    'active' => False,
                     'created_at' => now(),
                 ],
                 [

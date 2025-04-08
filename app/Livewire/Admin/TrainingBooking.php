@@ -163,7 +163,11 @@ class TrainingBooking extends Component
     public function render()
     {
         $trainings = Training::with('user')
-            ->orderBy($this->sortColumn, $this->sortOrder)
+            ->join('training_days', 'trainings.training_day_id', '=', 'training_days.id')
+            ->orderBy('training_days.date', $this->sortOrder)
+            ->orderBy('trainings.startTime', $this->sortOrder)
+            ->orderBy('trainings.endTime', $this->sortOrder)
+            ->select('trainings.*') // Ensure only training columns are selected
             ->get();
 
         $trainers = User::where('type_id', 3)->get();
