@@ -86,23 +86,39 @@ class UserSeeder extends Seeder
                     'active' => True,
                     'created_at' => now(),
                 ],
+
+                [ 'first_name' => 'Jan', 'last_name' => 'Veris', 'email' => 'jan@test.com', 'telephone_number' => '+32400000001', 'password' => Hash::make('1234'), 'type_id' => 2, 'active' => true, 'created_at' => now() ],
+                [ 'first_name' => 'Tommy', 'last_name' => 'Voet', 'email' => 'tommy@test.com', 'telephone_number' => '+32400000002', 'password' => Hash::make('1234'), 'type_id' => 2, 'active' => true, 'created_at' => now() ],
+                [ 'first_name' => 'Martijn', 'last_name' => 'Claes', 'email' => 'martijn@test.com', 'telephone_number' => '+32400000003', 'password' => Hash::make('1234'), 'type_id' => 2, 'active' => true, 'created_at' => now() ],
+                [ 'first_name' => 'Hans', 'last_name' => 'Derboven', 'email' => 'hans@test.com', 'telephone_number' => '+32400000004', 'password' => Hash::make('1234'), 'type_id' => 2, 'active' => true, 'created_at' => now() ],
+                [ 'first_name' => 'Stefan', 'last_name' => 'Hermans', 'email' => 'stefan@test.com', 'telephone_number' => '+32400000005', 'password' => Hash::make('1234'), 'type_id' => 2, 'active' => true, 'created_at' => now() ],
+                [ 'first_name' => 'Michiel', 'last_name' => 'Huygens', 'email' => 'michiel@test.com', 'telephone_number' => '+32400000006', 'password' => Hash::make('1234'), 'type_id' => 2, 'active' => true, 'created_at' => now() ],
+                [ 'first_name' => 'Kristof', 'last_name' => 'Sels', 'email' => 'kristof@test.com', 'telephone_number' => '+32400000007', 'password' => Hash::make('1234'), 'type_id' => 2, 'active' => true, 'created_at' => now() ],
+                [ 'first_name' => 'Jean', 'last_name' => 'Vangrieken', 'email' => 'jean@test.com', 'telephone_number' => '+32400000008', 'password' => Hash::make('1234'), 'type_id' => 2, 'active' => true, 'created_at' => now() ],
+                [ 'first_name' => 'Guy', 'last_name' => 'De Peuter', 'email' => 'guy@test.com', 'telephone_number' => '+32400000009', 'password' => Hash::make('1234'), 'type_id' => 2, 'active' => true, 'created_at' => now() ],
+                [ 'first_name' => 'Geert', 'last_name' => 'De Roover', 'email' => 'geert@test.com', 'telephone_number' => '+32400000010', 'password' => Hash::make('1234'), 'type_id' => 2, 'active' => true, 'created_at' => now() ],
+                [ 'first_name' => 'Kevin', 'last_name' => 'Vanbrabant', 'email' => 'kevin@test.com', 'telephone_number' => '+32400000011', 'password' => Hash::make('1234'), 'type_id' => 2, 'active' => true, 'created_at' => now() ],
+                [ 'first_name' => 'Tess', 'last_name' => 'Gaethofs', 'email' => 'tess@test.com', 'telephone_number' => '+32400000012', 'password' => Hash::make('1234'), 'type_id' => 2, 'active' => true, 'created_at' => now() ],
+                [ 'first_name' => 'Gunther', 'last_name' => 'De Praitere', 'email' => 'gunther@test.com', 'telephone_number' => '+32400000013', 'password' => Hash::make('1234'), 'type_id' => 2, 'active' => true, 'created_at' => now() ],
+                [ 'first_name' => 'Patrick', 'last_name' => 'Luyten', 'email' => 'patrick@test.com', 'telephone_number' => '+32400000014', 'password' => Hash::make('1234'), 'type_id' => 2, 'active' => true, 'created_at' => now() ],
+                [ 'first_name' => 'Michaël', 'last_name' => 'Cloots', 'email' => 'michaël@test.com', 'telephone_number' => '+32400000015', 'password' => Hash::make('1234'), 'type_id' => 2, 'active' => true, 'created_at' => now() ],
+                [ 'first_name' => 'Cas', 'last_name' => 'Smits', 'email' => 'cas@test.com', 'telephone_number' => '+32400000016', 'password' => Hash::make('1234'), 'type_id' => 2, 'active' => true, 'created_at' => now() ],
+                [ 'first_name' => 'Hans', 'last_name' => 'Van Campfort', 'email' => 'hans2@test.com', 'telephone_number' => '+32400000017', 'password' => Hash::make('1234'), 'type_id' => 2, 'active' => true, 'created_at' => now() ],
+                [ 'first_name' => 'Joachim', 'last_name' => 'Jansen', 'email' => 'joachim@test.com', 'telephone_number' => '+32400000018', 'password' => Hash::make('1234'), 'type_id' => 2, 'active' => true, 'created_at' => now() ],
+                [ 'first_name' => 'Johan', 'last_name' => 'Kenis', 'email' => 'johan@test.com', 'telephone_number' => '+32400000019', 'password' => Hash::make('1234'), 'type_id' => 2, 'active' => true, 'created_at' => now() ],
+                [ 'first_name' => 'Philippe', 'last_name' => 'Mattys', 'email' => 'philippe@test.com', 'telephone_number' => '+32400000020', 'password' => Hash::make('1234'), 'type_id' => 2, 'active' => true, 'created_at' => now() ],
+                [ 'first_name' => 'Dieter', 'last_name' => 'Pauwels', 'email' => 'dieter@test.com', 'telephone_number' => '+32400000021', 'password' => Hash::make('1234'), 'type_id' => 2, 'active' => true, 'created_at' => now() ],
+                [ 'first_name' => 'Simon', 'last_name' => 'Smeets', 'email' => 'simon@test.com', 'telephone_number' => '+32400000022', 'password' => Hash::make('1234'), 'type_id' => 2, 'active' => true, 'created_at' => now() ],
+                [ 'first_name' => 'Luc', 'last_name' => 'Pauwels', 'email' => 'luc@test.com', 'telephone_number' => '+32400000023', 'password' => Hash::make('1234'), 'type_id' => 2, 'active' => true, 'created_at' => now() ],
+                [ 'first_name' => 'Armand', 'last_name' => 'Van De Ven', 'email' => 'armand@test.com', 'telephone_number' => '+32400000024', 'password' => Hash::make('1234'), 'type_id' => 2, 'active' => true, 'created_at' => now() ],
+                [ 'first_name' => 'Walter', 'last_name' => 'Van Lommel', 'email' => 'walter@test.com', 'telephone_number' => '+32400000025', 'password' => Hash::make('1234'), 'type_id' => 2, 'active' => true, 'created_at' => now() ],
+                [ 'first_name' => 'Wouter', 'last_name' => 'Van Wesemael', 'email' => 'wouter@test.com', 'telephone_number' => '+32400000026', 'password' => Hash::make('1234'), 'type_id' => 2, 'active' => true, 'created_at' => now() ],
+                [ 'first_name' => 'Jan', 'last_name' => 'Verwimp', 'email' => 'jan2@test.com', 'telephone_number' => '+32400000027', 'password' => Hash::make('1234'), 'type_id' => 2, 'active' => true, 'created_at' => now() ],
+                [ 'first_name' => 'Hélène', 'last_name' => 'Behiels', 'email' => 'hélène@test.com', 'telephone_number' => '+32400000028', 'password' => Hash::make('1234'), 'type_id' => 2, 'active' => true, 'created_at' => now() ],
+                [ 'first_name' => 'Betty', 'last_name' => 'Bruers', 'email' => 'betty@test.com', 'telephone_number' => '+32400000029', 'password' => Hash::make('1234'), 'type_id' => 2, 'active' => true, 'created_at' => now() ],
+                [ 'first_name' => 'Kevin', 'last_name' => 'Engelen', 'email' => 'kevin2@test.com', 'telephone_number' => '+32400000030', 'password' => Hash::make('1234'), 'type_id' => 2, 'active' => true, 'created_at' => now() ],
+                [ 'first_name' => 'Sem', 'last_name' => 'Van De Kerckhof', 'email' => 'sem@test.com', 'telephone_number' => '+32400000031', 'password' => Hash::make('1234'), 'type_id' => 2, 'active' => true, 'created_at' => now() ],
             ]
         );
-
-        // Add 10 dummy users inside a loop
-        for ($i = 0; $i <= 10; $i++) {
-            DB::table('users')->insert(
-                [
-                    'first_name' => "User $i",
-                    'last_name' => 'Test',
-                    'email' => "user$i@example.com",
-                    'telephone_number' => "+324999999$i",
-                    'password' => Hash::make("1234"),
-                    'type_id' => 1,
-                    'active' => True,
-                    'created_at' => now(),
-                ]
-            );
-        }
     }
 }
