@@ -9,6 +9,7 @@ class TeamArrangement extends Component
 {
     public $date;
     public  $showTeamData = false;
+    public $editingTeam = null;
 
     public $playersPloegA = [];
     public $playersPloegB = [];
@@ -123,6 +124,19 @@ class TeamArrangement extends Component
         $this->showTeamData = false;
     }
     // add function to save teams
+
+    // add remove function
+
+
+    public  function manualTeamArrangements($team)
+    {
+        $this->editingTeam = $team; // Set the team being edited
+    }
+
+    public function stopManualEditing()
+    {
+        $this->editingTeam = null; // Reset the editing state
+    }
 
 
 

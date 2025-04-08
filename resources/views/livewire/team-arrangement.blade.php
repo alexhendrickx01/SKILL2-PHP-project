@@ -38,9 +38,21 @@
                     <th class="text-left p-4 font-bold text-xl">Ploeg A</th>
                     <th class="text-center p-4 text-gray-700">TTC Westel</th>
                     <th class="text-right p-4">
-                        @if(!$showTeamData)
-                            {{-- edit button --}}
-                            <button class="text-gray-500">
+                        @if($editingTeam === 'A')
+                            {{-- Save button --}}
+                            <button class="text-green-500" wire:click="saveTeamArrangements">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                </svg>
+                            </button>
+                            {{-- Cancel button --}}
+                            <button class="text-red-500 ml-2" wire:click="stopManualEditing">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                            </button>
+                        @elseif(!$showTeamData)
+                            {{-- Edit button --}}
+                            <button class="text-gray-500"
+                                wire:click="manualTeamArrangements()">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
                                 </svg>
@@ -96,9 +108,21 @@
                     <th class="text-left p-4 font-bold text-xl">Ploeg B</th>
                     <th class="text-center p-4 text-gray-700">TTC Westel</th>
                     <th class="text-right p-4">
-                        @if(!$showTeamData)
-                            {{-- edit button --}}
-                            <button class="text-gray-500">
+                        @if($editingTeam === 'B')
+                            {{-- Save button --}}
+                            <button class="text-green-500" wire:click="saveTeamArrangements">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                </svg>
+                            </button>
+                            {{-- Cancel button --}}
+                            <button class="text-red-500 ml-2" wire:click="stopManualEditing">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                            </button>
+                        @elseif(!$showTeamData)
+                            {{-- Edit button --}}
+                            <button class="text-gray-500"
+                                    wire:click="manualTeamArrangements()">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
                                 </svg>
@@ -152,9 +176,21 @@
                     <th class="text-left p-4 font-bold text-xl">Ploeg C</th>
                     <th class="text-center p-4 text-gray-700">TTC Westel</th>
                     <th class="text-right p-4">
-                        @if(!$showTeamData)
-                            {{-- edit button --}}
-                            <button class="text-gray-500">
+                        @if($editingTeam === 'C')
+                            {{-- Save button --}}
+                            <button class="text-green-500" wire:click="saveTeamArrangements">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                </svg>
+                            </button>
+                            {{-- Cancel button --}}
+                            <button class="text-red-500 ml-2" wire:click="stopManualEditing">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                            </button>
+                        @elseif(!$showTeamData)
+                            {{-- Edit button --}}
+                            <button class="text-gray-500"
+                                    wire:click="manualTeamArrangements()">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
                                 </svg>
@@ -208,9 +244,21 @@
                     <th class="text-left p-4 font-bold text-xl">Ploeg D</th>
                     <th class="text-center p-4 text-gray-700">TTC Westel</th>
                     <th class="text-right p-4">
-                        @if(!$showTeamData)
-                            {{-- edit button --}}
-                            <button class="text-gray-500">
+                        @if($editingTeam === 'D')
+                            {{-- Save button --}}
+                            <button class="text-green-500" wire:click="saveTeamArrangements">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                </svg>
+                            </button>
+                            {{-- Cancel button --}}
+                            <button class="text-red-500 ml-2" wire:click="stopManualEditing">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                            </button>
+                        @elseif(!$showTeamData)
+                            {{-- Edit button --}}
+                            <button class="text-gray-500"
+                                    wire:click="manualTeamArrangements()">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
                                 </svg>
@@ -264,9 +312,21 @@
                     <th class="text-left p-4 font-bold text-xl">Ploeg E</th>
                     <th class="text-center p-4 text-gray-700">TTC Westel</th>
                     <th class="text-right p-4">
-                        @if(!$showTeamData)
-                            {{-- edit button --}}
-                            <button class="text-gray-500">
+                        @if($editingTeam === 'E')
+                            {{-- Save button --}}
+                            <button class="text-green-500" wire:click="saveTeamArrangements">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                </svg>
+                            </button>
+                            {{-- Cancel button --}}
+                            <button class="text-red-500 ml-2" wire:click="stopManualEditing">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                            </button>
+                        @elseif(!$showTeamData)
+                            {{-- Edit button --}}
+                            <button class="text-gray-500"
+                                    wire:click="manualTeamArrangements()">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
                                 </svg>
