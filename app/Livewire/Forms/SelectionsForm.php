@@ -67,7 +67,7 @@ class SelectionsForm extends Form
         if ($hasMatch) {
             // This method will handle the double click event
             // Redirect to the ploeg-opstelling page for the selected date
-            return redirect()->route('selectie.ploeg-opstelling', ['date' => $date]);
+            return redirect()->route('trainer.selectie.ploeg-opstelling', ['date' => $date]);
         } else {
             return ['error' => 'Geen wedstrijden op deze datum'];
         }
