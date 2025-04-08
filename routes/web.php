@@ -13,6 +13,8 @@ use App\Livewire\Approval;
 use App\Livewire\Admin\Users;
 use App\Livewire\Registration;
 use App\Livewire\Admin\Registrations;
+use App\Livewire\Selections;
+use App\Livewire\TeamArrangement;
 use App\Livewire\TrainingsAttendance;
 use App\Livewire\GamesAttendance;
 use Illuminate\Support\Facades\Route;
@@ -48,8 +50,6 @@ Route::middleware(['auth', President::class, ActiveUser::class])->prefix('admin'
     Route::get('approval', Approval::class)->name('approval');
     Route::get('mails', Mail::class)->name('mails');
 });
-
-
 
 Route::middleware([
     'auth:sanctum',
