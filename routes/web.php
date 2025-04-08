@@ -6,6 +6,7 @@ use App\Livewire\Admin\Users;
 use App\Livewire\Registration;
 use App\Livewire\Admin\Registrations;
 use App\Livewire\Selections;
+use App\Livewire\TeamArrangement;
 use App\Livewire\TrainingsAttendance;
 use App\Livewire\GamesAttendance;
 use Illuminate\Support\Facades\Route;
@@ -22,9 +23,7 @@ Route::get('matches', GamesAttendance::class)->name('matches');
 
 // Team Generation Routes
 Route::get('selectie', Selections::class)->name('selectie');
-Route::get('/selectie/team-arrangement/{date}', function ($date) {
-    return view('livewire.team-arrangement', ['date' => $date]);
-})->name('selectie.ploeg-opstelling');
+Route::get('/selectie/ploeg-opstelling/{date}', TeamArrangement::class)->name('selectie.ploeg-opstelling');
 
 
 Route::prefix('admin')
