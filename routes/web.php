@@ -31,6 +31,10 @@ Route::middleware(['auth', Member::class, ActiveUser::class])->group(function ()
 // Admin pagina's voor de trainer
 Route::middleware(['auth', Trainer::class, ActiveUser::class])->prefix('trainer')->name('trainer.')->group(function () {
     Route::get('training-inplannen', TrainingBooking::class)->name('training-inplannen');
+    // Team Generation Routes
+    Route::get('selectie', Selections::class)->name('selectie');
+    Route::get('/selectie/ploeg-opstelling/{date}', TeamArrangement::class)->name('selectie.ploeg-opstelling');
+
 
 });
 
