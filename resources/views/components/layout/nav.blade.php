@@ -58,7 +58,7 @@
                 {{--                    @if(auth()->user()->type_id == 2)--}}
                 <div class="block px-4 py-2 text-xs text-gray-400">Admin</div>
                 <x-dropdown-link href="{{ route('home') }}">Home</x-dropdown-link>
-                <x-dropdown-link href="{{ route('admin.training-attendance') }}">Aanwezigheid Training</x-dropdown-link>
+                <x-dropdown-link href="{{ route('trainings') }}">Aanwezigheid Training</x-dropdown-link>
                 <x-dropdown-link href="{{ route('matches') }}">Aanwezigheid Wedstrijd</x-dropdown-link>
                 <x-dropdown-link>Materiaal</x-dropdown-link>
                 <x-dropdown-link href="{{ route('admin.registrations') }}">Inschrijven</x-dropdown-link>
