@@ -13,6 +13,6 @@ class Ranking extends Model
 
     public function seasonRegistrations()
     {
-        return $this->hasMany(SeasonRegistration::class); // a rank has many season registrations
+        return $this->hasMany(SeasonRegistration::class, 'ranking_id'); // a rank has many season registrations
     }
 }
