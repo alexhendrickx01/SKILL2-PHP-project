@@ -19,18 +19,22 @@ class PlayWeekTeam extends Model
         return $this->belongsTo(Playweek::class);
     }
 
-    public function gameAttendance()
+    public function gameAttendance() // we have a composite primary key
     {
-        return $this->hasMany(GameAttendance::class, 'user_id');
+        return $this->hasMany(GameAttendance::class)
+            ->where('play_week_id', $this->play_week_id)
+            ->where('team_id', $this->team_id);
     }
 
-    public function selection()
+    public function selection() // we have a composite primary key
     {
-        return $this->hasMany(Selection::class);
+        return $this->hasMany(Selection::class)
+            ->where('play_week_id', $this->play_week_id)
+            ->where('team_id', $this->team_id);
     }
 
     public function opponent()
     {
-        return $this->belongsTo(Opponent::class, 'opponent_id');
+        return $this->belongsTo(Opponent::class);
     }
 }

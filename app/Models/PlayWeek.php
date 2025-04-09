@@ -10,6 +10,6 @@ class PlayWeek extends Model
     protected $guarded = ['id', 'name', 'start_date', 'end_date'];
     public function play_week_teams()
     {
-        return $this->hasMany(PlayWeekTeam::class);
+        return $this->hasMany(PlayWeekTeam::class, 'play_week_id');
     }
 }
