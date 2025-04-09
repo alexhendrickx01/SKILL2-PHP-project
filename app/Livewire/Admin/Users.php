@@ -117,21 +117,16 @@ class Users extends Component
             ->orderBy('name')
             ->get();
 
-        $query = User::with('type')
+            $users = User::with('type')
             ->orderBy('name')
             ->searchName($this->filter) // filter on name
             ->where('type_id', 'like', $this->type) // filter on type
             ->when($this->showActive, function ($query) { // filter on active
                 $query->where('active', true);
-            });
-
-        $users = $query
-            ->get()
-            ->map(function ($user) {
-                $user->name = $user->first_name . ' ' . $user->last_name; //concat first and last name
-                $user->type_name = $user->type->name;
-                return $user;
-            });
+            })
+            ->get();
+            // concats first and last name to make a new collection 'name'
+            $users = $this->form->transformUsers($users);
         return view('livewire.admin.users', compact('users', 'allTypes', 'uniqueTypes'));
     }
 }
