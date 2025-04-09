@@ -2,131 +2,141 @@
 
 namespace App\Livewire;
 
+use App\Models\GameAttendance;
+use App\Models\Team;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
+
 
 class TeamArrangement extends Component
 {
     public $date;
     public  $showTeamData = false;
     public $editingTeam = null;
-
-    public $playersPloegA = [];
-    public $playersPloegB = [];
-    public $playersPloegC = [];
-    public $playersPloegD = [];
-    public $playersPloegE = [];
+    public $teamPlayers = [];
 
 
     /**
      * Initialize the component
      */
-    public function mount($date)
+    public function mount($date): void
     {
         $this->date = $date;
-        $this->loadTeamData();
+        $this->initializeTeamPlayers();
+
+        //dd($date); //2025-01-30
     }
 
-    /**
-     * Load team data from database
-     */
-    private function loadTeamData()
+    private function initializeTeamPlayers()
     {
-        // Assuming you have a model structure that allows you to fetch players by team
-        // This is a placeholder - adjust according to your actual database structure
-
-        // Example query for Team A players
-        // $this->playersPloegA = Player::where('team_id', 'A')
-        //     ->where('play_day', $this->date)
-        //     ->get();
-
-        // For now, let's load some sample data
-        // Replace this with your actual data loading logic
-        $this->playersPloegA = $this->getSamplePlayers('A');
-        $this->playersPloegB = $this->getSamplePlayers('B');
-        $this->playersPloegC = $this->getSamplePlayers('C');
-        $this->playersPloegD = $this->getSamplePlayers('D');
-        $this->playersPloegE = $this->getSamplePlayers('E');
-    }
-
-    /**
-     * Sample data - replace with your actual database queries
-     */
-    private function getSamplePlayers($team)
-    {
-        // This is just placeholder data
-        // In your real implementation, you'd fetch this from your database
-        if ($team === 'A') {
-            return [
-                (object)['index' => 2, 'name' => 'Tommy Voet', 'rank' => 'C2'],
-                (object)['index' => 2, 'name' => 'Martijn Claes', 'rank' => 'C2'],
-                (object)['index' => 8, 'name' => 'Michiel Huygens', 'rank' => 'D0'],
-                (object)['index' => 8, 'name' => 'Kristof Sels', 'rank' => 'D0'],
-            ];
-        } elseif ($team === 'B') {
-            return [
-                (object)['index' => 8, 'name' => 'Stefan Hermans', 'rank' => 'D0'],
-                (object)['index' => 11, 'name' => 'Guy De Peuter', 'rank' => 'D2'],
-                (object)['index' => 11, 'name' => 'Geert De Rover', 'rank' => 'D2'],
-                (object)['index' => 17, 'name' => 'Cas Smith', 'rank' => 'E2'],
-            ];
-        } elseif ($team === 'C') {
-            return [
-                (object)['index' => 11, 'name' => 'Stefan Hermans', 'rank' => 'D2'],
-                (object)['index' => 13, 'name' => 'Guy De Peuter', 'rank' => 'D6'],
-                (object)['index' => 17, 'name' => 'Geert De Rover', 'rank' => 'E2'],
-                (object)['index' => 22, 'name' => 'Cas Smith', 'rank' => 'E4'],
-            ];
-        } elseif ($team === 'D') {
-            return [
-                (object)['index' => 17, 'name' => 'Stefan Hermans', 'rank' => 'E2'],
-                (object)['index' => 22, 'name' => 'Guy De Peuter', 'rank' => 'E4'],
-                (object)['index' => 22, 'name' => 'Geert De Rover', 'rank' => 'E4'],
-                (object)['index' => 22, 'name' => 'Cas Smith', 'rank' => 'E4'],
-            ];
-        } elseif ($team === 'E') {
-            return [
-                (object)['index' => 22, 'name' => 'Stefan Hermans', 'rank' => 'E4'],
-                (object)['index' => 30, 'name' => 'Guy De Peuter', 'rank' => 'NG'],
-                (object)['index' => 30, 'name' => 'Geert De Rover', 'rank' => 'NG'],
-                (object)['index' => 30, 'name' => 'Cas Smith', 'rank' => 'NG'],
-            ];
+        // Initialize team players with empty arrays
+        $teams = Team::all();
+        foreach ($teams as $team) {
+            $this->teamPlayers[$team->id] = [];
         }
-        return [];
     }
 
     /**
      * Generate team arrangements
      */
-    public function generateTeamArrangements() // function when the button is pressed to fill in all the teams
+    public function generateTeams()
     {
-        // Add your logic to generate team arrangements here
-        // This is a placeholder for your actual implementation
+        // Get players who confirmed their attendance
+        $attendances = GameAttendance::where('play_week_id',10)
+            ->with(['user', 'user.seasonRegistration' => function($query) {
+            $query->where('season_id', 10);
+        }, 'user.seasonRegistration.ranking'])
+            ->whereHas('user')
+            ->whereHas('user.seasonRegistration', function($query) {
+                $query->where('season_id', 10);
+            })
+            ->whereHas('user.seasonRegistration.ranking')
+            ->get();
 
-        // For example, you might call a service or repository method:
-        // $this->teamService->generateArrangements($this->date);
+        $players = [];
+        foreach ($attendances as $attendance) {
+            if ($attendance->user) {
+                // Handle both collection and single model cases
+                $seasonReg = $attendance->user->seasonRegistration->first();
 
-        // After generating arrangements, reload the team data
-        $this->loadTeamData();
+                if ($seasonReg && $seasonReg->ranking) {
+                    $player = [
+                        'index' => $seasonReg->ranking->player_index,
+                        'name' => $attendance->user->first_name . ' ' . $attendance->user->last_name,
+                        'ranking' => $seasonReg->ranking->name,
+                    ];
+                    $players[] = $player;
+                }
+            }
+        }
 
+        // Sort players by player_index (lowest to highest)
+        usort($players, function($a, $b) {
+            return $a['index'] - $b['index'];
+        });
+
+        // Get all teams ordered by team level (assuming team_level column exists)
+        $teams = Team::orderBy('team_level')->get();
+        $teamCount = $teams->count();
+
+        // clear previous team arrangement
+        $this->initializeTeamPlayers();
+
+        // If we don't have enough players or teams, return early
+        if (count($players) < 1 || $teamCount < 1) {
+            $this->showTeamData = true;
+            return;
+        }
+
+        // Distribute players following the rules
+        // 1. Each team has max 4 players
+        // 2. Players are sorted by player_index (already done)
+        // 3. Maintain the team ranking rules
+
+        $playersPerTeam = 4; // Fixed number of players per team
+        $teamIds = $teams->pluck('id')->toArray();
+
+        // Initialize team players arrays
+        foreach ($teams as $team) {
+            $this->teamPlayers[$team->id] = [];
+        }
+        // Distribute players across teams until teams are full or we run out of players
+        $playerIndex = 0;
+        $teamIndex = 0;
+
+        while ($playerIndex < count($players)) {
+            // If current team isn't full, add player
+            if (count($this->teamPlayers[$teamIds[$teamIndex]]) < $playersPerTeam) {
+                $this->teamPlayers[$teamIds[$teamIndex]][] = $players[$playerIndex];
+                $playerIndex++;
+            }
+
+            // Move to next team
+            $teamIndex = ($teamIndex + 1) % $teamCount;
+
+            // If we've gone through all teams and they're all full, stop
+            if ($teamIndex == 0) {
+                $allTeamsFull = true;
+                foreach ($teamIds as $id) {
+                    if (count($this->teamPlayers[$id]) < $playersPerTeam) {
+                        $allTeamsFull = false;
+                        break;
+                    }
+                }
+                if ($allTeamsFull) {
+                    break;
+                }
+            }
+        }
         $this->showTeamData = true;
     }
-    public function cancelTeamArrangements()
-    {
-        // Reset the team data to its initial state
-        $this->playersPloegA = [];
-        $this->playersPloegB = [];
-        $this->playersPloegC = [];
-        $this->playersPloegD = [];
-        $this->playersPloegE = [];
 
+
+    public function cancelTeams()
+    {
         // Hide the team data
         $this->showTeamData = false;
     }
-    // add function to save teams
-
-    // add remove function
-
 
     public  function manualTeamArrangements($team)
     {
@@ -138,12 +148,16 @@ class TeamArrangement extends Component
         $this->editingTeam = null; // Reset the editing state
     }
 
-
-
-
     #[Layout('layouts.ttc-westel-layout')]
     public function render()
     {
-        return view('livewire.team-arrangement', ['date' => $this->date]);
+        // Fetch all teams from the database
+        $teams = Team::all();
+
+        return view('livewire.team-arrangement',
+            [
+                'date' => $this->date,
+                'teams' => $teams,
+            ]);
     }
 }
