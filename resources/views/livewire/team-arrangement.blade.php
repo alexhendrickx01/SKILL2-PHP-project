@@ -44,7 +44,7 @@
                                 <button class="text-red-500" wire:click="stopManualEdit">
                                     <x-bi-x class="h-8 w-8" />
                                 </button>
-                            @elseif(!$showTeamData)
+                            @elseif(!$showTeamData && !$isViewingSavedSelection)
                                 {{--show Edit button when Teams are empty--}}
                                 {{-- Edit button --}}
                                 <button class="text-gray-500" wire:click="manualTeamArrangements({{ $team->id }})">

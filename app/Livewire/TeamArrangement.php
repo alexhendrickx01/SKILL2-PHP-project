@@ -158,6 +158,7 @@ class TeamArrangement extends Component
             }
         }
         $this->closeSaveModal(); // Close the modal after saving
+        $this->isViewingSavedSelection = true; // Set the flag to view saved selections
         $this->swalToast("De selectie is succesvol opgeslagen", 'info', ['icon' => 'success']);
     }
 
@@ -215,11 +216,22 @@ class TeamArrangement extends Component
     {
         $this->teamPlayers[$this->currentTeamId] = $this->teamPlayers[$this->currentTeamId] ?? []; // Initialize if not set
 
-        // Get existing player IDs for the current team
-        $existingPlayerIds = collect($this->teamPlayers[$this->currentTeamId])->pluck('id')->toArray();
+        // Get the current number of players in the team
+        $currentPlayerCount = count($this->teamPlayers[$this->currentTeamId]);
+        // Calculate how many more players can be added
+        $remainingSlots = 4 - $currentPlayerCount;
 
-        // Filter selected players to exclude already-added ones
+        if ($remainingSlots <= 0) {
+            $this->swalToast("Het team heeft al het maximum aantal spelers (4).", 'error', ['icon' => 'error']);
+            return;
+        }
+
+        //Filter selected players to exclude already-added ones
+        $existingPlayerIds = collect($this->teamPlayers[$this->currentTeamId])->pluck('id')->toArray();
         $newPlayerIds = array_diff($this->selectedPlayers, $existingPlayerIds);
+
+        // Limit the number of new players to the remaining slots
+        $newPlayerIds = array_slice($newPlayerIds, 0, $remainingSlots);
 
         foreach ($newPlayerIds as $playerId) {
             // Fetch the full player details from availablePlayers
