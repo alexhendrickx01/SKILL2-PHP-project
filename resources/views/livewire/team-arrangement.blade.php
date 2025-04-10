@@ -38,22 +38,26 @@
                         <th class="text-left p-4 font-bold text-xl">Ploeg {{ $team->name }}</th>
                         <th class="text-center p-4 text-gray-700">TTC Westel</th>
                         <th class="text-right p-4">
+                            {{-- Manual sections --}}
+                            {{-- when button is clicked show cancel and save button --}}
                             @if($editingTeam === $team->id)
-                                <button class="text-green-500" wire:click="stopManualEditing">
+                                {{-- save button --}}
+                                <button class="text-green-500" wire:click="saveManualEdit">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                                     </svg>
                                 </button>
-                                <button class="text-red-500" wire:click="stopManualEditing">
+                                {{-- cancel button --}}
+                                <button class="text-red-500" wire:click="stopManualEdit">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                                     </svg>
                                 </button>
+                                {{--show Edit button when Teams are empty--}}
                             @elseif(!$showTeamData)
+                                {{-- Edit button --}}
                                 <button class="text-gray-500" wire:click="manualTeamArrangements({{ $team->id }})">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-                                    </svg>
+                                    <x-bi-pencil class="h-6 w-6" />
                                 </button>
                             @endif
                         </th>
@@ -65,15 +69,18 @@
                     </tr>
                     </thead>
                     <tbody>
+                    {{-- show Team Data --}}
                     @if($showTeamData)
                         @if(isset($teamPlayers[$team->id]) && count($teamPlayers[$team->id]) > 0)
+                            {{-- Loop through existing players --}}
                             @foreach($teamPlayers[$team->id] as $player)
                                 <tr class="border-t border-gray-200 hover:bg-gray-50">
                                     <td class="text-left p-4">{{ $player['index'] }}</td>
                                     <td class="text-left p-4">{{ $player['name'] }}</td>
                                     <td class="text-right p-4 flex justify-end items-center">
                                         <span class="mr-4">{{ $player['ranking'] }}</span>
-                                        <button class="text-red-500" wire:click="removePlayer({{ $player['id'] ?? '' }})">
+                                            {{-- Remove player from Team --}}
+                                        <button class="text-red-500" wire:click="removePlayer({{ $team->id }}, {{ $loop->index }})">
                                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                                             </svg>
@@ -81,6 +88,18 @@
                                     </td>
                                 </tr>
                             @endforeach
+                            {{-- Add player button if team has less tahn 4 players --}}
+                            @if(count($teamPlayers[$team->id]) < 4)
+                                <tr class="border-t border-gray-200 hover:bg-gray-50">
+                                    <td colspan="3" class="text-center p-4">
+                                        <button class="text-gray-500" wire:click="addPlayer({{ $team->id }})">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                                            </svg>
+                                        </button>
+                                    </td>
+                                </tr>
+                           @endif
                         @else
                             <tr>
                                 <td colspan="3" class="text-center p-4 text-gray-500">
@@ -88,13 +107,11 @@
                                 </td>
                             </tr>
                         @endif
-                    @else
+                    @else {{-- showTeamData= FALSE -- geef text om opties aan te tonen --}}
                         <tr>
                             <td colspan="3" class="text-center p-4 text-gray-500">
                                 Klik op "Genereer ploegopstellingen" om spelers te genereren of op
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 inline" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-                                </svg>
+                                <x-bi-pencil class="h-4 w-4 inline"/>
                                 om manueel spelers toe te voegen.
                             </td>
                         </tr>

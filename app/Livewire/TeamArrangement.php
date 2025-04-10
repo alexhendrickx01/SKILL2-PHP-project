@@ -18,6 +18,7 @@ class TeamArrangement extends Component
 
     /**
      * Initialize the component
+     * Needed to display date in title
      */
     public function mount($date): void
     {
@@ -28,6 +29,8 @@ class TeamArrangement extends Component
 
     /**
      * Generate team arrangements
+     *  Only for Generate
+     * works 10-4-2025 9:36
      */
     public function generateTeams()
     {
@@ -131,13 +134,36 @@ class TeamArrangement extends Component
         $this->showTeamData = true;
     }
 
-    public function cancelTeams() //works 10-4-2025
+    /**
+     * remove player from team
+     *  Only for Generate
+     *  works 10-4-2025 9:45
+     */
+    public function cancelTeams()
     {
         // Hide the team data
         $this->showTeamData = false;
     }
 
+    /**
+     * remove player from team
+     *  Works for  Generate and Manual
+     *  works 10-4-2025 10:34
+     */
+    public function removePlayer($teamId, $playerIndex)
+    {
+        // Remove the player from the team
+        if (isset($this->teamPlayers[$teamId][$playerIndex])) {
+            unset($this->teamPlayers[$teamId][$playerIndex]);
+            //$this->teamPlayers[$teamId] = array_values($this->teamPlayers[$teamId]); // Reindex the array
+        }
+    }
 
+    /**
+     * add player from team
+     *  Works for  Generate and Manual
+     *  works
+     */
 
 
     /**
