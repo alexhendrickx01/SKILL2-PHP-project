@@ -4,7 +4,8 @@ namespace App\Livewire;
 
 use App\Livewire\Forms\TeamArrangementForm;
 use App\Models\GameAttendance;
-use App\Models\Selection;
+use App\Models\PlayWeek;
+use App\Models\Season;
 use App\Models\Team;
 use App\Traits\SweetAlertTrait;
 use Livewire\Attributes\Layout;
@@ -16,6 +17,9 @@ class TeamArrangement extends Component
     use sweetAlertTrait;
 
     public $date; // used to get the date
+    public $play_week_id; // dynamically set play week ID
+    public $season_id; // dynamically set season ID
+
 
     public $editingTeam = null; // used for manual arrangements
     public  $showTeamData = false; // used for team arrangements
@@ -24,7 +28,6 @@ class TeamArrangement extends Component
     public $currentTeamName = null; //used for modal
     public $availablePlayers = [];
     public $selectedPlayers = [];
-
     public $showModal = false; //used for modal
     public $showSaveModal = false; // Controls the save modal visibility
     public TeamArrangementForm $TeamArrangementForm;
@@ -33,35 +36,52 @@ class TeamArrangement extends Component
 
     /**
      * Initialize the component
-     * Needed to display date in title
+     * Needed to get the date, play_week_id and season_id
+     * works 10-4-2025 21:08
      */
     public function mount($date): void
     {
         $this->date = $date;
-        //dd($date); //2025-01-30
+        // Get the play_week_id for the given date
+        $this->play_week_id = PlayWeek::getPlayWeekIdByDate($date)
+            ?? throw new \Exception("No play week found for the given date: $date");
+        // Get the active season ID
+        $this->season_id = Season::getActiveSeasonId()
+            ?? throw new \Exception("No active season found.");
     }
 
-    protected function fetchPlayers($excludePlayerIds =[])
+    /**
+     * global function to get the players
+     * get the nessesary data to create a selection
+     * works 10-4-2025 21:08
+     */
+    protected function fetchPlayers($excludePlayerIds =[]): array
     {
-        return GameAttendance::where('play_week_id', 10)
-            ->with(['user', 'user.seasonRegistration' => function($query) {
-                $query->where('season_id', 10);
-            }, 'user.seasonRegistration.ranking'])
-            ->whereHas('user')
+        $query = GameAttendance::where('play_week_id', $this->play_week_id) // Use dynamic play_week_id
+            ->with([
+                'user',
+                'user.seasonRegistration' => function($query) {
+                    $query->where('season_id', $this->season_id); // Use dynamic season_id
+                },
+                'user.seasonRegistration.ranking'
+            ])
             ->whereHas('user.seasonRegistration', function($query) {
-                $query->where('season_id', 10);
-            })
-            ->whereHas('user.seasonRegistration.ranking')
-            ->when(!empty($excludePlayerIds), function($query) use ($excludePlayerIds) {
-                $query->whereNotIn('user_id', $excludePlayerIds);
-            })
-            ->get()
+                $query->where('season_id', $this->season_id) // Use dynamic season_id
+                    ->whereHas('ranking');
+            });
+
+        if(!empty($excludePlayerIds)) {
+            $query->whereNotIn('user_id', $excludePlayerIds);
+        }
+
+        return $query->get()
             ->map(function($attendance) {
+                $registration = $attendance->user->seasonRegistration->first();
                 return [
-                    'id' => $attendance->user_id, // Add the user_id key
-                    'index' => $attendance->user->seasonRegistration->first()?->ranking->player_index ?? 404,
+                    'id' => $attendance->user_id,
+                    'index' => $registration?->ranking->player_index,
                     'name' => $attendance->user->first_name . ' ' . $attendance->user->last_name,
-                    'ranking' => $attendance->user->seasonRegistration->first()?->ranking->name ?? 'Unknown',
+                    'ranking' => $registration?->ranking->name,
                 ];
             })
             ->sortBy('index')
@@ -69,72 +89,36 @@ class TeamArrangement extends Component
             ->toArray();
     }
 
-
     /**
      * Generate team arrangements
      *  Only for Generate
-     * works 10-4-2025 15:12
+     * works 10-4-2025 21:14
      */
     public function generateTeams(): void
     {
-        $players = $this->fetchPlayers(); // call fetchPlayers method to get players
-
-        // Sort players by player_index (already done in fetchPlayers)
+        $players = $this->fetchPlayers(); // fetchPlayers method to get players
         $teams = Team::orderBy('name')->get();
         $teamCount = $teams->count();
-
+        $positions = 4; // Max players per team
         /** Distribute players following the rules
          * 1. Each team has max 4 players
-         * 2. Players are sorted by player_index (already done)
+         * 2. Players are sorted by player_index
          * 3. Maintain the team ranking rules
          */
-
-        // Initialize team players arrays
+        // Initialize teamPlayers array
         foreach ($teams as $team) {
             $this->teamPlayers[$team->id] = [];
         }
 
-        $teamIds = $teams->pluck('id')->toArray();
-        $positions = 4; // Fixed number of players per team
-
-        // Initialize a matrix to represent all positions in all teams
-        $teamMatrix = [];
-        for ($t = 0; $t < $teamCount; $t++) {
-            for ($p = 0; $p < $positions; $p++) {
-                $teamMatrix[$t][$p] = null;
-            }
-        }
-
-        // Process players in order of their index
+        // Distribute players across teams
         foreach ($players as $player) {
-            $placed = false;
-
-            // For each team (starting from Team A)
-            for ($t = 0; $t < $teamCount && !$placed; $t++) {
-                // For each position in team (1-4)
-                for ($p = 0; $p < $positions && !$placed; $p++) {
-                    // Check if position is empty
-                    if ($teamMatrix[$t][$p] === null) {
-                        // Check if player can be placed in this position (position <= player index)
-                        $positionIndex = $t * $positions + $p + 1; // Calculate overall position index (1-20)
-
-                        if ($positionIndex <= $player['index']) {
-                            $teamMatrix[$t][$p] = $player;
-                            $placed = true;
-                        }
-                    }
+            foreach ($teams as $team) {
+                if (count($this->teamPlayers[$team->id]) < $positions) {
+                    $this->teamPlayers[$team->id][] = $player;
+                    break; // Move to the next player
                 }
             }
         }
-        // Convert the matrix back to teamPlayers array
-        for ($t = 0; $t < $teamCount; $t++) {
-            $nonNullPlayers = array_filter($teamMatrix[$t], function($player) {
-                return $player !== null;
-            });
-
-            $this->teamPlayers[$teamIds[$t]] = array_values($nonNullPlayers);
-        }
-
         $this->showTeamData = true;
     }
 
@@ -145,14 +129,13 @@ class TeamArrangement extends Component
      */
     public function cancelTeams(): void
     {
-        // Hide the team data
-        $this->showTeamData = false;
+        $this->showTeamData = false; // Hide the team data
     }
 
     /**
      * SAVE selections
      *  Only for Generate
-     *  works
+     *  works 10-4-2025 21:31
      */
     public function openSaveModal(): void
     {
@@ -169,16 +152,14 @@ class TeamArrangement extends Component
                 $this->TeamArrangementForm->fill([
                     'user_id' => $player['id'],
                     'team_id' => $teamId,
-                    'play_week_id' => 10, // Replace with the actual play week ID
+                    'play_week_id' => $this->play_week_id, // Use the actual play week ID
                 ]);
-
                 $this->TeamArrangementForm->create(); // Save the selection
             }
         }
         $this->closeSaveModal(); // Close the modal after saving
         $this->swalToast("De selectie is succesvol opgeslagen", 'info', ['icon' => 'success']);
     }
-
 
     /**
      * REMOVE player from team
@@ -190,7 +171,7 @@ class TeamArrangement extends Component
         // Remove the player from the team
         if (isset($this->teamPlayers[$teamId][$playerIndex])) {
             unset($this->teamPlayers[$teamId][$playerIndex]);
-            //$this->teamPlayers[$teamId] = array_values($this->teamPlayers[$teamId]); // Reindex the array
+            $this->teamPlayers[$teamId] = array_values($this->teamPlayers[$teamId]); // Reindex the array
         }
     }
 
@@ -201,21 +182,22 @@ class TeamArrangement extends Component
      */
     public function openModal($teamId): void
     {
-        $this->currentTeamId = $teamId; // Set the current team ID
-        $this->currentTeamName = Team::find($teamId)->name; // Fetch and set the team name
-        $this->loadAvailablePlayers(); // Load available players for the modal
+        $team = Team::findOrFail($teamId); // Fetch the team or throw an exception if not found
+        $this->currentTeamId = $team->id; // Set the current team ID
+        $this->currentTeamName = $team->name; // Set the team name
+        $this->availablePlayers = $this->fetchPlayers($this->getAllTeamPlayerIds()); // Load available players
         $this->showModal = true; // Show the modal
     }
 
     protected function loadAvailablePlayers(): void
     {
-        $playerIds = collect($this->getAllTeamPlayerIds())->flatten()->toArray();
-        $this->availablePlayers = $this->fetchPlayers($playerIds); // Exclude already assigned players
+        $this->availablePlayers = $this->fetchPlayers(
+            collect($this->teamPlayers)->flatten(1)->pluck('id')->toArray()
+        );
     }
 
-    private function getAllTeamPlayerIds()
+    private function getAllTeamPlayerIds(): array
     {
-        // Return a flattened array of player IDs that are already assigned to teams
         return collect($this->teamPlayers)
             ->flatten(1)
             ->pluck('id')
@@ -224,26 +206,29 @@ class TeamArrangement extends Component
 
     public function addPlayer($playerId): void
     {
-        if (!in_array($playerId, $this->selectedPlayers)) {
+        if (!in_array($playerId, $this->selectedPlayers, true)) {
             $this->selectedPlayers[] = $playerId; // Add the selected player ID to the array
         }
     }
 
     public function saveSelectedPlayers(): void
     {
-        if (!isset($this->teamPlayers[$this->currentTeamId])) {
-            $this->teamPlayers[$this->currentTeamId] = [];
-        }
+        $this->teamPlayers[$this->currentTeamId] = $this->teamPlayers[$this->currentTeamId] ?? []; // Initialize if not set
 
-        foreach ($this->selectedPlayers as $playerId) {
+        // Get existing player IDs for the current team
+        $existingPlayerIds = collect($this->teamPlayers[$this->currentTeamId])->pluck('id')->toArray();
+
+        // Filter selected players to exclude already-added ones
+        $newPlayerIds = array_diff($this->selectedPlayers, $existingPlayerIds);
+
+        foreach ($newPlayerIds as $playerId) {
             // Fetch the full player details from availablePlayers
             $player = collect($this->availablePlayers)->firstWhere('id', $playerId);
 
-            if ($player && !collect($this->teamPlayers[$this->currentTeamId])->pluck('id')->contains($playerId)) {
+            if ($player) {
                 $this->teamPlayers[$this->currentTeamId][] = $player;
             }
         }
-
         $this->selectedPlayers = [];
         $this->closeAddPlayerModal();
     }
