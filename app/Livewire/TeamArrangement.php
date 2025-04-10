@@ -7,6 +7,7 @@ use App\Models\GameAttendance;
 use App\Models\PlayWeek;
 use App\Models\Season;
 use App\Models\Team;
+use App\Models\User;
 use App\Traits\SweetAlertTrait;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
@@ -249,6 +250,60 @@ class TeamArrangement extends Component
     {
         $this->showModal = false;
     }
+
+
+
+
+    /**
+     * UPDATE player_index
+     *  For Users CRUD, updating the player_index
+     *  works 10-4-2025
+     */
+    /*
+    public function updatePlayerIndex($userId, $newRanking): void
+    {
+        // Fetch all players sorted by ranking and player_index
+        $players = User::whereHas('ranking')
+            ->with('ranking')
+            ->orderBy('ranking.name', 'asc')
+            ->orderBy('ranking.player_index', 'asc')
+            ->get();
+
+        // Group players by ranking
+        $groupedPlayers = $players->groupBy('ranking.name');
+
+        // Calculate the new player_index for the new ranking
+        $newRankingPlayers = $groupedPlayers[$newRanking] ?? collect();
+        $newPlayerIndex = $newRankingPlayers->max('ranking.player_index') + 1;
+
+        // Ensure the new player_index respects the hierarchy
+        foreach ($groupedPlayers as $rank => $rankPlayers) {
+            if ($rank > $newRanking) {
+                $newPlayerIndex = max($newPlayerIndex, $rankPlayers->min('ranking.player_index') + 1);
+            }
+        }
+
+        // Update the player's ranking and player_index
+        $user = User::findOrFail($userId);
+        $user->ranking->update([
+            'name' => $newRanking,
+            'player_index' => $newPlayerIndex,
+        ]);
+
+        // Recalculate player_index for the old ranking group
+        $this->recalculatePlayerIndexes($groupedPlayers);
+    }
+
+    protected function recalculatePlayerIndexes($groupedPlayers): void
+    {
+        foreach ($groupedPlayers as $rank => $rankPlayers) {
+            $rankPlayers = $rankPlayers->sortBy('ranking.player_index')->values();
+            foreach ($rankPlayers as $index => $player) {
+                $player->ranking->update(['player_index' => $index]);
+            }
+        }
+    }
+*/
 
 
 
