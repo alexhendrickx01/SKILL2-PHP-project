@@ -22,19 +22,9 @@ class TeamArrangement extends Component
     public function mount($date): void
     {
         $this->date = $date;
-        $this->initializeTeamPlayers();
-
         //dd($date); //2025-01-30
     }
 
-    private function initializeTeamPlayers()
-    {
-        // Initialize team players with empty arrays
-        $teams = Team::all();
-        foreach ($teams as $team) {
-            $this->teamPlayers[$team->id] = [];
-        }
-    }
 
     /**
      * Generate team arrangements
@@ -57,7 +47,7 @@ class TeamArrangement extends Component
         foreach ($attendances as $attendance) {
             if ($attendance->user) {
                 // Handle both collection and single model cases
-                $seasonReg = $attendance->user->seasonRegistration->first();
+                $seasonReg = $attendance->user->seasonRegistration->first(); // get first from collection
 
                 if ($seasonReg && $seasonReg->ranking) {
                     $player = [
@@ -70,74 +60,89 @@ class TeamArrangement extends Component
             }
         }
 
-        // Sort players by player_index (lowest to highest)
+
+        // Sort players by player_index (lowest to highest) and Rank
         usort($players, function($a, $b) {
+            // Sort by ranking first
+            if ($a['ranking'] != $b['ranking']) {
+                return strcmp($a['ranking'], $b['ranking']);
+            }
+            //sort by player_index
             return $a['index'] - $b['index'];
         });
 
-        // Get all teams ordered by team level (assuming team_level column exists)
-        $teams = Team::orderBy('team_level')->get();
+        // Get all teams ordered by namel (assuming name column exists)
+        $teams = Team::orderBy('name')->get();
         $teamCount = $teams->count();
 
-        // clear previous team arrangement
-        $this->initializeTeamPlayers();
-
-        // If we don't have enough players or teams, return early
-        if (count($players) < 1 || $teamCount < 1) {
-            $this->showTeamData = true;
-            return;
-        }
-
-        // Distribute players following the rules
-        // 1. Each team has max 4 players
-        // 2. Players are sorted by player_index (already done)
-        // 3. Maintain the team ranking rules
-
-        $playersPerTeam = 4; // Fixed number of players per team
-        $teamIds = $teams->pluck('id')->toArray();
+        /** Distribute players following the rules
+        * 1. Each team has max 4 players
+        * 2. Players are sorted by player_index (already done)
+        * 3. Maintain the team ranking rules
+         */
 
         // Initialize team players arrays
         foreach ($teams as $team) {
             $this->teamPlayers[$team->id] = [];
         }
-        // Distribute players across teams until teams are full or we run out of players
-        $playerIndex = 0;
-        $teamIndex = 0;
 
-        while ($playerIndex < count($players)) {
-            // If current team isn't full, add player
-            if (count($this->teamPlayers[$teamIds[$teamIndex]]) < $playersPerTeam) {
-                $this->teamPlayers[$teamIds[$teamIndex]][] = $players[$playerIndex];
-                $playerIndex++;
+        $teamIds = $teams->pluck('id')->toArray();
+        $positions = 4; // Fixed number of players per team
+
+        // Initialize a matrix to represent all positions in all teams
+        $teamMatrix = [];
+        for ($t = 0; $t < $teamCount; $t++) {
+            for ($p = 0; $p < $positions; $p++) {
+                $teamMatrix[$t][$p] = null;
             }
+        }
 
-            // Move to next team
-            $teamIndex = ($teamIndex + 1) % $teamCount;
+        // Process players in order of their index
+        foreach ($players as $player) {
+            $placed = false;
 
-            // If we've gone through all teams and they're all full, stop
-            if ($teamIndex == 0) {
-                $allTeamsFull = true;
-                foreach ($teamIds as $id) {
-                    if (count($this->teamPlayers[$id]) < $playersPerTeam) {
-                        $allTeamsFull = false;
-                        break;
+            // For each team (starting from Team A)
+            for ($t = 0; $t < $teamCount && !$placed; $t++) {
+                // For each position in team (1-4)
+                for ($p = 0; $p < $positions && !$placed; $p++) {
+                    // Check if position is empty
+                    if ($teamMatrix[$t][$p] === null) {
+                        // Check if player can be placed in this position (position <= player index)
+                        $positionIndex = $t * $positions + $p + 1; // Calculate overall position index (1-20)
+
+                        if ($positionIndex <= $player['index']) {
+                            $teamMatrix[$t][$p] = $player;
+                            $placed = true;
+                        }
                     }
-                }
-                if ($allTeamsFull) {
-                    break;
                 }
             }
         }
+
+        // Convert the matrix back to teamPlayers array
+        for ($t = 0; $t < $teamCount; $t++) {
+            $nonNullPlayers = array_filter($teamMatrix[$t], function($player) {
+                return $player !== null;
+            });
+
+            $this->teamPlayers[$teamIds[$t]] = array_values($nonNullPlayers);
+        }
+
         $this->showTeamData = true;
     }
 
-
-    public function cancelTeams()
+    public function cancelTeams() //works 10-4-2025
     {
         // Hide the team data
         $this->showTeamData = false;
     }
 
+
+
+
+    /**
+     * Mannual team arrangements
+     */
     public  function manualTeamArrangements($team)
     {
         $this->editingTeam = $team; // Set the team being edited
