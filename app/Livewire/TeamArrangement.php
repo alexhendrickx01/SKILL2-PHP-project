@@ -4,6 +4,7 @@ namespace App\Livewire;
 
 use App\Livewire\Forms\TeamArrangementForm;
 use App\Models\GameAttendance;
+use App\Models\Selection;
 use App\Models\Team;
 use App\Traits\SweetAlertTrait;
 use Livewire\Attributes\Layout;
@@ -27,6 +28,8 @@ class TeamArrangement extends Component
     public $showModal = false; //used for modal
     public $showSaveModal = false; // Controls the save modal visibility
     public TeamArrangementForm $TeamArrangementForm;
+    public $isViewingSavedSelection = false; // Flag to check if saved selections are being viewed
+
 
     /**
      * Initialize the component
@@ -264,6 +267,7 @@ class TeamArrangement extends Component
     {
         $this->editingTeam = null; // Reset the editing state
     }
+
 
     #[Layout('layouts.ttc-westel-layout')]
     public function render()

@@ -7,16 +7,18 @@ use Illuminate\Database\Eloquent\Model;
 
 class PlayWeekTeam extends Model
 {
+    use HasFactory;
+
     protected $guarded = ['play_date', 'play_hour', 'home'];
 
     public function team()
     {
-        return $this->belongsTo(Team::class);
+        return $this->belongsTo(Team::class, 'team_id');
     }
 
     public function playweek()
     {
-        return $this->belongsTo(Playweek::class);
+        return $this->belongsTo(Playweek::class, 'play_week_id');
     }
 
     public function gameAttendance() // we have a composite primary key
@@ -35,6 +37,6 @@ class PlayWeekTeam extends Model
 
     public function opponent()
     {
-        return $this->belongsTo(Opponent::class);
+        return $this->belongsTo(Opponent::class, 'opponent_id');
     }
 }
