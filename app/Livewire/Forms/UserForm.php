@@ -33,6 +33,7 @@ class UserForm extends Form
             'type_id' => $this->type_id,
         ]);
     }
+    // concats first and last name to make a new collection 'name'
     public function transformUsers($users)
     {
         return $users->map(function ($user) {

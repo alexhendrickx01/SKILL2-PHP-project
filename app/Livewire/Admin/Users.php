@@ -125,7 +125,6 @@ class Users extends Component
                 $query->where('active', true);
             })
             ->get();
-            // concats first and last name to make a new collection 'name'
             $users = $this->form->transformUsers($users);
         return view('livewire.admin.users', compact('users', 'allTypes', 'uniqueTypes'));
     }

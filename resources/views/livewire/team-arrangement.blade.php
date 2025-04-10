@@ -15,11 +15,11 @@
             @else
                 {{-- button voor Slaag ploegopstellingen op --}}
                 <x-ttcw.form.button color="primary_filled"
-                                    wire:click="saveTeams">
+                                    wire:click="openSaveModal">
                     Slaag ploegopstellingen op
                 </x-ttcw.form.button>
                 {{-- button voor  annuleren --}}
-                <x-ttcw.form.button class="bg-white !text-gray-950 border border-x-secondary border-y-secondary hover:bg-cyan-300/10 mx-2"
+                <x-ttcw.form.button class="bg-white !text-secondary border border-x-secondary border-y-secondary hover:bg-secondary/10 mx-2"
                                     wire:click="cancelTeams">
                     Annuleren
                 </x-ttcw.form.button>
@@ -74,6 +74,7 @@
                         @if(isset($teamPlayers[$team->id]) && count($teamPlayers[$team->id]) > 0)
                             {{-- Loop through existing players --}}
                             @foreach($teamPlayers[$team->id] as $player)
+                                @if(is_array($player)) {{-- Ensure $player is an array --}}
                                 <tr class="border-t border-gray-200 hover:bg-gray-50">
                                     <td class="text-left p-4">{{ $player['index'] }}</td>
                                     <td class="text-left p-4">{{ $player['name'] }}</td>
@@ -87,13 +88,14 @@
                                         </button>
                                     </td>
                                 </tr>
+                                @endif
                             @endforeach
                         @endif
                             {{-- Add player button if team has less tahn 4 players --}}
                             @if(count($teamPlayers[$team->id]) < 4)
                                 <tr class="border-t border-gray-200 hover:bg-gray-50">
                                     <td colspan="3" class="text-center p-4">
-                                        <button class="text-gray-500" wire:click="addPlayer({{ $team->id }})">
+                                        <button class="text-gray-500" wire:click="openModal({{ $team->id }})">
                                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                                             </svg>
@@ -121,5 +123,95 @@
                 </table>
             </div>
         @endforeach
+
+        <!-- Add Player Modal -->
+        @if($showModal)
+            <div class="fixed inset-0 bg-gray-800 bg-opacity-50 flex items-center justify-center z-50">
+                <div class="bg-white rounded-lg shadow-lg p-6 w-2/3 max-h-3/4 overflow-y-auto">
+                    <h2 class="text-2xl font-bold mb-4">Selecteer spelers voor ploeg {{ $currentTeamName }}</h2>
+
+                    <div class="overflow-y-auto max-h-96">
+                        @forelse($availablePlayers as $player)
+                            <div class="bg-gray-100 p-4 mb-2 rounded-md flex items-center justify-between">
+                                <div class="flex items-center space-x-4">
+                                    <span class="text-lg">{{ $player['index'] }}</span>
+                                    <span class="text-lg">{{ $player['name'] }}</span>
+                                    <span class="text-lg">{{ $player['ranking'] }}</span>
+                                </div>
+                                <div>
+                                    <input
+                                        type="checkbox"
+                                        wire:click="addPlayer({{ $player['id'] }})"
+                                        class="h-5 w-5"
+                                    >
+                                </div>
+                            </div>
+                        @empty
+                            <p class="text-gray-500 text-center py-4">Geen beschikbare spelers gevonden</p>
+                        @endforelse
+                    </div>
+
+                    <div class="flex justify-between mt-4">
+                        <x-ttcw.form.button
+                            wire:click="saveSelectedPlayers"
+                            color="primary_filled"
+                            class="w-1/2"
+                        >
+                            Spelers opslaan
+                        </x-ttcw.form.button>
+
+                        <x-ttcw.form.button
+                            wire:click="saveSelectedPlayers"
+                            class="w-1/2 bg-white !text-secondary border border-x-secondary border-y-secondary hover:bg-secondary/10 mx-2"
+                        >
+                            Annuleren
+                        </x-ttcw.form.button>
+                    </div>
+                </div>
+            </div>
+        @endif
+        <!-- Save Selection Modal -->
+        @if($showSaveModal)
+            <div class="fixed inset-0 bg-gray-800 bg-opacity-50 flex items-center justify-center z-50">
+                <div class="bg-white rounded-lg shadow-lg p-6 w-2/3">
+                    <h2 class="text-2xl font-bold mb-4 text-center">Slaag ploegstellingen op</h2>
+                    <div class="flex justify-between mt-4">
+                        <x-ttcw.form.button
+                            wire:click="saveTeams"
+                            color="primary_filled"
+                            class="w-1/2"
+                        >
+                            Opslaan
+                        </x-ttcw.form.button>
+                        <x-ttcw.form.button
+                            wire:click="closeSaveModal"
+                            class="w-1/2 bg-white !text-secondary border border-x-secondary border-y-secondary hover:bg-secondary/10 mx-2"
+                        >
+                            Annuleren
+                        </x-ttcw.form.button>
+                    </div>
+                </div>
+            </div>
+        @endif
     </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 </div>
