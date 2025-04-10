@@ -88,6 +88,7 @@
                                     </td>
                                 </tr>
                             @endforeach
+                        @endif
                             {{-- Add player button if team has less tahn 4 players --}}
                             @if(count($teamPlayers[$team->id]) < 4)
                                 <tr class="border-t border-gray-200 hover:bg-gray-50">
@@ -100,7 +101,7 @@
                                     </td>
                                 </tr>
                            @endif
-                        @else
+                        @if (count($teamPlayers[$team->id]) === 0)
                             <tr>
                                 <td colspan="3" class="text-center p-4 text-gray-500">
                                     Geen spelers toegewezen aan deze ploeg.
