@@ -7,7 +7,6 @@ use App\Models\GameAttendance;
 use App\Models\PlayWeek;
 use App\Models\Season;
 use App\Models\Team;
-use App\Models\User;
 use App\Traits\SweetAlertTrait;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
@@ -22,7 +21,8 @@ class TeamArrangement extends Component
     public $season_id; // dynamically set season ID
 
 
-    public $editingTeam = null; // used for manual arrangements
+    public $editTeam = null; // used for manual arrangements
+    public $isManualEditMode = false; // used for manual arrangements
     public  $showTeamData = false; // used for team arrangements
     public $teamPlayers = []; // used for team arrangements
     public $currentTeamId = null; // Used to track the current team ID in the modal
@@ -99,7 +99,6 @@ class TeamArrangement extends Component
     {
         $players = $this->fetchPlayers(); // fetchPlayers method to get players
         $teams = Team::orderBy('name')->get();
-        $teamCount = $teams->count();
         $positions = 4; // Max players per team
         /** Distribute players following the rules
          * 1. Each team has max 4 players
@@ -131,6 +130,7 @@ class TeamArrangement extends Component
     public function cancelTeams(): void
     {
         $this->showTeamData = false; // Hide the team data
+        $this->teamPlayers = []; // Reset the team players to clear the generated selections
     }
 
     /**
@@ -148,6 +148,14 @@ class TeamArrangement extends Component
     }
     public function saveTeams(): void
     {
+        foreach ($this->teamPlayers as $teamId => $players) {
+            // Check if the team has fewer than 4 players
+            if (count($players) < 4) {
+                $this->swalToast("Ploeg $teamId moet minstens 4 spelers hebben om op te slaan.", 'error', ['icon' => 'error']);
+                return; // Stop the save operation
+            }
+        }
+        // Save the teams if all validations pass
         foreach ($this->teamPlayers as $teamId => $players) {
             foreach ($players as $player) {
                 $this->TeamArrangementForm->fill([
@@ -242,17 +250,16 @@ class TeamArrangement extends Component
                 $this->teamPlayers[$this->currentTeamId][] = $player;
             }
         }
-        $this->selectedPlayers = [];
-        $this->closeAddPlayerModal();
+        $this->selectedPlayers = []; // Clear selected players
+        $this->closeAddPlayerModal(); // Close the modal
+
     }
 
     public function closeAddPlayerModal(): void
     {
         $this->showModal = false;
+        $this->loadAvailablePlayers(); // Reload available players
     }
-
-
-
 
     /**
      * UPDATE player_index
@@ -306,18 +313,30 @@ class TeamArrangement extends Component
 */
 
 
-
     /**
      * Mannual team arrangements
+     * Only for Manual
+     * works 11-4-2025 9:23
      */
-    public  function manualTeamArrangements($team): void
+    public  function manualTeamArrangements($teamId): void
     {
-        $this->editingTeam = $team; // Set the team being edited
+        $this->editTeam = $teamId; // Set the team being edited
     }
 
-    public function stopManualEditing(): void
+    public function enableManualEditMode(): void
     {
-        $this->editingTeam = null; // Reset the editing state
+        $this->isManualEditMode = true;
+        $this->showTeamData = true; // Make sure this is also set to true
+    }
+
+    public function stopManualEdit(): void
+    {
+        // Reset the players for the team being edited
+        if ($this->editTeam !== null) {
+            $this->teamPlayers[$this->editTeam] = []; // Clear the players for the specific team
+        }
+        $this->isManualEditMode = false;
+        $this->editTeam = null; // Reset the team being edited
     }
 
 

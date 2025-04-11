@@ -1,12 +1,15 @@
 {{-- Brent --}}
 <div>
     <div class="flex flex-col gap-4 items-left px-16">
-        <h1 class="font-bold text-3xl">Speeldag 1 {{ \Carbon\Carbon::parse($date)->format('d/m') }}</h1>
+        <h1 class="font-bold text-3xl">Speeldag 1 ({{ \Carbon\Carbon::parse($date)->format('d/m') }})</h1>
         <p class="text-1xl">Gebruik deze pagina om ploegopstellingen te genereren, handmatig toe te voegen, om ze te bewerken of te verwijderen.</p>
         <div class="text-sm">
             @if(!$showTeamData)
-                {{-- button voor Genereren ploegopstellingen  --}}
-                <x-ttcw.form.button color="primary_filled" wire:click="generateTeams">
+                {{-- Button voor Genereren ploegopstellingen  --}}
+                <x-ttcw.form.button
+                    color="primary_filled"
+                    wire:click="generateTeams"
+                     :disabled="$isManualEditMode"> {{-- disable does not work --}}
                     Genereer ploegopstellingen
                 </x-ttcw.form.button>
             @else
@@ -33,16 +36,15 @@
                         <th class="text-left p-4 font-bold text-xl">Ploeg {{ $team->name }}</th>
                         <th class="text-center p-4 text-gray-700">TTC Westel</th>
                         <th class="text-right p-4">
-                            {{-- Manual sections --}}
-                            {{-- when button is clicked show cancel and save button --}}
-                            @if($editingTeam === $team->id)
+                            {{-- Manual Mode --}}
+                            @if($editTeam === $team->id && !$isViewingSavedSelection)
                                 {{-- save button --}}
-                                <button class="text-green-500" wire:click="saveManualEdit">
-                                    <x-bi-check class="h-8 w-8" />
-                                </button>
+                                    <button class="text-green-500" wire:click="openSaveModal">
+                                        <x-bi-floppy class="h-8 w-5" />
+                                    </button>
                                 {{-- cancel button --}}
                                 <button class="text-red-500" wire:click="stopManualEdit">
-                                    <x-bi-x class="h-8 w-8" />
+                                    <x-bi-x class="h-9 w-9" />
                                 </button>
                             @elseif(!$showTeamData && !$isViewingSavedSelection)
                                 {{--show Edit button when Teams are empty--}}
@@ -61,7 +63,8 @@
                     </thead>
                     <tbody>
                     {{-- show Team Data --}}
-                    @if($showTeamData)
+                    @if(($showTeamData))
+                        {{-- show players in team --}}
                         {{-- Loop through existing players --}}
                         @forelse($teamPlayers[$team->id] ?? [] as $player)
                             <tr class="border-t border-gray-200 hover:bg-gray-50">
@@ -82,17 +85,53 @@
                                 <td colspan="3" class="text-center p-4 text-gray-500">Geen spelers toegewezen aan deze ploeg.</td>
                             </tr>
                         @endforelse
-                            {{-- Add player button if team has less tahn 4 players --}}
-                            @if(count($teamPlayers[$team->id]) < 4)
-                                <tr class="border-t border-gray-200 hover:bg-gray-50">
-                                    <td colspan="3" class="text-center p-4">
-                                        <button class="text-gray-500" wire:click="openModal({{ $team->id }})">
-                                            <x-bi-plus class="h-8 w-8" />
+                        {{-- Add button if in manual edit mode --}}
+                        @if(!$isViewingSavedSelection && count($teamPlayers[$team->id] ?? []) < 4)
+                            <tr class="border-t border-gray-200 hover:bg-gray-50">
+                                <td colspan="3" class="text-center p-4">
+                                    <button class="text-gray-500" wire:click="openModal({{ $team->id }})">
+                                        <x-bi-plus class="h-8 w-8" />
+                                    </button>
+                                </td>
+                            </tr>
+                        @endif
+
+
+
+
+                    @else {{-- check  if manual  edit mode is Active --}}
+                    @if(!$isManualEditMode && $editTeam == $team->id)
+                        @forelse($teamPlayers[$team->id] ?? [] as $player)
+                            <tr class="border-t border-gray-200 hover:bg-gray-50">
+                                <td class="text-left p-4">{{ $player['index'] }}</td>
+                                <td class="text-left p-4">{{ $player['name'] }}</td>
+                                <td class="text-right p-4 flex justify-end items-center">
+                                    <span class="mr-4">{{ $player['ranking'] }}</span>
+                                    {{-- Remove player from Team --}}
+                                    @if(!$isViewingSavedSelection)
+                                        <button class="text-red-500" wire:click="removePlayer({{ $team->id }}, {{ $loop->index }})">
+                                            <x-bi-x class="h-8 w-8" />
                                         </button>
-                                    </td>
-                                </tr>
-                           @endif
-                    @else {{-- showTeamData= FALSE -- geef text om opties aan te tonen --}}
+                                    @endif
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="3" class="text-center p-4 text-gray-500">Geen spelers toegewezen aan deze ploeg.</td>
+                            </tr>
+                        @endforelse
+                        {{-- Show add button when in manual edit mode for this specific team --}}
+                        @if(!$isViewingSavedSelection && count($teamPlayers[$team->id] ?? []) < 4)
+                            <tr class="border-t border-gray-200 hover:bg-gray-50">
+                                <td colspan="3" class="text-center p-4">
+                                    <button class="text-gray-500" wire:click="openModal({{ $team->id }})">
+                                        <x-bi-plus class="h-8 w-8" />
+                                    </button>
+                                </td>
+                            </tr>
+                        @endif
+                    @else
+                         {{-- text input --}}
                         <tr>
                             <td colspan="3" class="text-center p-4 text-gray-500">
                                 Klik op "Genereer ploegopstellingen" om spelers te genereren of op
@@ -101,7 +140,9 @@
                             </td>
                         </tr>
                     @endif
+                    @endif
                     </tbody>
+
                 </table>
             </div>
         @endforeach
@@ -131,7 +172,7 @@
                         <x-ttcw.form.button wire:click="saveSelectedPlayers" color="primary_filled" class="w-1/2">
                             Spelers opslaan
                         </x-ttcw.form.button>
-                        <x-ttcw.form.button wire:click="closeAddPlayerModal" class="w-1/2 bg-white !text-secondary border border-secondary hover:bg-secondary/10 mx-2">
+                        <x-ttcw.form.button wire:click="closeAddPlayerModal" class="w-1/2 bg-white !text-secondary border border-x-secondary border-y-secondary hover:bg-secondary/10 mx-2">
                             Annuleren
                         </x-ttcw.form.button>
                     </div>
@@ -145,7 +186,7 @@
                             <x-ttcw.form.button wire:click="saveTeams" color="primary_filled" class="w-1/2">
                                 Opslaan
                             </x-ttcw.form.button>
-                            <x-ttcw.form.button wire:click="closeSaveModal" class="w-1/2 bg-white !text-secondary border border-secondary hover:bg-secondary/10 mx-2">
+                            <x-ttcw.form.button wire:click="closeSaveModal" class="w-1/2 bg-white !text-secondary border border-x-secondary border-y-secondary hover:bg-secondary/10 mx-2">
                                 Annuleren
                             </x-ttcw.form.button>
                         </div>
