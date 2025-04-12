@@ -3,6 +3,7 @@
 namespace App\Livewire;
 
 use App\Traits\SweetAlertTrait;
+use Carbon\Carbon;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 use App\Livewire\Forms\SelectionsForm;
@@ -61,20 +62,18 @@ class Selections extends Component
     #[Layout('layouts.ttc-westel-layout')]
     public function render()
     {
-        $date = \DateTime::createFromFormat('Y-m', "{$this->form->currentYear}-{$this->form->currentMonth}");
+        $date = Carbon::createFromFormat('Y-m', "{$this->form->currentYear}-{$this->form->currentMonth}");
 
         // Get the first day of the month
-        $firstDayOfMonth = clone $date;
-        $firstDayOfMonth->modify('first day of this month');
-        $firstDayIndex = (int)$firstDayOfMonth->format('N'); // 1 (Mon) to 7 (Sun)
+        $firstDayOfMonth = $date->copy()->startOfMonth();
+        $firstDayIndex = $firstDayOfMonth->dayOfWeek; // 0 (Sun) to 6 (Sat)
 
         // Adjust for your week starting with Sunday (Zo)
         $firstDayIndex = $firstDayIndex % 7; // 0 (Mon) to 6 (Sun)
 
         // Get previous month's days to fill the calendar
-        $prevMonth = clone $firstDayOfMonth;
-        $prevMonth->modify('-1 month');
-        $daysInPrevMonth = (int)$prevMonth->format('t');
+        $prevMonth = $firstDayOfMonth->copy()->subMonth();
+        $daysInPrevMonth = $prevMonth->daysInMonth;
 
         // Calculate days of previous month to show
         $prevMonthDays = [];
@@ -83,12 +82,11 @@ class Selections extends Component
         }
 
         // Current month days
-        $daysInMonth = (int)$date->format('t');
+        $daysInMonth = $date->daysInMonth;
 
         // Next month days to fill the calendar
         $totalCells = ceil(($daysInMonth + $firstDayIndex) / 7) * 7;
         $nextMonthDays = $totalCells - $daysInMonth - $firstDayIndex;
-
 
         return view('livewire.selections', [
             'monthName' => $date->format('F Y'),
@@ -96,8 +94,8 @@ class Selections extends Component
             'daysInMonth' => $daysInMonth,
             'nextMonthDays' => $nextMonthDays,
             'firstDayIndex' => $firstDayIndex,
-            'currentDay' => date('j'),
-            'currentMonth' => date('m') == $this->form->currentMonth && date('Y') == $this->form->currentYear,
+            'currentDay' => Carbon::now()->day,
+            'currentMonth' => Carbon::now()->month == $this->form->currentMonth && Carbon::now()->year == $this->form->currentYear,
             'matchDates' => $this->form->matchDates,
             'selectedDate' => $this->form->selectedDate,
         ]);

@@ -2,148 +2,360 @@
 
 namespace App\Livewire;
 
+use App\Livewire\Forms\TeamArrangementForm;
+use App\Models\GameAttendance;
+use App\Models\PlayWeek;
+use App\Models\Season;
+use App\Models\Team;
+use App\Traits\SweetAlertTrait;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 
+
 class TeamArrangement extends Component
 {
-    public $date;
-    public  $showTeamData = false;
-    public $editingTeam = null;
+    use sweetAlertTrait;
 
-    public $playersPloegA = [];
-    public $playersPloegB = [];
-    public $playersPloegC = [];
-    public $playersPloegD = [];
-    public $playersPloegE = [];
+    public $date; // used to get the date
+    public $play_week_id; // dynamically set play week ID
+    public $season_id; // dynamically set season ID
+
+
+    public $editTeam = null; // used for manual arrangements
+    public $isManualEditMode = false; // used for manual arrangements
+    public  $showTeamData = false; // used for team arrangements
+    public $teamPlayers = []; // used for team arrangements
+    public $currentTeamId = null; // Used to track the current team ID in the modal
+    public $currentTeamName = null; //used for modal
+    public $availablePlayers = [];
+    public $selectedPlayers = [];
+    public $showModal = false; //used for modal
+    public $showSaveModal = false; // Controls the save modal visibility
+    public TeamArrangementForm $TeamArrangementForm;
+    public $isViewingSavedSelection = false; // Flag to check if saved selections are being viewed
 
 
     /**
      * Initialize the component
+     * Needed to get the date, play_week_id and season_id
+     * works 10-4-2025 21:08
      */
-    public function mount($date)
+    public function mount($date): void
     {
         $this->date = $date;
-        $this->loadTeamData();
+        // Get the play_week_id for the given date
+        $this->play_week_id = PlayWeek::getPlayWeekIdByDate($date)
+            ?? throw new \Exception("No play week found for the given date: $date");
+        // Get the active season ID
+        $this->season_id = Season::getActiveSeasonId()
+            ?? throw new \Exception("No active season found.");
     }
 
     /**
-     * Load team data from database
+     * global function to get the players
+     * get the nessesary data to create a selection
+     * works 10-4-2025 21:08
      */
-    private function loadTeamData()
+    protected function fetchPlayers($excludePlayerIds =[]): array
     {
-        // Assuming you have a model structure that allows you to fetch players by team
-        // This is a placeholder - adjust according to your actual database structure
+        $query = GameAttendance::where('play_week_id', $this->play_week_id) // Use dynamic play_week_id
+            ->with([
+                'user',
+                'user.seasonRegistration' => function($query) {
+                    $query->where('season_id', $this->season_id); // Use dynamic season_id
+                },
+                'user.seasonRegistration.ranking'
+            ])
+            ->whereHas('user.seasonRegistration', function($query) {
+                $query->where('season_id', $this->season_id) // Use dynamic season_id
+                    ->whereHas('ranking');
+            });
 
-        // Example query for Team A players
-        // $this->playersPloegA = Player::where('team_id', 'A')
-        //     ->where('play_day', $this->date)
-        //     ->get();
-
-        // For now, let's load some sample data
-        // Replace this with your actual data loading logic
-        $this->playersPloegA = $this->getSamplePlayers('A');
-        $this->playersPloegB = $this->getSamplePlayers('B');
-        $this->playersPloegC = $this->getSamplePlayers('C');
-        $this->playersPloegD = $this->getSamplePlayers('D');
-        $this->playersPloegE = $this->getSamplePlayers('E');
-    }
-
-    /**
-     * Sample data - replace with your actual database queries
-     */
-    private function getSamplePlayers($team)
-    {
-        // This is just placeholder data
-        // In your real implementation, you'd fetch this from your database
-        if ($team === 'A') {
-            return [
-                (object)['index' => 2, 'name' => 'Tommy Voet', 'rank' => 'C2'],
-                (object)['index' => 2, 'name' => 'Martijn Claes', 'rank' => 'C2'],
-                (object)['index' => 8, 'name' => 'Michiel Huygens', 'rank' => 'D0'],
-                (object)['index' => 8, 'name' => 'Kristof Sels', 'rank' => 'D0'],
-            ];
-        } elseif ($team === 'B') {
-            return [
-                (object)['index' => 8, 'name' => 'Stefan Hermans', 'rank' => 'D0'],
-                (object)['index' => 11, 'name' => 'Guy De Peuter', 'rank' => 'D2'],
-                (object)['index' => 11, 'name' => 'Geert De Rover', 'rank' => 'D2'],
-                (object)['index' => 17, 'name' => 'Cas Smith', 'rank' => 'E2'],
-            ];
-        } elseif ($team === 'C') {
-            return [
-                (object)['index' => 11, 'name' => 'Stefan Hermans', 'rank' => 'D2'],
-                (object)['index' => 13, 'name' => 'Guy De Peuter', 'rank' => 'D6'],
-                (object)['index' => 17, 'name' => 'Geert De Rover', 'rank' => 'E2'],
-                (object)['index' => 22, 'name' => 'Cas Smith', 'rank' => 'E4'],
-            ];
-        } elseif ($team === 'D') {
-            return [
-                (object)['index' => 17, 'name' => 'Stefan Hermans', 'rank' => 'E2'],
-                (object)['index' => 22, 'name' => 'Guy De Peuter', 'rank' => 'E4'],
-                (object)['index' => 22, 'name' => 'Geert De Rover', 'rank' => 'E4'],
-                (object)['index' => 22, 'name' => 'Cas Smith', 'rank' => 'E4'],
-            ];
-        } elseif ($team === 'E') {
-            return [
-                (object)['index' => 22, 'name' => 'Stefan Hermans', 'rank' => 'E4'],
-                (object)['index' => 30, 'name' => 'Guy De Peuter', 'rank' => 'NG'],
-                (object)['index' => 30, 'name' => 'Geert De Rover', 'rank' => 'NG'],
-                (object)['index' => 30, 'name' => 'Cas Smith', 'rank' => 'NG'],
-            ];
+        if(!empty($excludePlayerIds)) {
+            $query->whereNotIn('user_id', $excludePlayerIds);
         }
-        return [];
+
+        return $query->get()
+            ->map(function($attendance) {
+                $registration = $attendance->user->seasonRegistration->first();
+                return [
+                    'id' => $attendance->user_id,
+                    'index' => $registration?->ranking->player_index,
+                    'name' => $attendance->user->first_name . ' ' . $attendance->user->last_name,
+                    'ranking' => $registration?->ranking->name,
+                ];
+            })
+            ->sortBy('index')
+            ->values()
+            ->toArray();
     }
 
     /**
      * Generate team arrangements
+     *  Only for Generate
+     * works 10-4-2025 21:14
      */
-    public function generateTeamArrangements() // function when the button is pressed to fill in all the teams
+    public function generateTeams(): void
     {
-        // Add your logic to generate team arrangements here
-        // This is a placeholder for your actual implementation
+        $players = $this->fetchPlayers(); // fetchPlayers method to get players
+        $teams = Team::orderBy('name')->get();
+        $positions = 4; // Max players per team
+        /** Distribute players following the rules
+         * 1. Each team has max 4 players
+         * 2. Players are sorted by player_index
+         * 3. Maintain the team ranking rules
+         */
+        // Initialize teamPlayers array
+        foreach ($teams as $team) {
+            $this->teamPlayers[$team->id] = [];
+        }
 
-        // For example, you might call a service or repository method:
-        // $this->teamService->generateArrangements($this->date);
-
-        // After generating arrangements, reload the team data
-        $this->loadTeamData();
-
+        // Distribute players across teams
+        foreach ($players as $player) {
+            foreach ($teams as $team) {
+                if (count($this->teamPlayers[$team->id]) < $positions) {
+                    $this->teamPlayers[$team->id][] = $player;
+                    break; // Move to the next player
+                }
+            }
+        }
         $this->showTeamData = true;
     }
-    public function cancelTeamArrangements()
+
+    /**
+     * CANCEL generated selections
+     *  Only for Generate
+     *  works 10-4-2025 9:45
+     */
+    public function cancelTeams(): void
     {
-        // Reset the team data to its initial state
-        $this->playersPloegA = [];
-        $this->playersPloegB = [];
-        $this->playersPloegC = [];
-        $this->playersPloegD = [];
-        $this->playersPloegE = [];
-
-        // Hide the team data
-        $this->showTeamData = false;
-    }
-    // add function to save teams
-
-    // add remove function
-
-
-    public  function manualTeamArrangements($team)
-    {
-        $this->editingTeam = $team; // Set the team being edited
+        $this->showTeamData = false; // Hide the team data
+        $this->teamPlayers = []; // Reset the team players to clear the generated selections
     }
 
-    public function stopManualEditing()
+    /**
+     * SAVE selections
+     *  Only for Generate
+     *  works 10-4-2025 21:31
+     */
+    public function openSaveModal(): void
     {
-        $this->editingTeam = null; // Reset the editing state
+        $this->showSaveModal = true; // Show the save modal
+    }
+    public function closeSaveModal(): void
+    {
+        $this->showSaveModal = false; // Hide the save modal
+    }
+    public function saveTeams(): void
+    {
+        foreach ($this->teamPlayers as $teamId => $players) {
+            // Check if the team has fewer than 4 players
+            if (count($players) < 4) {
+                $this->swalToast("Ploeg $teamId moet minstens 4 spelers hebben om op te slaan.", 'error', ['icon' => 'error']);
+                return; // Stop the save operation
+            }
+        }
+        // Save the teams if all validations pass
+        foreach ($this->teamPlayers as $teamId => $players) {
+            foreach ($players as $player) {
+                $this->TeamArrangementForm->fill([
+                    'user_id' => $player['id'],
+                    'team_id' => $teamId,
+                    'play_week_id' => $this->play_week_id, // Use the actual play week ID
+                ]);
+                $this->TeamArrangementForm->create(); // Save the selection
+            }
+        }
+        $this->closeSaveModal(); // Close the modal after saving
+        $this->isViewingSavedSelection = true; // Set the flag to view saved selections
+        $this->swalToast("De selectie is succesvol opgeslagen", 'info', ['icon' => 'success']);
     }
 
+    /**
+     * REMOVE player from team
+     *  Works for  Generate and Manual
+     *  works 10-4-2025 10:34
+     */
+    public function removePlayer($teamId, $playerIndex): void
+    {
+        // Remove the player from the team
+        if (isset($this->teamPlayers[$teamId][$playerIndex])) {
+            unset($this->teamPlayers[$teamId][$playerIndex]);
+            $this->teamPlayers[$teamId] = array_values($this->teamPlayers[$teamId]); // Reindex the array
+        }
+    }
 
+    /**
+     * ADD player from team with modal
+     *  Works for  Generate and Manual
+     *  works 10-4-2025 16:15
+     */
+    public function openModal($teamId): void
+    {
+        $team = Team::findOrFail($teamId); // Fetch the team or throw an exception if not found
+        $this->currentTeamId = $team->id; // Set the current team ID
+        $this->currentTeamName = $team->name; // Set the team name
+        $this->availablePlayers = $this->fetchPlayers($this->getAllTeamPlayerIds()); // Load available players
+        $this->showModal = true; // Show the modal
+    }
+
+    protected function loadAvailablePlayers(): void
+    {
+        $this->availablePlayers = $this->fetchPlayers(
+            collect($this->teamPlayers)->flatten(1)->pluck('id')->toArray()
+        );
+    }
+
+    private function getAllTeamPlayerIds(): array
+    {
+        return collect($this->teamPlayers)
+            ->flatten(1)
+            ->pluck('id')
+            ->toArray();
+    }
+
+    public function addPlayer($playerId): void
+    {
+        if (!in_array($playerId, $this->selectedPlayers, true)) {
+            $this->selectedPlayers[] = $playerId; // Add the selected player ID to the array
+        }
+    }
+
+    public function saveSelectedPlayers(): void
+    {
+        $this->teamPlayers[$this->currentTeamId] = $this->teamPlayers[$this->currentTeamId] ?? []; // Initialize if not set
+
+        // Get the current number of players in the team
+        $currentPlayerCount = count($this->teamPlayers[$this->currentTeamId]);
+        // Calculate how many more players can be added
+        $remainingSlots = 4 - $currentPlayerCount;
+
+        if ($remainingSlots <= 0) {
+            $this->swalToast("Het team heeft al het maximum aantal spelers (4).", 'error', ['icon' => 'error']);
+            return;
+        }
+
+        //Filter selected players to exclude already-added ones
+        $existingPlayerIds = collect($this->teamPlayers[$this->currentTeamId])->pluck('id')->toArray();
+        $newPlayerIds = array_diff($this->selectedPlayers, $existingPlayerIds);
+
+        // Limit the number of new players to the remaining slots
+        $newPlayerIds = array_slice($newPlayerIds, 0, $remainingSlots);
+
+        foreach ($newPlayerIds as $playerId) {
+            // Fetch the full player details from availablePlayers
+            $player = collect($this->availablePlayers)->firstWhere('id', $playerId);
+
+            if ($player) {
+                $this->teamPlayers[$this->currentTeamId][] = $player;
+            }
+        }
+        $this->selectedPlayers = []; // Clear selected players
+        $this->closeAddPlayerModal(); // Close the modal
+
+    }
+
+    public function closeAddPlayerModal(): void
+    {
+        $this->showModal = false;
+        $this->loadAvailablePlayers(); // Reload available players
+    }
+
+    /**
+     * UPDATE player_index
+     *  For Users CRUD, updating the player_index
+     *  works 10-4-2025
+     */
+    /*
+    public function updatePlayerIndex($userId, $newRanking): void
+    {
+        // Fetch all players sorted by ranking and player_index
+        $players = User::whereHas('ranking')
+            ->with('ranking')
+            ->orderBy('ranking.name', 'asc')
+            ->orderBy('ranking.player_index', 'asc')
+            ->get();
+
+        // Group players by ranking
+        $groupedPlayers = $players->groupBy('ranking.name');
+
+        // Calculate the new player_index for the new ranking
+        $newRankingPlayers = $groupedPlayers[$newRanking] ?? collect();
+        $newPlayerIndex = $newRankingPlayers->max('ranking.player_index') + 1;
+
+        // Ensure the new player_index respects the hierarchy
+        foreach ($groupedPlayers as $rank => $rankPlayers) {
+            if ($rank > $newRanking) {
+                $newPlayerIndex = max($newPlayerIndex, $rankPlayers->min('ranking.player_index') + 1);
+            }
+        }
+
+        // Update the player's ranking and player_index
+        $user = User::findOrFail($userId);
+        $user->ranking->update([
+            'name' => $newRanking,
+            'player_index' => $newPlayerIndex,
+        ]);
+
+        // Recalculate player_index for the old ranking group
+        $this->recalculatePlayerIndexes($groupedPlayers);
+    }
+
+    protected function recalculatePlayerIndexes($groupedPlayers): void
+    {
+        foreach ($groupedPlayers as $rank => $rankPlayers) {
+            $rankPlayers = $rankPlayers->sortBy('ranking.player_index')->values();
+            foreach ($rankPlayers as $index => $player) {
+                $player->ranking->update(['player_index' => $index]);
+            }
+        }
+    }
+*/
+
+
+    /**
+     * Mannual team arrangements
+     * Only for Manual
+     * works 11-4-2025 9:23
+     */
+    public  function manualTeamArrangements($teamId): void
+    {
+        $this->editTeam = $teamId; // Set the team being edited
+    }
+
+    public function enableManualEditMode(): void
+    {
+        $this->isManualEditMode = true;
+        $this->showTeamData = true; // Make sure this is also set to true
+    }
+
+    public function stopManualEdit(): void
+    {
+        // Reset the players for the team being edited
+        if ($this->editTeam !== null) {
+            $this->teamPlayers[$this->editTeam] = []; // Clear the players for the specific team
+        }
+        $this->isManualEditMode = false;
+        $this->editTeam = null; // Reset the team being edited
+    }
 
 
     #[Layout('layouts.ttc-westel-layout')]
     public function render()
     {
-        return view('livewire.team-arrangement', ['date' => $this->date]);
+        // Fetch all teams from the database
+        $teams = Team::all();
+
+        return view('livewire.team-arrangement',
+            [
+                'date' => $this->date,
+                'teams' => $teams,
+            ]);
     }
 }
+
+
+
+
+
+

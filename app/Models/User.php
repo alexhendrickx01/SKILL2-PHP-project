@@ -27,6 +27,30 @@ class User extends Authenticatable
         return $this->hasMany(Training::class, 'user_id');
     }
 
+    public function seasonRegistration()
+    {
+        return $this->hasMany(SeasonRegistration::class, 'user_id');
+    }
+
+    public function gameAttendance()
+    {
+        return $this->hasMany(GameAttendance::class, 'user_id');
+    }
+
+    public function selection()
+    {
+        return $this->hasMany(Selection::class, 'user_id');
+    }
+
+    // a user can have 1 type
+    public function type()
+    {
+        return $this->belongsTo(Type::class, 'type_id');
+    }
+
+
+
+
 
     /**
      * The attributes that are mass assignable.
@@ -76,12 +100,6 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
-
-    public function type()
-    {
-        return $this->belongsTo(Type::class);
-    }
-
 
     public function scopeSearchName($query, $search = '%')
     {
