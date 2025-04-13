@@ -19,6 +19,8 @@ class MailForm extends Form
     #[Validate('required', 'string')]
     public $content = '';
 
+    protected $fillable = ['name', 'subject', 'content'];
+
 
     public function update(Mail $mail): void
     {
