@@ -17,17 +17,10 @@ class Mail extends Component
     public $showModal = false;
     public MailForm $form;
 
-    public function create()
+    public function newMail(): void
     {
-        $this->reset('form');
-        $this->showModal = true;
-    }
-
-    public function edit($id): void
-    {
+        $this->form->reset();
         $this->resetErrorBag();
-        $mail = MailModel::findOrFail($id);
-        $this->form->fill($mail);
         $this->showModal = true;
     }
 
@@ -35,18 +28,24 @@ class Mail extends Component
     {
         $this->form->create();
         $this->showModal = false;
-        $this->swalToast("The Mail<b><i>{$this->form->name} </i></b> has been created",
+        $this->swalToast("The mail <b><i>{$this->form->name}</i></b> has been created",
             'info', [
                 'icon' => 'success'
             ]);
     }
 
+    public function edit($id): void
+    {
+        $this->resetErrorBag();
+        $this->form->fill($id);
+        $this->showModal = true;
+    }
+
     public function save(): void
     {
-        $this->form->validate(); // Validate the form before saving
+        $this->form->validate();
 
         MailModel::updateOrCreate(
-            ['id' => $this->form->id],
             [
                 'name' => $this->form->name,
                 'subject' => $this->form->subject,

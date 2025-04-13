@@ -2,7 +2,7 @@
     <div class="w-full p-4">
         <div class="flex justify-between mb-4">
             <h1 class="text-2xl font-bold">Mails</h1>
-            <x-ttcw.form.button color="success" wire:click="create">Nieuwe Mail</x-ttcw.form.button>
+            <x-ttcw.form.button color="success" wire:click="newMail">Nieuwe Mail</x-ttcw.form.button>
         </div>
 
         <x-ttcw.section>
@@ -12,7 +12,7 @@
                     <tr class="bg-gray-200">
                         <th>Naam</th>
                         <th>Onderwerp</th>
-                        <th>Bewerken</th>
+                        <th>Inhoud Bewerken</th>
                         <th>Verwijderen</th>
                     </tr>
                     </thead>
@@ -60,7 +60,11 @@
 
         <x-slot name="footer">
             <x-secondary-button wire:click="$set('showModal', false)">Annuleren</x-secondary-button>
-            <x-ttcw.form.button color="success" wire:click="save">Opslaan</x-ttcw.form.button>
+            @if(is_null($form->id))
+                <x-ttcw.form.button color="success" wire:click="createMail">Opslaan</x-ttcw.form.button>
+            @else
+                <x-ttcw.form.button color="info" wire:click="save">Opslaan</x-ttcw.form.button>
+            @endif
         </x-slot>
     </x-dialog-modal>
 </div>

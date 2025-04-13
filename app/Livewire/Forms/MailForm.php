@@ -9,12 +9,16 @@ use Livewire\Form;
 class MailForm extends Form
 {
     public $id = null;
-    #[Validate('required', 'string', 'unique:mails,name')]
+
+    #[Validate('required', 'string')]
     public $name = '';
+
     #[Validate('required', 'string')]
     public $subject = '';
+
     #[Validate('required', 'string')]
     public $content = '';
+
 
     public function update(Mail $mail): void
     {
@@ -26,7 +30,7 @@ class MailForm extends Form
         ]);
     }
 
-    public function create() : void
+    public function create(): void
     {
         $this->validate();
 
@@ -36,4 +40,5 @@ class MailForm extends Form
             'content' => $this->content
         ]);
     }
+
 }
