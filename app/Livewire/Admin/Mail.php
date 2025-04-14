@@ -48,20 +48,16 @@ class Mail extends Component
     {
         $this->form->validate();
 
-        MailModel::updateOrCreate(
-            [
-                'name' => $this->form->name,
-                'subject' => $this->form->subject,
-                'content' => $this->form->content
-            ]
-        );
+        $mail = MailModel::findOrFail($this->form->id);
+        $this->form->update($mail);
 
         $this->showModal = false;
-        $this->swalToast("The mail <b><i>{$this->form->name}</i></b> has been updated",
-            'info', [
-                'icon' => 'success'
-            ]);
+
+        $this->swalToast("De mail <b><i>{$this->form->name}</i></b> is aangepast",
+            'info', ['icon' => 'success']
+        );
     }
+
 
     public function delete($id)
     {

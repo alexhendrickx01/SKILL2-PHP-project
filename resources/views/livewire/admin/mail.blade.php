@@ -25,7 +25,7 @@
                                 <x-phosphor-pencil-line-duotone class="w-5 text-gray-500 hover:text-black cursor-pointer" wire:click="edit({{ $mail->id }})" />
                             </td>
                             <td>
-                                <x-phosphor-trash-duotone class="w-5 text-gray-500 hover:text-error cursor-pointer" onclick="confirmDeletion({{ $mail->id }})" />
+                                <x-phosphor-trash-duotone class="w-5 text-gray-500 hover:text-error cursor-pointer" wire:click="delete({{ $mail->id }})" />
                             </td>
                         </tr>
                     @endforeach
