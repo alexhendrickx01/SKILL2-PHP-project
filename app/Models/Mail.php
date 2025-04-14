@@ -9,5 +9,7 @@ class Mail extends Model
 {
     use HasFactory;
 
-    protected $guarded = ['id', 'name'];
+    protected $guarded = ['id'];
+
+    protected $fillable = ['name', 'subject', 'content'];
 }

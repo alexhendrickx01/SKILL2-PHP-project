@@ -61,7 +61,7 @@
         <x-slot name="footer">
             <x-secondary-button wire:click="$set('showModal', false)">Annuleren</x-secondary-button>
             @if(is_null($form->id))
-                <x-ttcw.form.button color="success" wire:click="createMail">Opslaan</x-ttcw.form.button>
+                <x-ttcw.form.button color="success" wire:click="createMail()">Opslaan</x-ttcw.form.button>
             @else
                 <x-ttcw.form.button color="info" wire:click="save">Opslaan</x-ttcw.form.button>
             @endif

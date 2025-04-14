@@ -11,15 +11,13 @@ class MailForm extends Form
     public $id = null;
 
     #[Validate('required', 'string')]
-    public $name = '';
+    public $name = null;
 
     #[Validate('required', 'string')]
     public $subject = '';
 
     #[Validate('required', 'string')]
     public $content = '';
-
-    protected $fillable = ['name', 'subject', 'content'];
 
 
     public function update(Mail $mail): void
