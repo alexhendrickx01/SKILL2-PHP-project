@@ -30,7 +30,7 @@ class Mail extends Component
     {
         $this->form->create();
         $this->showModal = false;
-        $this->swalToast("The mail has been created",
+        $this->swalToast("De mail is aangemaakt",
             'info', [
                 'icon' => 'success'
             ]);
@@ -63,7 +63,7 @@ class Mail extends Component
     {
         $mail = MailModel::findOrFail($id);
         $mail->delete();
-        $this->swalToast("The mail <b><i>{$mail->name}</i></b> has been deleted",
+        $this->swalToast("De mail <b><i>{$mail->name}</i></b> is verwijderd",
             'info', [
                 'icon' => 'info'
             ]);
