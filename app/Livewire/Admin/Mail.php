@@ -17,10 +17,23 @@ class Mail extends Component
     public $showModal = false;
     public MailForm $form;
 
-    public function create()
+    protected $fillable = ['name', 'subject', 'content'];
+
+    public function newMail(): void
     {
-        $this->reset('form');
+        $this->form->reset();
+        $this->resetErrorBag();
         $this->showModal = true;
+    }
+
+    public function createMail(): void
+    {
+        $this->form->create();
+        $this->showModal = false;
+        $this->swalToast("De mail is aangemaakt",
+            'info', [
+                'icon' => 'success'
+            ]);
     }
 
     public function edit($id): void
@@ -31,41 +44,26 @@ class Mail extends Component
         $this->showModal = true;
     }
 
-    public function createMail(): void
-    {
-        $this->form->create();
-        $this->showModal = false;
-        $this->swalToast("The Mail<b><i>{$this->form->name} </i></b> has been created",
-            'info', [
-                'icon' => 'success'
-            ]);
-    }
-
     public function save(): void
     {
-        $this->form->validate(); // Validate the form before saving
+        $this->form->validate();
 
-        MailModel::updateOrCreate(
-            ['id' => $this->form->id],
-            [
-                'name' => $this->form->name,
-                'subject' => $this->form->subject,
-                'content' => $this->form->content
-            ]
-        );
+        $mail = MailModel::findOrFail($this->form->id);
+        $this->form->update($mail);
 
         $this->showModal = false;
-        $this->swalToast("The mail <b><i>{$this->form->name}</i></b> has been updated",
-            'info', [
-                'icon' => 'success'
-            ]);
+
+        $this->swalToast("De mail <b><i>{$this->form->name}</i></b> is aangepast",
+            'info', ['icon' => 'success']
+        );
     }
+
 
     public function delete($id)
     {
         $mail = MailModel::findOrFail($id);
         $mail->delete();
-        $this->swalToast("The mail <b><i>{$mail->name}</i></b> has been deleted",
+        $this->swalToast("De mail <b><i>{$mail->name}</i></b> is verwijderd",
             'info', [
                 'icon' => 'info'
             ]);
