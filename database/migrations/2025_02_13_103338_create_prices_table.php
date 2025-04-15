@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('prices', function (Blueprint $table) {
 
-            $table->foreignId('season_type_id')->constrained('season_types');
-            $table->foreignId('seasonId')->constrained('seasons');
+            $table->foreignId('season_type_id')->constrained('season_types')->cascadeOnDelete();
+            $table->foreignId('seasonId')->constrained('seasons')->cascadeOnDelete();
             $table->double('price')->notNull();
             $table->primary(['season_type_id', 'seasonId']);
             $table->timestamps();

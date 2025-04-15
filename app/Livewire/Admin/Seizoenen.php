@@ -2,10 +2,117 @@
 
 namespace App\Livewire\Admin;
 
+use App\Livewire\Forms\RegistrationForm;
+use App\Models\Season;
+use App\Models\SeasonRegistration;
+use Livewire\Attributes\Layout;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 class Seizoenen extends Component
+
 {
+    use WithPagination;
+
+    // public properties
+    public $year;
+    public $startDate;
+    public $endDate;
+    public $active;
+
+    public $perPage = 10;
+    public $sortColumn = 'startDate';
+    public $sortOrder = 'desc';
+    public RegistrationForm $form;
+    public $seizoenen;
+
+
+    public function mount()
+    {
+        $this->fetchData();
+    }
+    public function newRegistration()
+    {
+        $this->form->reset();
+        $this->resetErrorBag();
+    }
+
+    public function createSeason()
+    {
+        // Validatie van de invoer
+        $validatedData = $this->validate([
+            'year' => 'required|min:1|max:10000' . date('Y'),
+            'startDate' => 'required|date',
+            'endDate' => 'required|date',
+            'active' => 'required|boolean',
+        ]);
+
+        // Nieuw seizoen aanmaken
+        Season::create([
+            'year' => $this->year,
+            'active' => $this->active,
+            'startDate' => $this->startDate,
+            'endDate' => $this->endDate,
+        ]);
+
+        // Data opnieuw ophalen
+        $this->fetchData();
+
+        // Velden resetten
+        $this->reset(['year', 'startDate', 'endDate', 'active']);
+
+        // Succesbericht of andere acties
+        session()->flash('message', 'Seizoen succesvol aangemaakt.');
+    }
+
+    public function deleteSeason($seasonId)
+    {
+        // Zoek het seizoen op basis van het ID
+        $season = Season::findOrFail($seasonId);
+
+        $relatedCount = SeasonRegistration::where('season_id', $seasonId)->count();
+        if ($relatedCount > 0) {
+            // Als er gerelateerde registraties zijn, geef een foutmelding
+            session()->flash('error', 'Dit seizoen kan niet worden verwijderd omdat er registraties aan zijn gekoppeld.');
+            return;
+        }
+
+        // Verwijder het seizoen
+        $season->delete();
+
+        // Data opnieuw ophalen
+        $this->fetchData();
+
+        // Succesbericht
+        session()->flash('message', 'Seizoen succesvol verwijderd.');
+    }
+
+    public function editSeason($seasonId){
+        // Zoek het seizoen op basis van het ID
+        $season = Season::findOrFail($seasonId);
+
+        // Vul de velden met de gegevens van het seizoen
+        $this->year = $season->year;
+        $this->startDate = $season->startDate;
+        $this->endDate = $season->endDate;
+        $this->active = $season->active;
+
+
+    }
+
+
+
+    public function fetchData()
+    {
+        $this->seizoenen = Season::orderBy($this->sortColumn, $this->sortOrder)->get();
+
+    }
+
+
+
+
+
+    #[Layout("layouts.ttc-westel-layout")]
     public function render()
     {
         return view('livewire.admin.seizoenen');
