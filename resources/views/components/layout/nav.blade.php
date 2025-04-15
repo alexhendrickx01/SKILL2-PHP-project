@@ -34,7 +34,7 @@
                 <x-phosphor-caret-up class="size-4" x-show="open"/>
             </x-nav-link>
             <div x-show="open" x-cloak class="absolute mt-2 flex flex-col space-y-2 bg-white shadow-lg p-2 w-max min-w-full left-0">
-                <x-nav-link href="">Ploegopstellingen</x-nav-link>
+                <x-nav-link href="{{ route('trainer.selectie') }}">Ploegopstellingen</x-nav-link>
                 <x-nav-link href="">Live Score</x-nav-link>
             </div>
         </div>
