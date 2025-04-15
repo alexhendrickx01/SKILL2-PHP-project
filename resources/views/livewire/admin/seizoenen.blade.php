@@ -161,17 +161,17 @@
                         </tr>
                         </thead>
                         <tbody>
-{{--                        @foreach($rankings as $ranking)--}}
-{{--                            <tr class="border-t border-gray-300 [&>td]:p-2">--}}
-{{--                                <td>{{ $ranking->name }}</td>--}}
-{{--                                <td>--}}
-{{--                                    <div class="flex gap-1 justify-center">--}}
-{{--                                        <x-phosphor-pencil-line-duotone @click="openEdit = true" wire:click="editRanking" class="w-5 text-gray-500 hover:text-black"/>--}}
-{{--                                        <x-phosphor-trash-duotone class="w-5 text-gray-500 hover:text-error"/>--}}
-{{--                                    </div>--}}
-{{--                                </td>--}}
-{{--                            </tr>--}}
-{{--                        @endforeach--}}
+                        @foreach($seizoenstypes as $type)
+                            <tr class="border-t border-gray-300 [&>td]:p-2">
+                                <td>{{ $type->name }}</td>
+                                <td>
+                                    <div class="flex gap-1 justify-center">
+                                        <x-phosphor-pencil-line-duotone @click="openEdit = true" wire:click="editRanking" class="w-5 text-gray-500 hover:text-black"/>
+                                        <x-phosphor-trash-duotone class="w-5 text-gray-500 hover:text-error"/>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforeach
                         </tbody>
                     </table>
                 </div>

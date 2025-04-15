@@ -5,6 +5,7 @@ namespace App\Livewire\Admin;
 use App\Livewire\Forms\RegistrationForm;
 use App\Models\Season;
 use App\Models\SeasonRegistration;
+use App\Models\SeasonType;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 use Livewire\WithPagination;
@@ -25,6 +26,7 @@ class Seizoenen extends Component
     public $sortOrder = 'desc';
     public RegistrationForm $form;
     public $seizoenen;
+    public $seizoenstypes;
 
 
     public function mount()
@@ -105,8 +107,9 @@ class Seizoenen extends Component
     public function fetchData()
     {
         $this->seizoenen = Season::orderBy($this->sortColumn, $this->sortOrder)->get();
-
+        $this->seizoenstypes = SeasonType::orderBy($this->sortColumn, $this->sortOrder)->get();
     }
+
 
 
 
