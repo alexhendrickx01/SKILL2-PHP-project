@@ -20,7 +20,6 @@ class TeamArrangement extends Component
     public $play_week_id; // dynamically set play week ID
     public $season_id; // dynamically set season ID
 
-
     public $editTeam = null; // used for manual arrangements
     public $isManualEditMode = false; // used for manual arrangements
     public  $showTeamData = false; // used for team arrangements
@@ -41,15 +40,14 @@ class TeamArrangement extends Component
      * works 10-4-2025 21:08
      */
     public function mount($date): void
-    {
-        $this->date = $date;
-        // Get the play_week_id for the given date
-        $this->play_week_id = PlayWeek::getPlayWeekIdByDate($date)
-            ?? throw new \Exception("No play week found for the given date: $date");
-        // Get the active season ID
-        $this->season_id = Season::getActiveSeasonId()
-            ?? throw new \Exception("No active season found.");
-    }
+        {
+          // Get the play_week_id for the given date
+          $this->play_week_id = PlayWeek::getPlayWeekIdByDate($date)
+          ?? throw new \Exception("No play week found for the given date: $date");
+          // Get the active season ID
+          $this->season_id = Season::getActiveSeasonId()
+          ?? throw new \Exception("No active season found.");
+        }
 
     /**
      * global function to get the players
@@ -321,6 +319,7 @@ class TeamArrangement extends Component
     public  function manualTeamArrangements($teamId): void
     {
         $this->editTeam = $teamId; // Set the team being edited
+        $this->showTeamData = true; // Ensure team data is displayed
     }
 
     public function enableManualEditMode(): void

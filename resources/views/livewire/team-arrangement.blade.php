@@ -95,10 +95,6 @@
                                 </td>
                             </tr>
                         @endif
-
-
-
-
                     @else {{-- check  if manual  edit mode is Active --}}
                     @if(!$isManualEditMode && $editTeam == $team->id)
                         @forelse($teamPlayers[$team->id] ?? [] as $player)
