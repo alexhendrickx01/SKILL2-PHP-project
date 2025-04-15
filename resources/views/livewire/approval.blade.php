@@ -28,9 +28,7 @@
                         <div class="flex items-center space-x-6">
                             <!-- User Icon -->
                             <div class="bg-gray-200 p-3 rounded-full">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-gray-600" viewBox="0 0 24 24" fill="currentColor">
-                                    <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v3h20v-3c0-3.33-6.67-5-10-5z" />
-                                </svg>
+                                <x-heroicon-s-user class="h-12 w-12 text-gray-600" />
                             </div>
                             <!-- User Name & Season Year -->
                             <div>
