@@ -3,6 +3,7 @@
 namespace App\Livewire\Admin;
 
 use App\Livewire\Forms\RegistrationForm;
+use App\Models\Price;
 use App\Models\Season;
 use App\Models\SeasonRegistration;
 use App\Models\SeasonType;
@@ -21,12 +22,15 @@ class Seizoenen extends Component
     public $endDate;
     public $active;
 
+    public $typeNaam;
+
     public $perPage = 10;
     public $sortColumn = 'startDate';
     public $sortOrder = 'desc';
     public RegistrationForm $form;
     public $seizoenen;
     public $seizoenstypes;
+    public $prijzen;
 
 
     public function mount()
@@ -66,6 +70,29 @@ class Seizoenen extends Component
         // Succesbericht of andere acties
         session()->flash('message', 'Seizoen succesvol aangemaakt.');
     }
+
+    public function createType()
+    {
+        // Validatie van de invoer
+        $validatedData = $this->validate([
+            'typeNaam' => 'required',
+        ]);
+
+        // Nieuw seizoen aanmaken
+        Season::create([
+            'name' => $this->typeNaam,
+        ]);
+
+        // Data opnieuw ophalen
+        $this->fetchData();
+
+        // Velden resetten
+        $this->reset(['typeNaam',]);
+
+        // Succesbericht of andere acties
+        session()->flash('message', 'Type succesvol aangemaakt.');
+    }
+
 
     public function deleteSeason($seasonId)
     {
@@ -108,6 +135,7 @@ class Seizoenen extends Component
     {
         $this->seizoenen = Season::orderBy($this->sortColumn, $this->sortOrder)->get();
         $this->seizoenstypes = SeasonType::orderBy($this->sortColumn, $this->sortOrder)->get();
+        $this->prijzen = Price::with(['seasonType', 'season'])->orderBy($this->sortColumn, $this->sortOrder)->get();
     }
 
 
