@@ -20,12 +20,21 @@ class TrainingBooking extends Component
     public $sortColumn = 'name';
     public $sortOrder = 'asc';
     public $showModal = false;
+    public $showHerhalingModal = false;
     public TrainingForm $form;
 
     public $currentTraining;
 
+    // herhaling logica
+    public $repeatEvery = 1;
+    public $repeatType = 'week';
+    public string $endType = 'nooit'; // default waarde
+    public ?int $endAfterCount = null; // wordt enkel gebruikt als endType == 'na'
 
-    #[Layout('layouts.ttc-westel-layout', ['title' => 'Training Inplannen', 'description' => 'Als trainer kan ik mijn eigen trainingen inplannen.'])]
+
+
+
+    #[Layout('layouts.ttc-westel-layout')]
 
     public function mount()
     {
@@ -37,45 +46,49 @@ class TrainingBooking extends Component
 
     }
 
-    public function resetValues()
+    public function editRepeater()
     {
-        $today = Carbon::today()->format('Y-m-d');
-        $formattedDate = Carbon::createFromFormat('Y-m-d', $today)->format('d/m/Y');
+        $this->showHerhalingModal = true;
+    }
 
-        $trainingDay = TrainingDay::firstOrCreate(['date' => $formattedDate]);
+    // Data cleanen, nogsteeds issues -> hulp nodig
+    public function resetValues(): void
+    {
+        $today = now()->format('Y-m-d');
+        $trainingDay = TrainingDay::firstOrCreate(['date' => $today]);
 
         $this->form->fill([
             'id' => null,
             'training_day_id' => $trainingDay->id,
             'training_type_id' => null,
             'user_id' => null,
-            'startTime' => Carbon::now()->addHours(3)->format('H:i'), // Uur en minuut van nu
-            'endTime' => Carbon::now()->addHours(5)->format('H:i'), // Uur en minuut van nu + 2 uur
+            'startTime' => now()->addHours(3)->format('H:i'), // Uur en minuut van nu + 3 uur
+            'endTime' => now()->addHours(5)->format('H:i'), // Uur en minuut van nu + 5 uur
             'date' => $today,
         ]);
+
         $this->resetErrorBag();
     }
+
 
     // Dit nog goed bekijken speciale code, waarschijnlijk herschrijven
     public function getFormIsValidProperty(): bool
     {
-        return $this->form->date &&
-            $this->form->startTime &&
-            $this->form->endTime &&
-            $this->form->user_id;
+        return collect([
+            $this->form->date,
+            $this->form->startTime,
+            $this->form->endTime,
+            $this->form->user_id,
+        ])->every(fn($value) => !empty($value));
     }
 
 
-
-    public function editTraining(Training $training)
+    public function editTraining(Training $training): void
     {
         $this->resetValues();
+
         $training->load('trainingDay');
 
-        // Controleer of de datum bestaat en converteer deze
-        $date = optional($training->trainingDay)->date;
-        $parsedDate = Carbon::createFromFormat('d/m/Y', $date)->format('Y-m-d');
-        // Anders vult de form niet volledig
         $this->form->fill([
             'id' => $training->id,
             'training_day_id' => $training->training_day_id,
@@ -83,7 +96,7 @@ class TrainingBooking extends Component
             'user_id' => $training->user_id,
             'startTime' => $training->startTime,
             'endTime' => $training->endTime,
-            'date' => $parsedDate,
+            'date' => optional($training->trainingDay)->date,
         ]);
 
         $this->showModal = true;
@@ -112,6 +125,68 @@ class TrainingBooking extends Component
             ]);
     }
 
+    // full create training code
+    private function createRepeatedTrainings(): void
+    {
+        $startDate = Carbon::createFromFormat('Y-m-d', $this->form->date);
+        $repeatEvery = (int) $this->repeatEvery;
+        $overlaps = [];
+
+        $repeatCount = $this->endType === 'na'
+            ? min(5, max(1, (int) $this->endAfterCount))  // max 5 herhalingen, minimum 1
+            : 5; // standaard 5 keer als 'nooit'
+
+        // meerdere trainingen aanmaken
+        for ($i = 0; $i < $repeatCount; $i++) {
+            $this->form->date = $startDate->copy()->format('Y-m-d');
+            $success = $this->form->create();
+
+            // Controleer op overlappingen
+            // worden opgeslagen hier zodat ze later kunnen getoond worden dat deze overlappingen zijn
+            if (!$success) {
+                $overlaps[] = [
+                    'date' => $this->form->date,
+                    'start_time' => $this->form->startTime,
+                    'end_time' => $this->form->endTime,
+                ];
+            }
+
+            switch ($this->repeatType) {
+                case 'week':
+                    $startDate->addWeeks($repeatEvery);
+                    break;
+                case 'maand':
+                    $startDate->addMonths($repeatEvery);
+                    break;
+                case 'jaar':
+                    $startDate->addYears($repeatEvery);
+                    break;
+            }
+        }
+
+        // Er zijn overlappingen gevonden deze worden getoond en niet in de database gezet
+        if (count($overlaps) > 0) {
+            $formattedOverlaps = collect($overlaps)->map(function ($o) {
+                return "- {$o['date']}: {$o['start_time']}-{$o['end_time']}";
+            })->implode('<br>');
+
+            $this->dispatch('swal:toast', [
+                'html' => "Volgende trainingen zijn niet toegevoegd wegens overlappingen:<br>{$formattedOverlaps}",
+                'background' => 'warning',
+                'icon' => 'error',
+            ]);
+        }
+
+        // alles ging goed en er zijn geen overlappingen
+        if (count($overlaps) === 0) {
+            $this->swalToast("De trainingen werden succesvol toegevoegd", 'info', [
+                'icon' => 'success'
+            ]);
+        }
+
+        $this->showHerhalingModal = false;
+    }
+
     public function createTraining(): void
     {
         if (!$this->formIsValid) {
@@ -123,25 +198,26 @@ class TrainingBooking extends Component
             return;
         }
 
-        $success = $this->form->create();
-        $formattedDate = Carbon::createFromFormat('Y-m-d', $this->form->date)->format('d/m/Y');
+        // Als herhaling niet geselecteerd is, maak enkel één training aan
+        if (!$this->showHerhalingModal) {
+            $success = $this->form->create();
 
-        $this->resetValues();
+            if ($success) {
+                $this->swalToast("De training werd succesvol toegevoegd", 'info', [
+                    'icon' => 'success'
+                ]);
+            }
+        } else {
+            if ($this->endType === 'nooit') {
+                $this->endType = 'na';
+                $this->endAfterCount = 5;
+            }
 
-        if (!$success) {
-            $this->dispatch('swal:toast', [
-                'text' => 'De eindtijd moet later zijn dan de starttijd.',
-                'background' => 'danger',
-                'icon' => 'error'
-            ]);
-            return;
+            $this->createRepeatedTrainings();
+
         }
 
-        $this->swalToast("A training on <b><i>{$formattedDate}</i></b> has been created at <b><i>{$this->form->startTime}</i></b> until <b><i>{$this->form->endTime}</i></b>",
-            'info', [
-                'icon' => 'success'
-            ]);
-
+        $this->resetValues();
     }
 
 
@@ -154,7 +230,7 @@ class TrainingBooking extends Component
 
         $this->swalToast("The training has been deleted",
             'error', [
-                'icon' => 'error'
+                'icon' => 'success'
             ]);
 
 
@@ -162,17 +238,15 @@ class TrainingBooking extends Component
 
     public function render()
     {
-        $trainings = Training::with('user')
-            ->join('training_days', 'trainings.training_day_id', '=', 'training_days.id')
-            ->orderBy('training_days.date', $this->sortOrder)
-            ->orderBy('trainings.startTime', $this->sortOrder)
-            ->orderBy('trainings.endTime', $this->sortOrder)
-            ->select('trainings.*') // Ensure only training columns are selected
+        $trainings = Training::with(['user', 'trainingDay'])
+            ->with('trainingDay:id,date')
+            ->orderBy(TrainingDay::select('date')
+                ->whereColumn('training_days.id', 'trainings.training_day_id'))
+            ->orderBy('startTime')
+            ->orderBy('endTime')
             ->get();
 
         $trainers = User::where('type_id', 3)->get();
-
-//        $unique_trainings = $trainings->unique('user_id');  // Unieke trainers
 
         return view('livewire.admin.training-booking', compact('trainings', 'trainers'));
     }

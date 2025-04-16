@@ -33,7 +33,7 @@
             <div class="flex flex-row justify-start gap-4 items-end">
                 <!-- Herhaling knop -->
                 <div class="w-1/3">
-                    <x-ttcw.form.button class="w-full px-4 py-2" color="secondary_filled">
+                    <x-ttcw.form.button class="w-full px-4 py-2" color="secondary_filled" wire:click="editRepeater()">
                         Herhaling
                     </x-ttcw.form.button>
                 </div>
@@ -80,26 +80,45 @@
             </colgroup>
 
             <tbody>
+            <pre>
             @foreach($trainings as $training)
                 <tr class="border p-3">
-                    <td class="text-left">Datum <br> {{ $training->trainingDay->date }}</td>
-                    <td class="text-left">Tijdstip <br> {{ \Carbon\Carbon::parse($training->startTime)->format('H:i') }} - {{ \Carbon\Carbon::parse($training->endTime)->format('H:i') }}</td>
-                    @if($training->trainingType->name == 'geleide training')
-                        <td>
-                            {{ $training->user->first_name }}
-                        </td>
-                    @else
-                        <td>
-
-                            {{ $training->trainingType->name }}
-                        </td>
-                    @endif
+                    <td class="text-left">
+                        <div>
+                            Datum
+                        </div>
+                        <div class="opacity-50">
+                            {{ \Carbon\Carbon::parse($training->trainingDay->date)->format('d/m/Y') }}
+                        </div>
+                    </td>
+                    <td class="text-left">
+                        <div>
+                            Tijdstip
+                        </div>
+                        <div class="opacity-50">
+                            {{ \Carbon\Carbon::parse($training->startTime)->format('H:i') }} - {{ \Carbon\Carbon::parse($training->endTime)->format('H:i') }}
+                        </div>
+                    </td>
+                    <td>
+                        <div>
+                            Trainer
+                        </div>
+                        <div class="opacity-50">
+                            @if($training->trainingType->name == 'geleide training')
+                                {{ $training->user->first_name }}
+                            @else
+                                {{ $training->trainingType->name }}
+                            @endif
+                        </div>
+                    </td>
                     {{--                    <td class="text-left">Trainer <br> {{ $training->users->type->name }}</td>--}}
                     <td class="flex justify-end">
-                        <x-lucide-pencil class="w-6 cursor-pointer" wire:click="editTraining({{ $training->id }})"/>
+                        <x-phosphor-pencil class="w-6 cursor-pointer" wire:click="editTraining({{ $training->id }})"/>
                     </td>
+
                 </tr>
             @endforeach
+            </pre>
             </tbody>
         </table>
     </div>
@@ -156,18 +175,6 @@
 
                 </div>
             </div>
-
-            <div class="flex flex-row gap-4">
-                <div class="w-1/2">
-                    <x-ttcw.form.button class="w-full mr-10" color="secondary_filled">
-                        Herhaling
-                    </x-ttcw.form.button>
-                </div>
-                <div class="w-1/2">
-                    <p class="w-full"></p>
-                </div>
-            </div>
-
         </x-slot>
 
 
@@ -180,6 +187,80 @@
             </x-ttcw.form.button>
             <x-ttcw.form.button wire:click="updateTraining({{ $form->id }})" class="w-full px-4 py-2" color="primary_filled">
                 Training Bijwerken
+            </x-ttcw.form.button>
+        </x-slot>
+
+    </x-dialog-modal>
+
+    <x-dialog-modal id="trainingHerhalingModal"
+                    wire:model.live="showHerhalingModal">
+        <x-slot name="title">
+            <h2 class="text-2xl">Herhaling</h2>
+
+        </x-slot>
+        <x-slot name="content">
+
+
+            <!-- Herhaling Inputs -->
+            <div class="flex items-center gap-2 mb-4">
+                <label for="repeat_every" class="text-sm">Herhaal elke:</label>
+                <input
+                    type="number"
+                    min="1"
+                    wire:model.defer="repeatEvery"
+                    id="repeat_every"
+                    value="1"
+                    class="w-16 border border-gray-300 rounded px-2 py-1"
+                />
+
+                <select wire:model.defer="repeatType" class="border border-gray-300 rounded px-2 py-1">
+                    <option value="week">week</option>
+                    <option value="maand">maand</option>
+                    <option value="jaar">jaar</option>
+                </select>
+            </div>
+
+{{--            <div>--}}
+{{--                <div>Herhaal op</div>--}}
+{{--                <div>--}}
+
+{{--                </div>--}}
+{{--            </div>--}}
+
+
+            <div class="flex flex-col space-y-6">
+                <div>
+                    Eindigt
+                </div>
+                <div x-data="{ endType: 'nooit' }" class="pb-2">
+                    <label class="flex items-center space-x-2">
+                        <input type="radio" value="nooit" x-model="endType" class="text-blue-600 focus:ring-blue-500" />
+                        <span>Nooit "max 5 keer"</span>
+                    </label>
+
+                    <!-- Na aantal keer -->
+                    <label class="flex items-center space-x-2">
+                        <input type="radio" value="na" x-model="endType" class="text-blue-600 focus:ring-blue-500" />
+                        <input type="number"
+                               min="1"
+                               x-model="$wire.endAfterCount"
+                               class="w-16 border border-gray-300 rounded px-2 py-1 disabled:opacity-50"
+                               :disabled="endType !== 'na'" />
+
+                        <span :class="endType !== 'na' ? 'text-gray-400' : ''">keer</span>
+                    </label>
+                </div>
+
+            </div>
+
+        </x-slot>
+        <x-slot name="footer">
+
+            <x-ttcw.form.button @click="$wire.showHerhalingModal = false" class="w-full px-4 py-2 border-2 !border-[#7BBCC4]" color="secondary">
+                Annuleren
+            </x-ttcw.form.button>
+            <x-ttcw.form.button wire:click="createTraining" class="w-full px-4 py-2" color="primary_filled">
+                Klaar
             </x-ttcw.form.button>
         </x-slot>
 

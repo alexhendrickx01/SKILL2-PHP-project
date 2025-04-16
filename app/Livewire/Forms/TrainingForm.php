@@ -38,40 +38,23 @@ class TrainingForm extends Form
     // Optimalisatie nodig
     public function create(): bool
     {
-        // Training type bepalen op basis van user_id
         $this->training_type_id = ($this->user_id === 1) ? 2 : 1;
 
-        // Datum formatteren
-        $formattedDate = Carbon::createFromFormat('Y-m-d', $this->date)->format('d/m/Y');
+        $trainingDay = TrainingDay::firstOrCreate(['date' => $this->date]);
+        $this->training_day_id = $trainingDay->id;
 
-        // Bestaat de dag al?
-        $existingDay = TrainingDay::where('date', $formattedDate)->first();
+        $overlap = Training::where('training_day_id', $this->training_day_id)
+            ->where(function ($query) {
+                $query->whereBetween('startTime', [$this->startTime, $this->endTime])
+                    ->orWhereBetween('endTime', [$this->startTime, $this->endTime])
+                    ->orWhere(function ($query) {
+                        $query->where('startTime', '<=', $this->startTime)
+                            ->where('endTime', '>=', $this->endTime);
+                    });
+            })->exists();
 
-        if ($existingDay) {
-            $this->training_day_id = $existingDay->id;
+        if ($overlap) return false;
 
-            // Check op overlappingen met bestaande trainingen op deze dag
-            $overlap = Training::where('training_day_id', $this->training_day_id)
-                ->where(function ($query) {
-                    $query->whereBetween('startTime', [$this->startTime, $this->endTime])
-                        ->orWhereBetween('endTime', [$this->startTime, $this->endTime])
-                        ->orWhere(function ($query) {
-                            $query->where('startTime', '<=', $this->startTime)
-                                ->where('endTime', '>=', $this->endTime);
-                        });
-                })->exists();
-
-            if ($overlap) {
-                // Er is een overlapping, dus training mag niet worden aangemaakt
-                return false;
-            }
-        } else {
-            // Maak nieuwe training_day aan
-            $newDay = TrainingDay::create(['date' => $formattedDate]);
-            $this->training_day_id = $newDay->id;
-        }
-
-        // Training aanmaken
         Training::create([
             'training_day_id' => $this->training_day_id,
             'training_type_id' => $this->training_type_id,
@@ -88,25 +71,13 @@ class TrainingForm extends Form
 
     public function update(Training $training): bool
     {
-        // Zorg dat beide tijden correct geïnterpreteerd worden als Carbon-objecten
         $start = Carbon::createFromFormat('H:i', $this->startTime);
         $end = Carbon::createFromFormat('H:i', $this->endTime);
 
-        // Valideer dat eindtijd na starttijd ligt
-        if ($end->lessThanOrEqualTo($start)) {
-            return false;
-        }
+        if ($end->lte($start)) return false;
 
+        $training->trainingDay->update(['date' => $this->date]);
 
-        $formattedDate = Carbon::createFromFormat('Y-m-d', $this->date)->format('d/m/Y');
-
-
-        // Update de datum in de gekoppelde tabel
-        $training->trainingDay->update([
-            'date' => $formattedDate,
-        ]);
-
-        // Update de Training zelf
         $training->update([
             'training_day_id' => $this->training_day_id,
             'training_type_id' => $this->training_type_id,
@@ -114,7 +85,7 @@ class TrainingForm extends Form
             'startTime' => $this->startTime,
             'endTime' => $this->endTime,
         ]);
-        return true;
 
+        return true;
     }
 }
