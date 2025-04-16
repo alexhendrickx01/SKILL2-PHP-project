@@ -147,10 +147,8 @@
                             <tr class="text-left bg-gray-200 [&>th]:p-2">
                                 <th>Naam</th>
                                 <th class="text-center">
-                                    <a href="" class="flex justify-center">
-                                        <x-phosphor-plus-circle @click="openTypeAdd = true" wire:click="createType"
-                                                                class="w-6 text-gray-500 hover:text-success"/>
-                                    </a>
+                                    <x-phosphor-plus-circle @click="openTypeAdd = true" wire:click="newType"
+                                                            class="w-6 text-gray-500 hover:text-success cursor-pointer"/>
                                 </th>
                             </tr>
                             <!-- Add Form -->
@@ -160,7 +158,7 @@
                                 </td>
                                 <td>
                                     <div class="flex gap-1 justify-center text">
-                                        <x-phosphor-check-bold @click="openTypeEdit = false" wire:click="createType()"
+                                        <x-phosphor-check-bold @click="openTypeAdd = false" wire:click="createType()"
                                                                class="w-5 text-gray-500 hover:text-black"/>
                                     </div>
                                 </td>

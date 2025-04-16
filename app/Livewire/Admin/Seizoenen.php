@@ -43,6 +43,12 @@ class Seizoenen extends Component
         $this->resetErrorBag();
     }
 
+    public function newType()
+    {
+        $this->typeNaam = '';
+        $this->resetErrorBag();
+    }
+
     public function createSeason()
     {
         // Validatie van de invoer
@@ -78,8 +84,8 @@ class Seizoenen extends Component
             'typeNaam' => 'required',
         ]);
 
-        // Nieuw seizoen aanmaken
-        Season::create([
+        // Nieuw seizoen type aanmaken
+        SeasonType::create([
             'name' => $this->typeNaam,
         ]);
 
@@ -87,7 +93,7 @@ class Seizoenen extends Component
         $this->fetchData();
 
         // Velden resetten
-        $this->reset(['typeNaam',]);
+        $this->reset(['typeNaam']);
 
         // Succesbericht of andere acties
         session()->flash('message', 'Type succesvol aangemaakt.');
