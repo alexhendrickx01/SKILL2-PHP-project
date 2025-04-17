@@ -6,9 +6,6 @@ use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Validate;
 use Livewire\Form;
 use App\Models\User;
-use Intervention\Image\Laravel\Facades\Image;
-use Storage;
-use Illuminate\Support\Str;
 
 class UserForm extends Form
 {
@@ -35,5 +32,14 @@ class UserForm extends Form
             'telephone_number' => $this->telephone_number,
             'type_id' => $this->type_id,
         ]);
+    }
+    // concats first and last name to make a new collection 'name'
+    public function transformUsers($users)
+    {
+        return $users->map(function ($user) {
+            $user->name = $user->first_name . ' ' . $user->last_name; // Concatenate first and last name
+            $user->type_name = $user->type->name; // Add type name
+            return $user;
+        });
     }
 }

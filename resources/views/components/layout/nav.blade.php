@@ -14,7 +14,7 @@
     <div class="flex space-x-4">
         <x-nav-link href="{{  route('home')}}" :active="request()->routeIs('home')">Home</x-nav-link>
         <div x-data="{ open: false }" class="relative">
-            <x-nav-link :active="request()->routeIs('aanwezigheid') || request()->routeIs('trainings') || request()->routeIs('matches')" x-on:click="open = !open" x-on:click.away="open = false" class="relative">
+            <x-nav-link :active="request()->routeIs('aanwezigheid') || request()->routeIs('trainings') || request()->routeIs('matches')" x-on:click="open = !open" x-on:click.away="open = false" class="relative cursor-pointer">
                 Aanwezigheid
                 <x-phosphor-caret-down class="size-4" x-show="!open"/>
                 <x-phosphor-caret-up class="size-4" x-show="open"/>
@@ -28,13 +28,13 @@
         <x-nav-link href=" {{ route('registration') }}" :active="request()->routeIs('registration')">Inschrijven</x-nav-link>
         <x-nav-link href="" :active="request()->routeIs('trainingen')" >Trainingen</x-nav-link>
         <div x-data="{ open: false }" class="relative">
-            <x-nav-link :active="request()->routeIs('wedstrijden')" x-on:click="open = !open" x-on:click.away="open = false" class="relative">
+            <x-nav-link :active="request()->routeIs('wedstrijden')" x-on:click="open = !open" x-on:click.away="open = false" class="relative cursor-pointer">
                 Wedstrijden
                 <x-phosphor-caret-down class="size-4" x-show="!open"/>
                 <x-phosphor-caret-up class="size-4" x-show="open"/>
             </x-nav-link>
             <div x-show="open" x-cloak class="absolute mt-2 flex flex-col space-y-2 bg-white shadow-lg p-2 w-max min-w-full left-0">
-                <x-nav-link href="">Ploegopstellingen</x-nav-link>
+                <x-nav-link href="{{ route('trainer.selectie') }}">Ploegopstellingen</x-nav-link>
                 <x-nav-link href="">Live Score</x-nav-link>
             </div>
         </div>
@@ -58,7 +58,7 @@
                 {{--                    @if(auth()->user()->type_id == 2)--}}
                 <div class="block px-4 py-2 text-xs text-gray-400">Admin</div>
                 <x-dropdown-link href="{{ route('home') }}">Home</x-dropdown-link>
-                <x-dropdown-link href="{{ route('admin.training-attendance') }}">Aanwezigheid Training</x-dropdown-link>
+                <x-dropdown-link href="{{ route('trainings') }}">Aanwezigheid Training</x-dropdown-link>
                 <x-dropdown-link href="{{ route('matches') }}">Aanwezigheid Wedstrijd</x-dropdown-link>
                 <x-dropdown-link>Materiaal</x-dropdown-link>
                 <x-dropdown-link href="{{ route('admin.registrations') }}">Inschrijven</x-dropdown-link>
@@ -91,13 +91,13 @@
 {{--            <x-ttcw.form.button href="{{ route('login') }}" :active="request()->routeIs('login')"  color="primary_filled">--}}
 {{--                Login--}}
 {{--            </x-ttcw.form.button>--}}
-            <x-nav-link href="{{ route('login') }}" :active="request()->routeIs('login')" color="primary_filled">
+            <x-ttcw.form.button href="{{ route('login') }}" :active="request()->routeIs('login')" color="primary_filled">
                 Login
+            </x-ttcw.form.button>
 
-            </x-nav-link>
-                <x-ttcw.form.button href="{{ route('register') }}" class="bg-white text-red-700 border-y-primary border-x-primary hover:bg-red-500/10">
-                    Registreren
-                </x-ttcw.form.button>
+            <x-ttcw.form.button href="{{ route('register') }}" class="bg-white !text-red-700 border-y-primary border-x-primary hover:bg-red-500/10">
+                Registreren
+            </x-ttcw.form.button>
 
         @endguest
     </div>

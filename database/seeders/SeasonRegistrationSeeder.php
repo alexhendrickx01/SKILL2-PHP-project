@@ -50,5 +50,21 @@ class SeasonRegistrationSeeder extends Seeder
             'ranking_id' => $rankings->random(),
             'season_type_id' => $season_types->random(),
         ]);
+
+        $registrations = [];
+
+        for ($userId = 8; $userId <= 38; $userId++) {
+            $registrations[] = [
+                'user_id' => $userId,
+                'season_id' => 10,
+                'description' => 'current members of TTC Westel',
+                'payment_date' => now()->toDateString(),
+                'registration_date' => now()->toDateString(),
+                'approval_date' => null,
+                'ranking_id' => 10, // C2
+                'season_type_id' => 3, // competitve
+            ];
+        }
+        DB::table('season_registrations')->insert($registrations);
     }
 }
