@@ -1,6 +1,7 @@
 @props([
     'color' => 'dark',
     'checked' => false,
+    'disabled' => false,
 ])
 
 @php
@@ -35,7 +36,11 @@
     @endif
 >
     <div class="relative">
-        <input type="checkbox" class="sr-only peer {{ $userClass }}"
+        @if($disabled)
+        <input type="checkbox" disabled class="sr-only peer {{ $userClass }}"
+        @else
+            <input type="checkbox" class="sr-only peer {{ $userClass }}"
+            @endif
             {{ $isChecked ? 'checked' : '' }}
             {{ $attributes->except(['checked','class']) }}>
         <div class="w-14 h-7 border border-gray-300 bg-gray-200 {{ $checkedBackground }} rounded-full transition-colors duration-300 ease-in-out"></div>

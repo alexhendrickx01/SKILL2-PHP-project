@@ -1,6 +1,8 @@
 <?php
 // Alex Hendrickx
 
+use App\Livewire\Admin\Seizoenen;
+use App\Livewire\Admin\TrainingAttendance;
 use App\Http\Middleware\ActiveUser;
 use App\Http\Middleware\BoardMember;
 use App\Http\Middleware\InterclubLeader;
@@ -34,14 +36,20 @@ Route::middleware(['auth', Trainer::class, ActiveUser::class])->prefix('trainer'
     // Team Generation Routes
     Route::get('selectie', Selections::class)->name('selectie');
     Route::get('/selectie/ploeg-opstelling/{date}', TeamArrangement::class)->name('selectie.ploeg-opstelling');
-
-
 });
 
 // Admin pagina's voor de interclubleider
 Route::middleware(['auth', InterclubLeader::class, ActiveUser::class])->prefix('admin')->name('admin.')->group(function () {
-
 });
+
+Route::prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+        Route::get('registrations', Registrations::class)->name('registrations');
+        Route::get('users', Users::class)->name('users');
+        Route::get('training-attendance', TrainingAttendance::class)->name('training-attendance');
+        Route::get('seizoenen', Seizoenen::class)->name('seizoenen');
+    });
 
 // Admin pagina's voor de bestuursleden
 Route::middleware(['auth', BoardMember::class, ActiveUser::class])->prefix('admin')->name('admin.')->group(function () {
@@ -65,5 +73,3 @@ Route::middleware([
         return view('home');
     })->name('home');
 });
-
-
