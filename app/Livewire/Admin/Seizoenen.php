@@ -7,6 +7,7 @@ use App\Models\Price;
 use App\Models\Season;
 use App\Models\SeasonRegistration;
 use App\Models\SeasonType;
+use App\Models\Type;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 use Livewire\WithPagination;
@@ -32,7 +33,7 @@ class Seizoenen extends Component
     public $seizoenstypes;
     public $prijzen;
     public $editingSeasonId;
-
+    public $editingTypeId;
 
     public function mount()
     {
@@ -101,6 +102,7 @@ class Seizoenen extends Component
     }
 
 
+
     public function deleteSeason($seasonId)
     {
         // Zoek het seizoen op basis van het ID
@@ -121,6 +123,35 @@ class Seizoenen extends Component
 
         // Succesbericht
         session()->flash('message', 'Seizoen succesvol verwijderd.');
+    }
+
+    public function deleteType($typeId)
+    {
+        // Zoek het seizoenstype op basis van het ID
+        $type = SeasonType::findOrFail($typeId);
+
+        // Controleer op gerelateerde prijzen
+        $relatedPricesCount = $type->prices()->count();
+        if ($relatedPricesCount > 0) {
+            session()->flash('error', 'Dit type kan niet worden verwijderd omdat er prijzen aan zijn gekoppeld.');
+            return;
+        }
+
+        // Controleer op gerelateerde registraties
+        $relatedRegistrationsCount = $type->season_registrations()->count();
+        if ($relatedRegistrationsCount > 0) {
+            session()->flash('error', 'Dit type kan niet worden verwijderd omdat er registraties aan zijn gekoppeld.');
+            return;
+        }
+
+        // Verwijder het seizoenstype
+        $type->delete();
+
+        // Data opnieuw ophalen
+        $this->fetchData();
+
+        // Succesbericht
+        session()->flash('message', 'Type succesvol verwijderd.');
     }
 
     public function editSeason($seasonId)
@@ -166,6 +197,42 @@ class Seizoenen extends Component
 
         // Succesbericht
         session()->flash('message', 'Seizoen succesvol bijgewerkt.');
+    }
+
+    public function editType($typeId)
+    {
+        // Zoek het seizoenstype op basis van het ID
+        $type = SeasonType::findOrFail($typeId);
+
+        // Bewaar het ID van het seizoenstype dat we bewerken
+        $this->editingTypeId = $typeId;
+
+        // Vul de velden met de gegevens van het seizoenstype
+        $this->typeNaam = $type->name;
+    }
+
+    public function updateType($typeId)
+    {
+        // Validatie van de invoer
+        $validatedData = $this->validate([
+            'typeNaam' => 'required|min:1|max:10000',
+        ]);
+
+        // Zoek het seizoenstype op basis van het ID
+        $type = SeasonType::findOrFail($typeId);
+
+        // Update de gegevens
+        $type->name = $this->typeNaam;
+        $type->save();
+
+        // Data opnieuw ophalen
+        $this->fetchData();
+
+        // Velden resetten
+        $this->reset(['typeNaam']);
+
+        // Succesbericht
+        session()->flash('message', 'Type succesvol bijgewerkt.');
     }
 
 

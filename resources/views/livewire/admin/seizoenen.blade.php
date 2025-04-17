@@ -185,9 +185,9 @@
                                     <td>
                                         <div class="flex gap-1 justify-center">
                                             <x-phosphor-pencil-line-duotone @click="openTypeEdit = true"
-                                                                            wire:click="editRanking"
+                                                                            wire:click="editType({{ $type->id }})"
                                                                             class="w-5 text-gray-500 hover:text-black"/>
-                                            <x-phosphor-trash-duotone class="w-5 text-gray-500 hover:text-error"/>
+                                            <x-phosphor-trash-duotone wire:click="deleteType({{ $type->id }})" class="w-5 text-gray-500 hover:text-error"/>
                                         </div>
                                     </td>
                                 </tr>
