@@ -86,7 +86,8 @@
                                 </td>
                                 <td>
                                     <div class="flex gap-1 justify-center text">
-                                        <x-phosphor-check-bold @click="openAdd = false" wire:click="createSeason"
+                                        <x-phosphor-check-bold @click="openEdit = false"
+                                                               wire:click="updateSeason({{ $editingSeasonId }})"
                                                                class="w-5 text-gray-500 hover:text-black"/>
                                     </div>
                                 </td>

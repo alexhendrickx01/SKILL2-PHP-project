@@ -31,6 +31,7 @@ class Seizoenen extends Component
     public $seizoenen;
     public $seizoenstypes;
     public $prijzen;
+    public $editingSeasonId;
 
 
     public function mount()
@@ -122,17 +123,49 @@ class Seizoenen extends Component
         session()->flash('message', 'Seizoen succesvol verwijderd.');
     }
 
-    public function editSeason($seasonId){
+    public function editSeason($seasonId)
+    {
         // Zoek het seizoen op basis van het ID
         $season = Season::findOrFail($seasonId);
+
+        // Bewaar het ID van het seizoen dat we bewerken
+        $this->editingSeasonId = $seasonId;
 
         // Vul de velden met de gegevens van het seizoen
         $this->year = $season->year;
         $this->startDate = $season->startDate;
         $this->endDate = $season->endDate;
         $this->active = $season->active;
+    }
 
+    public function updateSeason($seasonId)
+    {
+        // Validatie van de invoer
+        $validatedData = $this->validate([
+            'year' => 'required|min:1|max:10000',
+            'startDate' => 'required|date',
+            'endDate' => 'required|date',
+            'active' => 'required|boolean',
+        ]);
 
+        // Zoek het seizoen op basis van het ID
+        $season = Season::findOrFail($seasonId);
+
+        // Update de gegevens
+        $season->year = $this->year;
+        $season->startDate = $this->startDate;
+        $season->endDate = $this->endDate;
+        $season->active = $this->active;
+        $season->save();
+
+        // Data opnieuw ophalen
+        $this->fetchData();
+
+        // Velden resetten
+        $this->reset(['year', 'startDate', 'endDate', 'active']);
+
+        // Succesbericht
+        session()->flash('message', 'Seizoen succesvol bijgewerkt.');
     }
 
 
