@@ -35,6 +35,11 @@ class Seizoenen extends Component
     public $editingSeasonId;
     public $editingTypeId;
 
+    public $seizoenType;
+    public $seizoen;
+    public $prijs;
+    public $editingPriceId;
+
     public function mount()
     {
         $this->fetchData();
@@ -99,6 +104,40 @@ class Seizoenen extends Component
 
         // Succesbericht of andere acties
         session()->flash('message', 'Type succesvol aangemaakt.');
+    }
+
+    public function newPrice()
+    {
+        $this->seizoenType = '';
+        $this->seizoen = '';
+        $this->prijs = '';
+        $this->resetErrorBag();
+    }
+
+    public function createPrice()
+    {
+        // Validatie van de invoer
+        $validatedData = $this->validate([
+            'seizoenType' => 'required|exists:season_types,id',
+            'seizoen' => 'required|exists:seasons,id',
+            'prijs' => 'required|numeric|min:0',
+        ]);
+
+        // Nieuwe prijs aanmaken
+        Price::create([
+            'season_type_id' => $this->seizoenType,
+            'seasonId' => $this->seizoen,
+            'price' => $this->prijs,
+        ]);
+
+        // Data opnieuw ophalen
+        $this->fetchData();
+
+        // Velden resetten
+        $this->reset(['seizoenType', 'seizoen', 'prijs']);
+
+        // Succesbericht
+        session()->flash('message', 'Prijs succesvol aangemaakt.');
     }
 
 
@@ -235,7 +274,64 @@ class Seizoenen extends Component
         session()->flash('message', 'Type succesvol bijgewerkt.');
     }
 
+    public function editPrice($priceId)
+    {
+        // Find the price record
+        $price = Price::findOrFail($priceId);
 
+        // Store the ID of the price we're editing
+        $this->editingPriceId = $priceId;
+
+        // Fill the fields with the price data
+        $this->seizoenType = $price->season_type_id;
+        $this->seizoen = $price->seasonId;
+        $this->prijs = $price->price;
+    }
+
+// Add this method to update a price
+    public function updatePrice($priceId)
+    {
+        // Validate the input
+        $validatedData = $this->validate([
+            'seizoenType' => 'required|exists:season_types,id',
+            'seizoen' => 'required|exists:seasons,id',
+            'prijs' => 'required|numeric|min:0',
+        ]);
+
+        // Find the price record
+        $price = Price::findOrFail($priceId);
+
+        // Update the data
+        $price->season_type_id = $this->seizoenType;
+        $price->seasonId = $this->seizoen;
+        $price->price = $this->prijs;
+        $price->save();
+
+        // Refresh the data
+        $this->fetchData();
+
+        // Reset fields
+        $this->reset(['seizoenType', 'seizoen', 'prijs', 'editingPriceId']);
+
+        // Success message
+        session()->flash('message', 'Prijs succesvol bijgewerkt.');
+    }
+
+// Add this method to delete a price
+    public function deletePrice($priceId)
+    {
+        // Find the price record
+        $price = Price::findOrFail($priceId);
+
+        // Delete the price
+        $price->delete();
+
+        // Refresh the data
+        $this->fetchData();
+
+        // Success message
+        session()->flash('message', 'Prijs succesvol verwijderd.');
+    }
 
     public function fetchData()
     {
@@ -243,6 +339,8 @@ class Seizoenen extends Component
         $this->seizoenstypes = SeasonType::orderBy($this->sortColumn, $this->sortOrder)->get();
         $this->prijzen = Price::with(['seasonType', 'season'])->orderBy($this->sortColumn, $this->sortOrder)->get();
     }
+
+
 
 
 
