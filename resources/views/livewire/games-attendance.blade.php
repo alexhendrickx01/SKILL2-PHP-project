@@ -96,7 +96,7 @@
                                   wire:keydown.enter="saveRemark({{ $playweekTeam->team_id }}, {{ $playweekTeam->play_week_id }})"
                                   class="w-full h-16 border rounded-md p-2"></textarea>
                         @foreach($attendances as $attendance)
-                            @if($playweekTeam->play_week_id == $attendance->play_week_id && $playweekTeam->team_id == $attendance->team_id && auth()->id() === $attendance->user_id)
+                            @if($this->getUserRemark($playweekTeam, $attendance))
                                 @if($attendance->remark)
                                     <p class="font-bold pb-2">Jouw opmerking:</p>
                                 @if( $attendance->attendance == 1)
