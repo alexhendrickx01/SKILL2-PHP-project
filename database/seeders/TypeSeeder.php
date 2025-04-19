@@ -16,6 +16,7 @@ class TypeSeeder extends Seeder
         DB::table('types')->insert(
             [
                 ['name' => 'gebruiker',      'created_at' => now()],
+                ['name' => 'kandidaatlid', 'created_at' => now()],
                 ['name' => 'lid',      'created_at' => now()],
                 ['name' => 'trainer',      'created_at' => now()],
                 ['name' => 'interclubleider',      'created_at' => now()],

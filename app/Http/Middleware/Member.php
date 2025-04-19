@@ -15,7 +15,7 @@ class Member
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (auth()->user()->type->id >= 2) {
+        if (auth()->user()->type->id >= 3) {
             return $next($request);
         }
         return abort(403, 'Enkel leden hebben toegang tot deze pagina.');

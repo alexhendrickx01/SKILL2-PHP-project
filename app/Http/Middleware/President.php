@@ -15,7 +15,7 @@ class President
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (auth()->user()->type->id == 6) {
+        if (auth()->user()->type->id == 7) {
             return $next($request);
         }
         return abort(403, 'Enkel de voorzitter heeft toegang tot deze pagina.');

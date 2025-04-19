@@ -55,7 +55,8 @@
                 <x-dropdown-link href="{{ route('profile.show') }}">Account</x-dropdown-link>
                 <div class="border-t border-gray-100"></div>
                 {{-- admins only (lid) --}}
-                {{--                    @if(auth()->user()->type_id == 2)--}}
+                @if(auth()->user()->type_id == 2)
+                    x-ttcw-form
                 <div class="block px-4 py-2 text-xs text-gray-400">Admin</div>
                 <x-dropdown-link href="{{ route('home') }}">Home</x-dropdown-link>
                 <x-dropdown-link href="{{ route('trainings') }}">Aanwezigheid Training</x-dropdown-link>

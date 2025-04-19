@@ -15,7 +15,7 @@ class Trainer
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (auth()->user()->type->id == 3) {
+        if (auth()->user()->type->id == 4) {
             return $next($request);
         }
         return abort(403, 'Enkel trainers hebben toegang tot deze pagina.');
