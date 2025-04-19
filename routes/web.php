@@ -26,16 +26,16 @@ use Illuminate\Support\Facades\Route;
 
 route::view('/', 'home') -> name('home');
 
+// Pagina's voor kandidaat-leden
+Route::middleware(['auth', ProspectiveMember::class, ActiveUser::class])->group(function () {
+    Route::get('registration', Registration::class)->name('registration');
+});
+
 // Pagina's voor de leden
 Route::middleware(['auth', Member::class, ActiveUser::class])->group(function () {
     Route::get('trainings', TrainingsAttendance::class)->name('trainings');
     Route::get('matches', GamesAttendance::class)->name('matches');
     Route::get('groepsaankoop', MaterialPurchase::class)->name('groepsaankoop');
-});
-
-// Pagina's voor kandidaat-leden
-Route::middleware(['auth', ProspectiveMember::class, ActiveUser::class])->group(function () {
-    Route::get('registration', Registration::class)->name('registration');
 });
 
 // Admin pagina's voor de trainer
@@ -59,8 +59,9 @@ Route::middleware(['auth', BoardMember::class, ActiveUser::class])->prefix('admi
 // Admin pagina's voor de voorzitter
 Route::middleware(['auth', President::class, ActiveUser::class])->prefix('admin')->name('admin.')->group(function () {
     Route::get('users', Users::class)->name('users');
-    Route::get('approval', Approval::class)->name('approval');
     Route::get('mails', Mail::class)->name('mails');
+    Route::get('approval', Approval::class)->name('approval');
+    Route::get('seizoenen', Seizoenen::class)->name('seizoenen');
 });
 
 Route::middleware([
