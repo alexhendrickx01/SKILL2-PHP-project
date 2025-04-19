@@ -51,13 +51,13 @@ Route::prefix('admin')
         Route::get('registrations', Registrations::class)->name('registrations');
         Route::get('users', Users::class)->name('users');
         Route::get('training-attendance', TrainingAttendance::class)->name('training-attendance');
-        Route::get('groepsaankoop', GroupPurchase::class)->name('groepsaankoop');
         Route::get('seizoenen', Seizoenen::class)->name('seizoenen');
     });
 
 // Admin pagina's voor de bestuursleden
 Route::middleware(['auth', BoardMember::class, ActiveUser::class])->prefix('admin')->name('admin.')->group(function () {
     Route::get('registrations', Registrations::class)->name('registrations');
+    Route::get('groepsaankoop', GroupPurchase::class)->name('groepsaankoop');
 });
 
 // Admin pagina's voor de voorzitter
