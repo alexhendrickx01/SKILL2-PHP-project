@@ -29,7 +29,7 @@ class GamesAttendance extends Component
                 'team_id' => $teamId,
                 'user_id' => $userId,
                 'play_week_id' => $playweekId,
-                'remark' => null, // indien je kolom dat vereist
+                'remark' => null,
             ]);
         } else {
             DB::table('game_attendances')

@@ -7,6 +7,7 @@ use App\Models\GroupPurchase;
 use App\Models\Material;
 use App\Models\PersonGroupPurchase;
 use App\Traits\SweetAlertTrait;
+use Illuminate\Support\Carbon;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 
@@ -61,6 +62,22 @@ class MaterialPurchase extends Component
         $this->groupPurchaseForm->reset();
     }
 
+    public function getGroupedPurchasesProperty()
+    {
+        return PersonGroupPurchase::query()
+            ->with(['user', 'material', 'groupPurchase'])
+            ->whereNotNull('price')
+            ->get()
+            ->groupBy('groupPurchase.id')
+            ->map(function ($group) {
+                return [
+                    'firstPurchase' => $group->first(),
+                    'purchases' => $group,
+                ];
+            });
+    }
+
+
     public function resort($column)
     {
         if ($this->sortColumn === $column) {
@@ -90,6 +107,13 @@ class MaterialPurchase extends Component
             ->orderBy($this->sortColumn, $this->sortOrder)
             ->get();
 
-        return view('livewire.material-purchase', compact('groupPurchases'));
+        $validPurchases = PersonGroupPurchase::query()
+            ->with(['user', 'material', 'groupPurchase'])
+            ->get()
+            ->filter(function ($purchase) {
+                return Carbon::today()->lt(Carbon::parse($purchase->groupPurchase->deadline));
+            });
+
+        return view('livewire.material-purchase', compact('groupPurchases', 'validPurchases'));
     }
 }

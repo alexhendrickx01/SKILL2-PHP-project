@@ -7,7 +7,7 @@
                         <x-phosphor-caret-down class="size-6" x-show="!isExpanded"/>
                         <x-phosphor-caret-up class="size-6" x-show="isExpanded"/>
                         @if($training->user_id)
-                            <span class="flex-1 pl-5">{{ $training->trainingDay->date }} | {{ $training->startTime }} - {{ $training->endTime }} ({{ $training->trainingType->name }} - {{$training->users->first_name }} {{$training->users->last_name}})</span>
+                            <span class="flex-1 pl-5">{{ $training->trainingDay->date }} | {{ $training->startTime }} - {{ $training->endTime }} ({{ $training->trainingType->name }} - {{$training->user->first_name }} {{$training->user->last_name}})</span>
                         @else
                             <span class="flex-1 pl-5">{{ $training->trainingDay->date }} | {{ $training->startTime }} - {{ $training->endTime }} ({{ $training->trainingType->name }})</span>
                         @endif
