@@ -69,11 +69,11 @@
 
     <table class="min-w-full border-collapse">
         <colgroup>
-            <col style="width: 20%;">
-            <col style="width: 30%;">
-            <col style="width: 15%;">
-            <col style="width: 20%;">
-            <col style="width: 15%;">
+            <col class="w-1/5">
+            <col class="w-1/5">
+            <col class="w-1/5">
+            <col class="w-1/5">
+            <col class="w-1/5">
         </colgroup>
 
         <thead class="border-b border-gray-300">
