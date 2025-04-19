@@ -67,6 +67,14 @@ class GamesAttendance extends Component
         $this->resetValues();
     }
 
+    public function getUserRemark($playweekTeam, $attendance)
+    {
+        return $playweekTeam->play_week_id == $attendance->play_week_id
+            && $playweekTeam->team_id == $attendance->team_id
+            && auth()->id() === $attendance->user_id
+            && $attendance->remark;
+    }
+
     public function resetValues()
     {
         $this->reset(['remark']);
