@@ -85,7 +85,7 @@ class TrainingsAttendance extends Component
     #[Layout('layouts.ttc-westel-layout', ['title' => 'Training aanwezigheid'])]
     public function render()
     {
-        $trainings = Training::with(  'trainingDay', 'trainingType', 'users', 'trainingAttendances')->get();
+        $trainings = Training::with(  'trainingDay', 'trainingType', 'user', 'trainingAttendances')->get();
         $attendances = TrainingAttendance::with('user')->get()->sortByDesc(fn($a) => $a->user_id === auth()->id());
         return view('livewire.trainings-attendance', compact('trainings', 'attendances'));
     }
