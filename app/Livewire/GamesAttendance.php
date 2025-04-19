@@ -22,7 +22,6 @@ class GamesAttendance extends Component
             ->where('team_id', $teamId)
             ->where('user_id', $userId)
             ->where('play_week_id', $playweekId)
-            ->value('attendance');
 
         if ($attendance == null) {
             GameAttendance::firstOrCreate(
