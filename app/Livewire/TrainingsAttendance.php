@@ -68,6 +68,13 @@ class TrainingsAttendance extends Component
         $this->resetValues();
     }
 
+    public function isAttendanceMatch($training, $attendance)
+    {
+        return $training->training_day_id == $attendance->training_day_id &&
+            $training->training_type_id == $attendance->training_type_id &&
+            $attendance->attendance == 1;
+    }
+
 
     public function resetValues()
     {
