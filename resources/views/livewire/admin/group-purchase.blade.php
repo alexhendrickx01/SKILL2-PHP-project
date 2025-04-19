@@ -93,25 +93,22 @@
             <th class="px-4 py-2"></th>
         </tr>
         </thead>
-        <tbody>
-        @foreach($groupPurchases->groupBy('groupPurchase.id') as $groupPurchaseGroup)
-            @php $firstPurchase = $groupPurchaseGroup->first(); @endphp
-            @if(Carbon::today()->lt(Carbon::parse($firstPurchase->groupPurchase->deadline)))
-                <tr class="border-b border-gray-200">
-                    <td class="py-2 flex items-center gap-2">
-                        <span class="p-2 hidden sm:block"> @livewire('partials.avatar')</span>
-                        <div class="text-sm sm:text-base">
-                            {{$firstPurchase->user->first_name}} {{$firstPurchase->user->last_name}}
-                        </div>
-                    </td>
-                    <td class="py-2 text-sm sm:text-base">{{$firstPurchase->material->description}}</td>
-                    <td class="py-2 text-sm sm:text-base">{{$firstPurchase->quantity}}</td>
-                    <td class="py-2 text-sm sm:text-base">{{$firstPurchase->groupPurchase->deadline}}</td>
-                    <td class="py-2 text-right">
-                        <x-ttcw.form.button class="bg-secondary text-xs sm:text-sm" wire:click="openInfo({{$firstPurchase->groupPurchase->id}})">Meer info</x-ttcw.form.button>
-                    </td>
-                </tr>
-            @endif
+       <tbody>
+        @foreach($validPurchases as $firstPurchase)
+            <tr class="border-b border-gray-200">
+                <td class="py-2 flex items-center gap-2">
+                    <span class="p-2 hidden sm:block"> @livewire('partials.avatar')</span>
+                    <div class="text-sm sm:text-base">
+                        {{ $firstPurchase->user->first_name }} {{ $firstPurchase->user->last_name }}
+                    </div>
+                </td>
+                <td class="py-2 text-sm sm:text-base">{{ $firstPurchase->material->description }}</td>
+                <td class="py-2 text-sm sm:text-base">{{ $firstPurchase->quantity }}</td>
+                <td class="py-2 text-sm sm:text-base">{{ $firstPurchase->groupPurchase->deadline }}</td>
+                <td class="py-2 text-right">
+                    <x-ttcw.form.button class="bg-secondary text-xs sm:text-sm" wire:click="openInfo({{ $firstPurchase->groupPurchase->id }})">Meer info</x-ttcw.form.button>
+                </td>
+            </tr>
         @endforeach
         </tbody>
     </table>
