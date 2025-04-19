@@ -13,6 +13,8 @@
     {{-- Center navigation --}}
     <div class="flex space-x-4">
         <x-nav-link href="{{  route('home')}}" :active="request()->routeIs('home')">Home</x-nav-link>
+
+
         <div x-data="{ open: false }" class="relative">
             <x-nav-link :active="request()->routeIs('aanwezigheid') || request()->routeIs('trainings') || request()->routeIs('matches')" x-on:click="open = !open" x-on:click.away="open = false" class="relative cursor-pointer">
                 Aanwezigheid
@@ -24,20 +26,22 @@
                 <x-nav-link href="{{ route('matches') }}">Wedstrijden</x-nav-link>
             </div>
         </div>
-        <x-nav-link :active="request()->routeIs('materiaal')">Materiaal</x-nav-link>
+        <x-nav-link href="#">Materiaal</x-nav-link>
         <x-nav-link href=" {{ route('registration') }}" :active="request()->routeIs('registration')">Inschrijven</x-nav-link>
-        <x-nav-link href="" :active="request()->routeIs('trainingen')" >Trainingen</x-nav-link>
-        <div x-data="{ open: false }" class="relative">
-            <x-nav-link :active="request()->routeIs('wedstrijden')" x-on:click="open = !open" x-on:click.away="open = false" class="relative cursor-pointer">
-                Wedstrijden
-                <x-phosphor-caret-down class="size-4" x-show="!open"/>
-                <x-phosphor-caret-up class="size-4" x-show="open"/>
-            </x-nav-link>
-            <div x-show="open" x-cloak class="absolute mt-2 flex flex-col space-y-2 bg-white shadow-lg p-2 w-max min-w-full left-0">
-                <x-nav-link href="{{ route('trainer.selectie') }}">Ploegopstellingen</x-nav-link>
-                <x-nav-link href="">Live Score</x-nav-link>
-            </div>
-        </div>
+
+
+        {{-- Dit is niet nodig hier --}}
+{{--        <div x-data="{ open: false }" class="relative">--}}
+{{--            <x-nav-link :active="request()->routeIs('wedstrijden')" x-on:click="open = !open" x-on:click.away="open = false" class="relative cursor-pointer">--}}
+{{--                Wedstrijden--}}
+{{--                <x-phosphor-caret-down class="size-4" x-show="!open"/>--}}
+{{--                <x-phosphor-caret-up class="size-4" x-show="open"/>--}}
+{{--            </x-nav-link>--}}
+{{--            <div x-show="open" x-cloak class="absolute mt-2 flex flex-col space-y-2 bg-white shadow-lg p-2 w-max min-w-full left-0">--}}
+{{--                <x-nav-link href="{{ route('trainer.selectie') }}">Ploegopstellingen</x-nav-link>--}}
+{{--                <x-nav-link href="">Live Score</x-nav-link>--}}
+{{--            </div>--}}
+{{--        </div>--}}
     </div>
 
     {{-- right navigation --}}
@@ -54,29 +58,62 @@
                 {{-- all users --}}
                 <x-dropdown-link href="{{ route('profile.show') }}">Account</x-dropdown-link>
                 <div class="border-t border-gray-100"></div>
-                {{-- admins only (lid) --}}
+
+
+                {{-- home --}}
+                <x-dropdown-link href="{{ route('home') }}">Home</x-dropdown-link>
+
+
+                {{-- Kandidaat leden --}}
                 @if(auth()->user()->type_id == 2)
-                    x-ttcw-form
-                <div class="block px-4 py-2 text-xs text-gray-400">Admin</div>
-                <x-dropdown-link href="{{ route('home') }}">Home</x-dropdown-link>
-                <x-dropdown-link href="{{ route('trainings') }}">Aanwezigheid Training</x-dropdown-link>
-                <x-dropdown-link href="{{ route('matches') }}">Aanwezigheid Wedstrijd</x-dropdown-link>
-                <x-dropdown-link>Materiaal</x-dropdown-link>
-                <x-dropdown-link href="{{ route('admin.registrations') }}">Inschrijven</x-dropdown-link>
-                <x-dropdown-link href="">Ploegopstellingen</x-dropdown-link>
-                <x-dropdown-link href="">Live score</x-dropdown-link>
-                <x-dropdown-link href="{{route('admin.users')}}">Users</x-dropdown-link>
-                {{--                    @endif--}}
-                {{-- beheren only (bestuurslid) --}}
-                {{--                    @if(auth()->user()->type_id == 5)--}}
-                <div class="block px-4 py-2 text-xs text-gray-400">Beheren</div>
-                <x-dropdown-link href="{{ route('home') }}">Home</x-dropdown-link>
-                <x-dropdown-link href="{{ route('registration') }}">Inschrijven</x-dropdown-link>
-                <x-dropdown-link>Live Score</x-dropdown-link>
-                <x-dropdown-link>Inplannen</x-dropdown-link>
-                <x-dropdown-link>Ploegopstellingen</x-dropdown-link>
-                <x-dropdown-link>Competitiedata</x-dropdown-link>
-                {{--                    @endif--}}
+                    <div class="block px-4 py-2 text-xs text-gray-400">Kandidaat lid</div>
+                    <x-dropdown-link href="{{ route('registration') }}" :active="request()->routeIs('registration')">
+                        Inschrijven
+                    </x-dropdown-link>
+                @endif
+
+
+                {{-- Leden --}}
+                @if(auth()->user()->type_id >= 3)
+                    <div class="block px-4 py-2 text-xs text-gray-400">Leden</div>
+                    <x-dropdown-link href="{{ route('trainings') }}">Aanwezigheid Training</x-dropdown-link>
+                    <x-dropdown-link href="{{ route('matches') }}">Aanwezigheid Wedstrijd</x-dropdown-link>
+                @endif
+
+
+                {{-- trainers --}}
+                @if(auth()->user()->type_id == 4)
+                    <div class="block px-4 py-2 text-xs text-gray-400">Trainer</div>
+                    <x-dropdown-link href="{{ route('trainer.training-inplannen') }}">Trainingen inplannen</x-dropdown-link>
+                    <x-dropdown-link href="{{ route('trainer.selectie') }}">Ploeg opstelling genereren</x-dropdown-link>
+                @endif
+
+
+                {{-- Interclubleiders --}}
+                @if(auth()->user()->type_id >= 5)
+                    <div class="block px-4 py-2 text-xs text-gray-400">Interclubleiders</div>
+                    <x-dropdown-link href="#">Live score ingeven (under development)</x-dropdown-link>
+                    <x-dropdown-link href="#">Tegenstander data beheren (under development)</x-dropdown-link>
+                @endif
+
+
+                {{-- Bestuursleden --}}
+                @if(auth()->user()->type_id >= 6)
+                    <div class="block px-4 py-2 text-xs text-gray-400">Bestuursleden</div>
+                    <x-dropdown-link href="{{ route('admin.registrations') }}">Registrations</x-dropdown-link>
+                    <x-dropdown-link href="#">Materiaal beheren (under development)</x-dropdown-link>
+                @endif
+
+
+                {{-- Voorzitter --}}
+                @if(auth()->user()->type_id == 7)
+                    <div class="block px-4 py-2 text-xs text-gray-400">Voorzitter</div>
+                    <x-dropdown-link href="{{ route('admin.users') }}">Leden beheren</x-dropdown-link>
+                    <x-dropdown-link href="{{ route('admin.mails') }}">Mails beheren</x-dropdown-link>
+                    <x-dropdown-link href="{{ route('admin.approval') }}">Lidmaatschap beheren</x-dropdown-link>
+                    <x-dropdown-link href="{{ route('admin.seizoenen') }}">Seizoen beheren</x-dropdown-link>
+                @endif
+
 
                 {{-- logout --}}
                 <div class="border-t border-gray-100"></div>
