@@ -6,17 +6,16 @@ use Illuminate\Database\Eloquent\Model;
 
 class PersonGroupPurchase extends Model
 {
-    use HasFactory;
 
     protected $fillable = ['user_id', 'group_purchase_id', 'material_id', 'quantity', 'paid', 'price'];
 
     // Relation with User
     public function user()
     {
-        return $this->belongsTo(User::class, 'userId');
+        return $this->belongsTo(User::class, 'user_id');
     }
 
-    // Relation with GroupPurchase
+    // Relation with MaterialPurchase
     public function groupPurchase()
     {
         return $this->belongsTo(GroupPurchase::class);
@@ -27,4 +26,12 @@ class PersonGroupPurchase extends Model
     {
         return $this->belongsTo(Material::class);
     }
+
+    public function scopeTotalPriceForGroup($query, $groupPurchaseId)
+    {
+        return $query->where('group_purchase_id', $groupPurchaseId)
+            ->whereNotNull('price')
+            ->sum('price');
+    }
+
 }

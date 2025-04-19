@@ -6,7 +6,6 @@ use Illuminate\Database\Eloquent\Model;
 
 class GroupPurchase extends Model
 {
-    use HasFactory;
 
     protected $fillable = ['deadline', 'active'];
 

@@ -1,3 +1,4 @@
+@php use Illuminate\Support\Carbon; @endphp
 <div x-data="{ showForm: false }" class="flex flex-col gap-4 w-full max-w-4xl mx-auto">
     <!-- Knoppen om te wisselen -->
     <div class="flex justify-between">
@@ -14,7 +15,7 @@
                         <x-phosphor-caret-down class="size-6" x-show="!isExpanded"/>
                         <x-phosphor-caret-up class="size-6" x-show="isExpanded"/>
                         {{--                        speeldag dag van de week en datum--}}
-                        <span class="flex-1 pl-5">Speeldag {{ \Carbon\Carbon::parse($playDay)->locale('nl')->translatedFormat('l d-m-Y') }}</span>
+                        <span class="flex-1 pl-5">Speeldag {{ Carbon::parse($playDay)->locale('nl')->translatedFormat('l d-m-Y') }}</span>
                     </div>
                     <div x-cloak x-show="isExpanded" x-collapse class="p-3 bg-gray-100">
                         @foreach($teams as $playweekTeam)
@@ -84,19 +85,23 @@
                                                    :checked="$attendances->contains(function ($attendance) use ($playweekTeam) {
                                                     return $attendance->play_week_id == $playweekTeam->play_week_id
                                                         && $attendance->team_id == $playweekTeam->team_id
-                                                        && $attendance->user_id == auth()->id();
+                                                        && $attendance->user_id == auth()->id()
+                                                        && $attendance->attendance == 1;
                                                 })"
                                                    wire:click="toggleAttendance({{ $playweekTeam->team_id }}, {{ auth()->id() }}, {{ $playweekTeam->play_week_id }})"/>
-
                     </div>
                     <div class="mt-2">
                         <label for="remark-{{ $playweekTeam->id }}" class="block font-semibold text-gray-700">Opmerking</label>
-                        <textarea wire:model.defer="remarks.{{ $playweekTeam->team_id }}_{{ $playweekTeam->play_week_id }}" wire:keydown.enter="saveRemark({{ $playweekTeam->team_id }}, {{ $playweekTeam->play_week_id }})" class="w-full h-16 border rounded-md p-2"></textarea>
+                        <textarea wire:model="remark"
+                                  wire:keydown.enter="saveRemark({{ $playweekTeam->team_id }}, {{ $playweekTeam->play_week_id }})"
+                                  class="w-full h-16 border rounded-md p-2"></textarea>
                         @foreach($attendances as $attendance)
                             @if($playweekTeam->play_week_id == $attendance->play_week_id && $playweekTeam->team_id == $attendance->team_id && auth()->id() === $attendance->user_id)
                                 @if($attendance->remark)
                                     <p class="font-bold pb-2">Jouw opmerking:</p>
+                                @if( $attendance->attendance == 1)
                                     <span class="ml-2">{{ $attendance->remark }}</span>
+                                    @endif
                                 @endif
                             @endif
                         @endforeach

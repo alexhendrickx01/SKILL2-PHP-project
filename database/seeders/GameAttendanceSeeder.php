@@ -18,36 +18,43 @@ class GameAttendanceSeeder extends Seeder
                 'user_id' => 6,
                 'team_id' => 1,
                 'play_week_id' => 1,
+                 'attendance' => true,
                 'remark' => 'Ik kan woensdag niet maar wel zaterdag',
             ],[
                 'user_id' => 7,
                 'team_id' => 2,
                 'play_week_id' => 2,
+                'attendance' => true,
                 'remark' => '',
             ],[
                 'user_id' => 8,
                 'team_id' => 1,
                 'play_week_id' => 2,
+                'attendance' => true,
                 'remark' => 'Ik kan zaterdag niet',
             ],[
                 'user_id' => 9,
                 'team_id' => 3,
                 'play_week_id' => 3,
+                'attendance' => true,
                 'remark' => '',
             ],[
                 'user_id' => 10,
                 'team_id' => 3,
                 'play_week_id' => 3,
+                'attendance' => true,
                 'remark' => '',
             ],[
                 'user_id' =>11,
                 'team_id' => 4,
                 'play_week_id' => 4,
+                'attendance' => true,
                 'remark' => '',
             ],[
                 'user_id' => 12,
                 'team_id' => 4,
                 'play_week_id' => 4,
+                'attendance' => true,
                 'remark' => '',
             ],
         ]);

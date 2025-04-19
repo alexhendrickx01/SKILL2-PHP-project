@@ -2,8 +2,11 @@
 
 namespace App\Livewire;
 
+use App\Models\Game;
 use App\Models\GameAttendance;
 use App\Models\PlayWeekTeam;
+use App\Models\TrainingAttendance;
+use Illuminate\Support\Facades\DB;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
@@ -11,66 +14,61 @@ use Livewire\Component;
 class GamesAttendance extends Component
 {
     #[Validate('required | max:200')]
-    public $remarks = [];
-
-    public function mount()
-    {
-        if (!auth()->check()) {
-            abort(403, 'Je moet ingelogd zijn om deze pagina te bekijken.');
-        }
-
-        $this->loadRemarks();
-    }
+    public string $remark;
 
     public function toggleAttendance($teamId, $userId, $playweekId)
     {
-        $attendance = GameAttendance::where([
-            'team_id' => $teamId,
-            'play_week_id' => $playweekId,
-            'user_id' => $userId,
-        ])->first();
+        $attendance = GameAttendance::query()
+            ->where('team_id', $teamId)
+            ->where('user_id', $userId)
+            ->where('play_week_id', $playweekId)
+            ->value('attendance');
 
-        if (!$attendance) {
-            GameAttendance::create([
-                'team_id' => $teamId,
-                'play_week_id' => $playweekId,
-                'user_id' => $userId,
-                'remark' => null,
-            ]);
-        } else {
-            $attendance->delete();
+        if ($attendance == null) {
+            GameAttendance::firstOrCreate(
+                [
+                    'team_id' => $teamId,
+                    'user_id' => $userId,
+                    'play_week_id' => $playweekId,
+                ],
+                ['attendance' => 1]
+            );
+        }
+        if ($attendance == 1) {
+            DB::table('game_attendances')
+                ->where('team_id', $teamId)
+                ->where('user_id', $userId)
+                ->where('play_week_id', $playweekId)
+                ->update(['attendance' => 0,
+                    'remark' => null]);
+        }
+        elseif ($attendance == 0) {
+            DB::table('game_attendances')
+                ->where('team_id', $teamId)
+                ->where('user_id', $userId)
+                ->where('play_week_id', $playweekId)
+                ->update(['attendance' => 1]);
         }
 
-        $this->loadRemarks(); // Reload remarks after toggling attendance
-    }
-
-    public function loadRemarks()
-    {
-        $this->remarks = [];
     }
 
     public function saveRemark($teamId, $playweekId)
     {
 
-        $this->validate([
-            "remarks.{$teamId}_{$playweekId}" => 'max:200',
-        ]);
-        $this->remarks = array_map('trim', $this->remarks);
+        $this->validate();
 
-        $key = "{$teamId}_{$playweekId}";
-
-        GameAttendance::where([
-            'team_id' => $teamId,
-            'play_week_id' => $playweekId,
-            'user_id' => auth()->id(),
-        ])->update(['remark' => $this->remarks[$key] ?? '']);
+        DB::table('game_attendances')
+            ->where('team_id', $teamId)
+            ->where('play_week_id', $playweekId)
+            ->where('user_id', auth()->id())
+            ->update(['remark' => $this->remark]);
 
         $this->resetValues();
     }
 
     public function resetValues()
     {
-        $this->reset(['remarks']);
+        $this->reset(['remark']);
         $this->resetErrorBag();
     }
 
