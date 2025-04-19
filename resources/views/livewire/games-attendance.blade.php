@@ -85,8 +85,7 @@
                                                    :checked="$attendances->contains(function ($attendance) use ($playweekTeam) {
                                                     return $attendance->play_week_id == $playweekTeam->play_week_id
                                                         && $attendance->team_id == $playweekTeam->team_id
-                                                        && $attendance->user_id == auth()->id()
-                                                        && $attendance->attendance == 1;
+                                                        && $attendance->user_id == auth()->id();
                                                 })"
                                                    wire:click="toggleAttendance({{ $playweekTeam->team_id }}, {{ auth()->id() }}, {{ $playweekTeam->play_week_id }})"/>
                     </div>
@@ -99,9 +98,7 @@
                             @if($this->getUserRemark($playweekTeam, $attendance))
                                 @if($attendance->remark)
                                     <p class="font-bold pb-2">Jouw opmerking:</p>
-                                @if( $attendance->attendance == 1)
                                     <span class="ml-2">{{ $attendance->remark }}</span>
-                                    @endif
                                 @endif
                             @endif
                         @endforeach
