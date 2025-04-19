@@ -26,6 +26,7 @@ class TrainingsAttendance extends Component
             ->where('training_type_id', $trainingTypeId)
             ->value('attendance');
 
+        //Dit moet nog verandert worden
         if ($attendance == null) {
             TrainingAttendance::firstOrCreate(
                 [
