@@ -24,7 +24,6 @@ class GamesAttendance extends Component
             ->where('play_week_id', $playweekId)
             ->value('attendance');
 
-        //Dit moet nog verandert worden
         if ($attendance == null) {
             GameAttendance::firstOrCreate(
                 [
@@ -32,25 +31,14 @@ class GamesAttendance extends Component
                     'user_id' => $userId,
                     'play_week_id' => $playweekId,
                 ],
-                ['attendance' => 1]
             );
-        }
-        if ($attendance == 1) {
+        } else {
             DB::table('game_attendances')
                 ->where('team_id', $teamId)
                 ->where('user_id', $userId)
                 ->where('play_week_id', $playweekId)
-                ->update(['attendance' => 0,
-                    'remark' => null]);
+                ->delete();
         }
-        elseif ($attendance == 0) {
-            DB::table('game_attendances')
-                ->where('team_id', $teamId)
-                ->where('user_id', $userId)
-                ->where('play_week_id', $playweekId)
-                ->update(['attendance' => 1]);
-        }
-
     }
 
     public function saveRemark($teamId, $playweekId)
