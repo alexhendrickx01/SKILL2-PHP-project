@@ -48,7 +48,6 @@
     <div class="flex items-center space-x-2 flex-1 justify-end">
         @auth
 
-
         <x-dropdown align="right" width="48">
             {{-- avatar --}}
             <x-slot name="trigger">
