@@ -93,7 +93,7 @@
             <th class="px-4 py-2"></th>
         </tr>
         </thead>
-       <tbody>
+        <tbody>
         @foreach($validPurchases as $firstPurchase)
             <tr class="border-b border-gray-200">
                 <td class="py-2 flex items-center gap-2">
@@ -116,53 +116,48 @@
     <p class="text-center">Hier vind je een overzicht van reeds aangeschafte producten.</p>
     <div class="flex w-full flex-col gap-4 bg-gray-100 rounded-2xl p-3 overflow-hidden max-h-[500px] overflow-y-auto">
         <div class="overflow-hidden rounded-lg max-h-[500px] overflow-y-auto">
-            @foreach($groupPurchases->groupBy('groupPurchase.id') as $groupPurchaseGroup)
-                @php $firstPurchase = $groupPurchaseGroup->first(); @endphp
-                @if($firstPurchase->price != null)
-                    <div x-data="{ isExpanded: false }" class="bg-white shadow-sm rounded-lg mb-2">
-                        <div class="flex items-center justify-between p-4 cursor-pointer" x-on:click="isExpanded = !isExpanded">
-                            <div class="flex items-center gap-3">
-                                <div>
-                                    <p class="font-semibold">{{ $firstPurchase->user->first_name }} {{ $firstPurchase->user->last_name }}</p>
-                                    <p class="font-semibold text-gray-500">{{ $firstPurchase->groupPurchase->deadline }}</p>
-                                </div>
-                            </div>
+            @foreach($this->groupedPurchases as $group)
+                <div x-data="{ isExpanded: false }" class="bg-white shadow-sm rounded-lg mb-2">
+                    <div class="flex items-center justify-between p-4 cursor-pointer" x-on:click="isExpanded = !isExpanded">
+                        <div class="flex items-center gap-3">
                             <div>
-                                <p class="font-semibold text-gray-800">Prijs: &euro;{{ number_format($firstPurchase->price, 2) }}</p>
+                                <p class="font-semibold">{{ $group['firstPurchase']->user->first_name }} {{ $group['firstPurchase']->user->last_name }}</p>
+                                <p class="font-semibold text-gray-500">{{ $group['firstPurchase']->groupPurchase->deadline }}</p>
                             </div>
                         </div>
-
-                        <div x-show="isExpanded" x-collapse class="p-4 border-t bg-gray-50">
-                            @foreach($groupPurchaseGroup as $purchase)
-                                @if($purchase->price != null)
-                                    <div class="flex justify-between items-center mb-2">
-                                        <div class="w-1/5 flex items-center gap-2">
-                                            <span class="p-2 hidden sm:block">@livewire('partials.avatar')</span>
-                                            <p class="text-gray-700">{{ $purchase->user->first_name }} {{ $purchase->user->last_name }}</p>
-                                        </div>
-                                        <div class="w-1/5">
-                                            <p class="text-gray-700">{{ $purchase->material->description }}</p>
-                                        </div>
-                                        <div class="w-1/5">
-                                            <p class="text-gray-700">Aantal: {{ $purchase->quantity }}</p>
-                                        </div>
-                                        <div class="w-1/5">
-                                            <p class="font-semibold text-gray-800">Prijs: {{ $purchase->price }} &euro;</p>
-                                        </div>
-                                        <div class="w-1/5 text-center">
-                                            <p class="text-gray-700">Terugbetaald:</p>
-                                            <x-ttcw.form.toggle-switch
-                                                color="custom"
-                                                :checked="$purchase->paid == 1"
-                                                wire:click="paid({{ $purchase->user_id }}, {{ $purchase->group_purchase_id }}, {{ $purchase->material_id }})"
-                                            />
-                                        </div>
-                                    </div>
-                                @endif
-                            @endforeach
+                        <div>
+                            <p class="font-semibold text-gray-800">Prijs: &euro;{{ $group['firstPurchase']->price }}</p>
                         </div>
                     </div>
-                @endif
+
+                    <div x-show="isExpanded" x-collapse class="p-4 border-t bg-gray-50">
+                        @foreach($group['purchases'] as $purchase)
+                            <div class="flex justify-between items-center mb-2">
+                                <div class="w-1/5 flex items-center gap-2">
+                                    <span class="p-2 hidden sm:block">@livewire('partials.avatar')</span>
+                                    <p class="text-gray-700">{{ $purchase->user->first_name }} {{ $purchase->user->last_name }}</p>
+                                </div>
+                                <div class="w-1/5">
+                                    <p class="text-gray-700">{{ $purchase->material->description }}</p>
+                                </div>
+                                <div class="w-1/5">
+                                    <p class="text-gray-700">Aantal: {{ $purchase->quantity }}</p>
+                                </div>
+                                <div class="w-1/5">
+                                    <p class="font-semibold text-gray-800">Prijs: {{ $purchase->price }} &euro;</p>
+                                </div>
+                                <div class="w-1/5 text-center">
+                                    <p class="text-gray-700">Terugbetaald:</p>
+                                    <x-ttcw.form.toggle-switch
+                                        color="custom"
+                                        :checked="$purchase->paid == 1"
+                                        wire:click="paid({{ $purchase->user_id }}, {{ $purchase->group_purchase_id }}, {{ $purchase->material_id }})"
+                                    />
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
             @endforeach
         </div>
     </div>
