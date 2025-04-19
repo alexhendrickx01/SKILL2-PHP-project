@@ -5,6 +5,7 @@ namespace App\Livewire\Admin;
 use App\Livewire\Forms\GroupPurchaseForm;
 use App\Models\PersonGroupPurchase;
 use App\Traits\SweetAlertTrait;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Validate;
@@ -86,6 +87,25 @@ class GroupPurchase extends Component
         $this->sortColumn = $column;
     }
 
+    public function getGroupedPurchasesProperty()
+    {
+        return PersonGroupPurchase::query()
+            ->with(['user', 'material', 'groupPurchase'])
+            ->get()
+            ->groupBy('groupPurchase.id')
+            ->map(function ($group) {
+                $first = $group->first();
+                if ($first->price !== null) {
+                    return [
+                        'firstPurchase' => $first,
+                        'purchases' => $group->filter(fn($p) => $p->price !== null),
+                    ];
+                }
+                return null;
+            })
+            ->filter();
+    }
+
     #[Layout('layouts.ttc-westel-layout', ['title' => 'Materiaal aankopen'])]
     public function render()
     {
@@ -103,9 +123,18 @@ class GroupPurchase extends Component
             ->orderBy($this->sortColumn, $this->sortOrder)
             ->get();
 
+            $validPurchases = $groupPurchases
+                ->groupBy('groupPurchase.id')
+                ->filter(function ($group) {
+                    $first = $group->first();
+                    return Carbon::today()->lt(Carbon::parse($first->groupPurchase->deadline));
+                })
+                ->map(fn($group) => $group->first());
+
+
         $total = PersonGroupPurchase::query()->TotalPriceForGroup($this->groupPurchaseId);
 
 
-        return view('livewire.admin.group-purchase', compact('groupPurchases', 'total'));
+        return view('livewire.admin.group-purchase', compact('groupPurchases', 'total', 'validPurchases'));
     }
 }
