@@ -1,6 +1,7 @@
 <?php
 // Alex Hendrickx
 
+use App\Livewire\Admin\GroupPurchase;
 use App\Http\Middleware\ProspectiveMember;
 use App\Livewire\Admin\Seizoenen;
 use App\Livewire\Admin\TrainingAttendance;
@@ -14,6 +15,7 @@ use App\Livewire\Admin\Mail;
 use App\Livewire\Admin\TrainingBooking;
 use App\Livewire\Approval;
 use App\Livewire\Admin\Users;
+use App\Livewire\MaterialPurchase;
 use App\Livewire\Registration;
 use App\Livewire\Admin\Registrations;
 use App\Livewire\Selections;
@@ -28,6 +30,7 @@ route::view('/', 'home') -> name('home');
 Route::middleware(['auth', Member::class, ActiveUser::class])->group(function () {
     Route::get('trainings', TrainingsAttendance::class)->name('trainings');
     Route::get('matches', GamesAttendance::class)->name('matches');
+    Route::get('groepsaankoop', MaterialPurchase::class)->name('groepsaankoop');
 });
 
 // Pagina's voor kandidaat-leden
@@ -50,6 +53,7 @@ Route::middleware(['auth', InterclubLeader::class, ActiveUser::class])->prefix('
 // Admin pagina's voor de bestuursleden
 Route::middleware(['auth', BoardMember::class, ActiveUser::class])->prefix('admin')->name('admin.')->group(function () {
     Route::get('registrations', Registrations::class)->name('registrations');
+    Route::get('groepsaankoop', GroupPurchase::class)->name('groepsaankoop');
 });
 
 // Admin pagina's voor de voorzitter

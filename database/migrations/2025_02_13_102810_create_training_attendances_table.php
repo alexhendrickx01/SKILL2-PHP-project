@@ -15,6 +15,7 @@ return new class extends Migration
             $table->foreignId('training_day_id')->constrained();
             $table->foreignId('user_id')->constrained();
             $table->foreignId('training_type_id')->constrained();
+            $table->boolean('attendance')->default(false);
             $table->string('comment')->nullable();
             $table->timestamps();
         });
