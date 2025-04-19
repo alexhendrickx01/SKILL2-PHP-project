@@ -16,7 +16,7 @@ class InterclubLeader
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (auth()->user()->type->id >= 4) {
+        if (auth()->user()->type->id >= 5) {
             return $next($request);
         }
         return abort(403, 'Enkel interclubleiders hebben toegang tot deze pagina.');

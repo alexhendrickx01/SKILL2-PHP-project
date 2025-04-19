@@ -15,7 +15,7 @@ class BoardMember
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (auth()->user()->type->id >= 5) {
+        if (auth()->user()->type->id >= 6) {
             return $next($request);
         }
         return abort(403, 'Enkel bestuursleden hebben toegang tot deze pagina.');
