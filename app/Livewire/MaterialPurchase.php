@@ -54,7 +54,7 @@ class MaterialPurchase extends Component
 
         $this->groupPurchaseForm->reset();
 
-        $this->swalToast('Je item(s) zijn opgeslagen en er is een mail verstuurd.', 'success', [
+        $this->swalToast('Je item&#40;s&#41 zijn opgeslagen en er is een mail verstuurd.', 'success', [
             'icon' => 'success'
         ]);
 
