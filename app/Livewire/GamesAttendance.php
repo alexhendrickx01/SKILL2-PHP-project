@@ -24,6 +24,7 @@ class GamesAttendance extends Component
             ->where('play_week_id', $playweekId)
             ->value('attendance');
 
+        //Dit moet nog verandert worden
         if ($attendance == null) {
             GameAttendance::firstOrCreate(
                 [
