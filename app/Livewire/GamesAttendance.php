@@ -22,15 +22,15 @@ class GamesAttendance extends Component
             ->where('team_id', $teamId)
             ->where('user_id', $userId)
             ->where('play_week_id', $playweekId)
+            ->get();
 
-        if ($attendance == null) {
-            GameAttendance::firstOrCreate(
-                [
-                    'team_id' => $teamId,
-                    'user_id' => $userId,
-                    'play_week_id' => $playweekId,
-                ],
-            );
+        if ($attendance->isEmpty()) {
+            DB::table('game_attendances')->insert([
+                'team_id' => $teamId,
+                'user_id' => $userId,
+                'play_week_id' => $playweekId,
+                'remark' => null, // indien je kolom dat vereist
+            ]);
         } else {
             DB::table('game_attendances')
                 ->where('team_id', $teamId)
