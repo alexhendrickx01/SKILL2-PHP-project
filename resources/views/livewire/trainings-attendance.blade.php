@@ -25,7 +25,7 @@
 
                         </div>
                         @foreach($attendances as $attendance)
-                            @if($training->training_day_id == $attendance->training_day_id && $training->training_type_id == $attendance->training_type_id && $attendance->attendance == 1)
+                            @if($this->isAttendanceMatch($training, $attendance))
                                 <div x-data="{ open: false }" class="mb-4 shadow-sm rounded-lg">
                                     <div class="flex items-center justify-between gap-2 bg-white pl-4 pr-4 text-left border border-b-gray-400 py-5 mx-3" x-on:click="open = ! open" :class="open ? 'bg-gray-200' : ''">
                                         <x-phosphor-caret-down class="size-6" x-show="!open"/>
