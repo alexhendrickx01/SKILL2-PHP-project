@@ -10,12 +10,8 @@ class Team extends Model
     use HasFactory;
 
     protected $guarded = ['id', 'name'];
-    public function play_week_teams()
+    public function playWeekTeams()
     {
-        return $this->hasMany(PlayWeekTeam::class);
-    }
-    public function selections()
-    {
-        return $this->hasMany(Selection::class);
+        return $this->hasMany(PlayWeekTeam::class, 'team_id');
     }
 }

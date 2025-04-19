@@ -11,10 +11,12 @@ use App\Traits\SweetAlertTrait;
 use Illuminate\Support\Facades\DB;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 class Approval extends Component
 {
     use SweetAlertTrait;
+    use WithPagination;
     public $registrations;
 
     public function togglePayment($userId)
@@ -69,13 +71,17 @@ class Approval extends Component
         $activeSeason = Season::where('active', 1)->first();
         $activeSeasonId = $activeSeason ? $activeSeason->id : null;
         $prices = Price::where('seasonId', $activeSeasonId)->get()->keyBy('season_type_id');
-        $approval = SeasonRegistration::where("season_id", $activeSeasonId)->get();
+
+        // Use pagination here
+        $approval = SeasonRegistration::where("season_id", $activeSeasonId)
+            ->paginate(10); // Adjust the number of items per page
 
         return view('livewire.approval', [
             'seasonTypes' => $seasonTypes,
             'prices' => $prices,
-            'userRegistrations' => $approval,  // Pass the grouped registrations
+            'userRegistrations' => $approval,  // Now this will be paginated
         ]);
     }
+
 }
 
