@@ -15,7 +15,6 @@ return new class extends Migration
             $table->foreignId('team_id')->constrained('teams');
             $table->foreignId('play_week_id')->constrained('play_weeks');
             $table->foreignId('user_id')->constrained('users');
-            $table->boolean('attendance')->default(false);
             $table->string('remark')->nullable();
             $table->timestamps();
             $table->primary(['user_id', 'play_week_id','team_id']);
