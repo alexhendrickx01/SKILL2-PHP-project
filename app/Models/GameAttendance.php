@@ -16,6 +16,6 @@ class GameAttendance extends Model
 
     public function playweekTeam()
     {
-        return $this->belongsTo(PlayWeekTeam::class);
+        return $this->belongsTo(PlayWeekTeam::class, 'play_week_id');
     }
 }
