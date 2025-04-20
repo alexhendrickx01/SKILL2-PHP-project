@@ -11,11 +11,11 @@ class GameAttendance extends Model
 
     public function user()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'user_id');
     }
 
     public function playweekTeam()
     {
-        return $this->belongsTo(PlayWeekTeam::class, 'play_week_id');
+        return $this->belongsTo(PlayWeekTeam::class);
     }
 }
