@@ -15,8 +15,10 @@
 
     <div class="space-y-4 mt-8">
         @forelse($seasons as $season)
-            <div x-data="{ open: false }" class="rounded-lg overflow-hidden shadow transition">
-                @php
+            <div x-data="{ open: false }"
+                 x-on:close-season-panels.window="open = false"
+                 class="rounded-lg overflow-hidden shadow transition">
+            @php
                     $bgClass = $season->active ? 'bg-green-100' : 'bg-gray-300';
                 @endphp
 
