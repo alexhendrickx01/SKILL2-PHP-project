@@ -1,7 +1,7 @@
 <?php
 // Alex Hendrickx
 
-use App\Livewire\Admin\Seizoenen;
+use App\Livewire\Admin\Seasons;
 use App\Livewire\Admin\TrainingAttendance;
 use App\Http\Middleware\ActiveUser;
 use App\Http\Middleware\BoardMember;
@@ -48,7 +48,7 @@ Route::prefix('admin')
         Route::get('registrations', Registrations::class)->name('registrations');
         Route::get('users', Users::class)->name('users');
 //        Route::get('training-attendance', TrainingAttendance::class)->name('training-attendance');
-        Route::get('seizoenen', Seizoenen::class)->name('seizoenen');
+        Route::get('seasons', Seasons::class)->name('seasons');
     });
 
 // Admin pagina's voor de bestuursleden

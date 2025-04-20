@@ -97,12 +97,12 @@
                                     </div>
                                 </td>
                             </tr>
-                            @foreach($seizoenen as $seizoen)
-                                <tr wire:key="{{ $seizoen->id}}" class="border-t border-gray-300 [&>td]:p-2">
-                                    <td>{{ $seizoen->year }}</td>
-                                    <td>{{ $seizoen->startDate }}</td>
-                                    <td>{{ $seizoen->endDate }}</td>
-                                    @if($seizoen->active == 1)
+                            @foreach($seasons as $season)
+                                <tr wire:key="{{ $season->id}}" class="border-t border-gray-300 [&>td]:p-2">
+                                    <td>{{ $season->year }}</td>
+                                    <td>{{ $season->startDate }}</td>
+                                    <td>{{ $season->endDate }}</td>
+                                    @if($season->active == 1)
                                         <td>
                                             <x-ttcw.form.toggle-switch checked="true"
                                                                        disabled="true"></x-ttcw.form.toggle-switch>
@@ -116,9 +116,9 @@
                                     <td>
                                         <div class="flex gap-1 justify-center">
                                             <x-phosphor-pencil-line-duotone @click="openEdit = true"
-                                                                            wire:click="editSeason({{ $seizoen->id }})"
+                                                                            wire:click="editSeason({{ $season->id }})"
                                                                             class="w-5 text-gray-500 hover:text-black"/>
-                                            <x-phosphor-trash-duotone wire:click="deleteSeason({{ $seizoen->id }})"
+                                            <x-phosphor-trash-duotone wire:click="deleteSeason({{ $season->id }})"
                                                                       class="w-5 text-gray-500 hover:text-error"/>
                                         </div>
                                     </td>
@@ -160,7 +160,7 @@
                             <!-- Add Form -->
                             <tr x-show="openTypeAdd" @click.away="openTypeAdd = false" class="bg-gray-100">
                                 <td class="p-2">
-                                    <x-input class="w-full" type="text" placeholder="Name" wire:model="typeNaam"/>
+                                    <x-input class="w-full" type="text" placeholder="Name" wire:model="typeName"/>
                                 </td>
                                 <td>
                                     <div class="flex gap-1 justify-center text">
@@ -172,7 +172,7 @@
                             <!-- Edit Form -->
                             <tr x-show="openTypeEdit" @click.away="openTypeEdit = false" class="bg-gray-100">
                                 <td class="p-2">
-                                    <x-input class="w-full" type="text" placeholder="Name" wire:model="typeNaam"/>
+                                    <x-input class="w-full" type="text" placeholder="Name" wire:model="typeName"/>
                                 </td>
                                 <td>
                                     <div class="flex gap-1 justify-center text">
@@ -184,7 +184,7 @@
                             </tr>
                             </thead>
                             <tbody>
-                            @foreach($seizoenstypes as $type)
+                            @foreach($seasonTypes as $type)
                                 <tr class="border-t border-gray-300 [&>td]:p-2">
                                     <td>{{ $type->name }}</td>
                                     <td>
@@ -252,23 +252,23 @@
                             <!-- Add Form -->
                             <tr x-show="openPriceAdd" @click.away="openPriceAdd = false" class="bg-gray-100">
                                 <td class="p-2">
-                                    <x-ttcw.form.select class="w-full" wire:model="seizoenType">
+                                    <x-ttcw.form.select class="w-full" wire:model="seasonType">
                                         <option value="">Selecteer Seizoentype</option>
-                                        @foreach($seizoenstypes as $type)
+                                        @foreach($seasonTypes as $type)
                                             <option value="{{ $type->id }}">{{ $type->name }}</option>
                                         @endforeach
                                     </x-ttcw.form.select>
                                 </td>
                                 <td class="p-2">
-                                    <x-ttcw.form.select class="w-full" wire:model="seizoen">
+                                    <x-ttcw.form.select class="w-full" wire:model="season">
                                         <option value="">Selecteer Seizoen</option>
-                                        @foreach($seizoenen as $seizoen)
-                                            <option value="{{ $seizoen->id }}">{{ $seizoen->year }}</option>
+                                        @foreach($seasons as $season)
+                                            <option value="{{ $season->id }}">{{ $season->year }}</option>
                                         @endforeach
                                     </x-ttcw.form.select>
                                 </td>
                                 <td class="p-2">
-                                    <x-input class="w-full" type="text" placeholder="prijs" wire:model="prijs"/>
+                                    <x-input class="w-full" type="text" placeholder="prijs" wire:model="price"/>
                                 </td>
                                 <td>
                                     <div class="flex gap-1 justify-center text">
@@ -280,23 +280,23 @@
                             <!-- Edit Form -->
                             <tr x-show="openPriceEdit" @click.away="openPriceEdit = false" class="bg-gray-100">
                                 <td class="text-left p-2">
-                                    <x-ttcw.form.select class="w-full" wire:model="seizoenType">
+                                    <x-ttcw.form.select class="w-full" wire:model="seasonType">
                                         <option value="">Selecteer Seizoentype</option>
-                                        @foreach($seizoenstypes as $type)
+                                        @foreach($seasonTypes as $type)
                                             <option value="{{ $type->id }}">{{ $type->name }}</option>
                                         @endforeach
                                     </x-ttcw.form.select>
                                 </td>
                                 <td class="p-2">
-                                    <x-ttcw.form.select class="w-full" wire:model="seizoen">
+                                    <x-ttcw.form.select class="w-full" wire:model="season">
                                         <option value="">Selecteer Seizoen</option>
-                                        @foreach($seizoenen as $seizoen)
-                                            <option value="{{ $seizoen->id }}">{{ $seizoen->year }}</option>
+                                        @foreach($seasons as $season)
+                                            <option value="{{ $season->id }}">{{ $season->year }}</option>
                                         @endforeach
                                     </x-ttcw.form.select>
                                 </td>
                                 <td class="p-2">
-                                    <x-input class="w-full" type="text" placeholder="prijs" wire:model="prijs"/>
+                                    <x-input class="w-full" type="text" placeholder="prijs" wire:model="price"/>
                                 </td>
                                 <td>
                                     <div class="flex gap-1 justify-center text">
@@ -306,17 +306,17 @@
                                     </div>
                                 </td>
                             </tr>
-                            @foreach($prijzen as $prijs)
-                                <tr wire:key="{{ $prijs->id}}" class="border-t border-gray-300 [&>td]:p-2">
-                                    <td>{{ $prijs->seasonType->name ?? 'Onbekend' }}</td>
-                                    <td>{{ $prijs->season->year ?? 'Onbekend' }}</td>
-                                    <td>{{ $prijs->price }}</td>
+                            @foreach($prices as $price)
+                                <tr wire:key="{{ $price->id}}" class="border-t border-gray-300 [&>td]:p-2">
+                                    <td>{{ $price->seasonType->name ?? 'Onbekend' }}</td>
+                                    <td>{{ $price->season->year ?? 'Onbekend' }}</td>
+                                    <td>{{ $price->price }}</td>
                                     <td>
                                         <div class="flex gap-1 justify-center">
                                             <x-phosphor-pencil-line-duotone @click="openPriceEdit = true"
-                                                                            wire:click="editPrice({{ $prijs->id }})"
+                                                                            wire:click="editPrice({{ $price->id }})"
                                                                             class="w-5 text-gray-500 hover:text-black"/>
-                                            <x-phosphor-trash-duotone wire:click="deletePrice({{ $prijs->id }})"
+                                            <x-phosphor-trash-duotone wire:click="deletePrice({{ $price->id }})"
                                                                       class="w-5 text-gray-500 hover:text-error"/>
                                         </div>
                                     </td>
