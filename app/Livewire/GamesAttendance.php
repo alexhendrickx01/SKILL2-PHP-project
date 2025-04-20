@@ -71,7 +71,7 @@ class GamesAttendance extends Component
     #[Layout('layouts.ttc-westel-layout', ['title' => 'Overzicht aanwezigheid wedstrijden'])]
     public function render()
     {
-        $playweekTeams = PlayWeekTeam::with('team', 'playweek', 'gameAttendance', 'opponent')->get();
+        $playweekTeams = PlayWeekTeam::with('team', 'playweek', 'opponent')->get();
         $attendances = GameAttendance::with('user')->get();
 
         return view('livewire.games-attendance', compact('playweekTeams', 'attendances'));
