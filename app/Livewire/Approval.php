@@ -36,7 +36,7 @@ class Approval extends Component
                 ->where('season_id', $activeSeasonId2)
                 ->update(['payment_date' => now()]);
             // Show success toast
-            $this->swalToast("The payment has been verified",
+            $this->swalToast("De betaling is geverifieerd",
                 'info', [
                     'icon' => 'success'
                 ]);
@@ -45,24 +45,31 @@ class Approval extends Component
 
     public function toggleApproval($userId)
     {
-        $activeSeason2 = Season::where('active', 1)->first();
-        $activeSeasonId2 = $activeSeason2 ? $activeSeason2->id : null;
+        $activeSeason = Season::where('active', 1)->first();
+        $activeSeasonId = $activeSeason ? $activeSeason->id : null;
 
         $registration = SeasonRegistration::where('user_id', $userId)
-            ->where('season_id', $activeSeasonId2)
+            ->where('season_id', $activeSeasonId)
             ->first();
+
         if ($registration) {
+            $user = User::find($userId);
+
+            if ($user && $user->type_id == 2) {
+                $user->type_id = 3;
+                $user->save();
+            }
+
             DB::table('season_registrations')
                 ->where('user_id', $userId)
-                ->where('season_id', $activeSeasonId2)
+                ->where('season_id', $activeSeasonId)
                 ->update(['approval_date' => now()]);
 
-            $this->swalToast("The Registration has been Approved",
-                'info', [
-                    'icon' => 'success'
-                ]);
+            $this->swalToast("De registratie is goedgekeurd", 'info', ['icon' => 'success']);
         }
     }
+
+
 
     #[Layout("layouts.ttc-westel-layout")]
     public function render()
