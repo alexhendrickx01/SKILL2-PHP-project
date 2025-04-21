@@ -18,4 +18,15 @@ class Season extends Model
     {
         return $this->hasMany(SeasonRegistration::class);
     }
+
+    // This method retrieves the active season ID based on the current date.
+    public static function getActiveSeasonId()
+    {
+        return self::where('active', true)
+            ->orWhere(function($querry) {
+                $querry->where('start_date', '<=', now())
+                    ->where('end_date', '>=', now());
+            })
+            ->value('id'); // returns the active season ID
+    }
 }
