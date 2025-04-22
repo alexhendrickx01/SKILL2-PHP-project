@@ -9,7 +9,7 @@ class Price extends Model
 {
     use HasFactory;
 
-    protected $guarded = ['season_type_id', 'seasonId'];
+    protected $guarded = [];
 
     public function season()
     {

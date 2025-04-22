@@ -36,11 +36,12 @@ class Registration extends Component
         if (in_array($property, ['perPage', 'amount']))
             $this->resetPage();
     }
+
     public function register()
     {
         $activeSeason = Season::where('active', 1)->first();
         if (!$activeSeason) {
-            $this->dispatch('alert', 'No active season found!');
+            $this->dispatch('alert', 'Geen actief seizoen gevonden!');
             return;
         }
 
@@ -50,7 +51,7 @@ class Registration extends Component
         ])->exists();
 
         if ($existingRegistration) {
-            $this->dispatch('alert', 'You are already registered for this season!');
+            $this->dispatch('alert', 'U bent al ingeschreven voor dit seizoen!');
             return;
         }
 
@@ -60,15 +61,20 @@ class Registration extends Component
             'season_id' => $activeSeason->id,
             'season_type_id' => $this->type,
             'description' => $this->remarks,
-            'registrationDate' => now(),
+            'registration_date' => now(),
         ]);
+
+        $this->alreadyRegistered = true;
 
         $this->dispatch('swal:toast', [
             'background' => 'success',
-            'html' => "The Season Registration has succeeded",
+            'html' => "De seizoensinschrijving is geslaagd",
         ]);
 
+        $this->dispatch('close-season-panels');
+
         $this->reset(['type', 'remarks']);
+        $this->resetPage();
     }
 
 

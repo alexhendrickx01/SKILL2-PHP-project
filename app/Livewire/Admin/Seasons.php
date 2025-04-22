@@ -12,8 +12,7 @@ use Livewire\Attributes\Layout;
 use Livewire\Component;
 use Livewire\WithPagination;
 
-class Seizoenen extends Component
-
+class Seasons extends Component
 {
     use WithPagination;
 
@@ -23,17 +22,22 @@ class Seizoenen extends Component
     public $endDate;
     public $active;
 
-    public $typeNaam;
+    public $typeName;
 
     public $perPage = 10;
     public $sortColumn = 'startDate';
     public $sortOrder = 'desc';
     public RegistrationForm $form;
-    public $seizoenen;
-    public $seizoenstypes;
-    public $prijzen;
+    public $seasons;
+    public $seasonTypes;
+    public $prices;
     public $editingSeasonId;
     public $editingTypeId;
+
+    public $seasonType;
+    public $season;
+    public $price;
+    public $editingPriceId;
 
     public function mount()
     {
@@ -47,7 +51,7 @@ class Seizoenen extends Component
 
     public function newType()
     {
-        $this->typeNaam = '';
+        $this->typeName = '';
         $this->resetErrorBag();
     }
 
@@ -83,22 +87,56 @@ class Seizoenen extends Component
     {
         // Validatie van de invoer
         $validatedData = $this->validate([
-            'typeNaam' => 'required',
+            'typeName' => 'required',
         ]);
 
         // Nieuw seizoen type aanmaken
         SeasonType::create([
-            'name' => $this->typeNaam,
+            'name' => $this->typeName,
         ]);
 
         // Data opnieuw ophalen
         $this->fetchData();
 
         // Velden resetten
-        $this->reset(['typeNaam']);
+        $this->reset(['typeName']);
 
         // Succesbericht of andere acties
         session()->flash('message', 'Type succesvol aangemaakt.');
+    }
+
+    public function newPrice()
+    {
+        $this->seasonType = '';
+        $this->season = '';
+        $this->price = '';
+        $this->resetErrorBag();
+    }
+
+    public function createPrice()
+    {
+        // Validatie van de invoer
+        $validatedData = $this->validate([
+            'seasonType' => 'required|exists:season_types,id',
+            'season' => 'required|exists:seasons,id',
+            'price' => 'required|numeric|min:0',
+        ]);
+
+        // Nieuwe prijs aanmaken
+        Price::create([
+            'season_type_id' => $this->seasonType,
+            'seasonId' => $this->season,
+            'price' => $this->price,
+        ]);
+
+        // Data opnieuw ophalen
+        $this->fetchData();
+
+        // Velden resetten
+        $this->reset(['seasonType', 'season', 'price']);
+
+        // Succesbericht
+        session()->flash('message', 'Prijs succesvol aangemaakt.');
     }
 
 
@@ -208,50 +246,102 @@ class Seizoenen extends Component
         $this->editingTypeId = $typeId;
 
         // Vul de velden met de gegevens van het seizoenstype
-        $this->typeNaam = $type->name;
+        $this->typeName = $type->name;
     }
 
     public function updateType($typeId)
     {
         // Validatie van de invoer
         $validatedData = $this->validate([
-            'typeNaam' => 'required|min:1|max:10000',
+            'typeName' => 'required|min:1|max:10000',
         ]);
 
         // Zoek het seizoenstype op basis van het ID
         $type = SeasonType::findOrFail($typeId);
 
         // Update de gegevens
-        $type->name = $this->typeNaam;
+        $type->name = $this->typeName;
         $type->save();
 
         // Data opnieuw ophalen
         $this->fetchData();
 
         // Velden resetten
-        $this->reset(['typeNaam']);
+        $this->reset(['typeName']);
 
         // Succesbericht
         session()->flash('message', 'Type succesvol bijgewerkt.');
     }
 
+    public function editPrice($priceId)
+    {
+        // Find the price record
+        $price = Price::findOrFail($priceId);
 
+        // Store the ID of the price we're editing
+        $this->editingPriceId = $priceId;
+
+        // Fill the fields with the price data
+        $this->seasonType = $price->season_type_id;
+        $this->season = $price->seasonId;
+        $this->price = $price->price;
+    }
+
+// Add this method to update a price
+    public function updatePrice($priceId)
+    {
+        // Validate the input
+        $validatedData = $this->validate([
+            'seasonType' => 'required|exists:season_types,id',
+            'season' => 'required|exists:seasons,id',
+            'price' => 'required|numeric|min:0',
+        ]);
+
+        // Find the price record
+        $price = Price::findOrFail($priceId);
+
+        // Update the data
+        $price->season_type_id = $this->seasonType;
+        $price->seasonId = $this->season;
+        $price->price = $this->price;
+        $price->save();
+
+        // Refresh the data
+        $this->fetchData();
+
+        // Reset fields
+        $this->reset(['seasonType', 'season', 'price', 'editingPriceId']);
+
+        // Success message
+        session()->flash('message', 'Prijs succesvol bijgewerkt.');
+    }
+
+// Add this method to delete a price
+    public function deletePrice($priceId)
+    {
+        // Find the price record
+        $price = Price::findOrFail($priceId);
+
+        // Delete the price
+        $price->delete();
+
+        // Refresh the data
+        $this->fetchData();
+
+        // Success message
+        session()->flash('message', 'Prijs succesvol verwijderd.');
+    }
 
     public function fetchData()
     {
-        $this->seizoenen = Season::orderBy($this->sortColumn, $this->sortOrder)->get();
-        $this->seizoenstypes = SeasonType::orderBy($this->sortColumn, $this->sortOrder)->get();
-        $this->prijzen = Price::with(['seasonType', 'season'])->orderBy($this->sortColumn, $this->sortOrder)->get();
+        $this->seasons = Season::orderBy($this->sortColumn, $this->sortOrder)->get();
+        $this->seasonTypes = SeasonType::orderBy($this->sortColumn, $this->sortOrder)->get();
+        $this->prices = Price::with(['seasonType', 'season'])->orderBy($this->sortColumn, $this->sortOrder)->get();
     }
-
-
-
-
-
 
     #[Layout("layouts.ttc-westel-layout")]
     public function render()
     {
-        return view('livewire.admin.seizoenen');
+        return view('livewire.admin.seasons');
     }
 }

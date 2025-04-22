@@ -1,9 +1,9 @@
 <?php
 // Alex Hendrickx
 
+use App\Livewire\Admin\Seasons;
 use App\Livewire\Admin\GroupPurchase;
 use App\Http\Middleware\ProspectiveMember;
-use App\Livewire\Admin\Seizoenen;
 use App\Livewire\Admin\TrainingAttendance;
 use App\Http\Middleware\ActiveUser;
 use App\Http\Middleware\BoardMember;
@@ -50,6 +50,7 @@ Route::middleware(['auth', Trainer::class, ActiveUser::class])->prefix('trainer'
 Route::middleware(['auth', InterclubLeader::class, ActiveUser::class])->prefix('admin')->name('admin.')->group(function () {
 });
 
+
 // Admin pagina's voor de bestuursleden
 Route::middleware(['auth', BoardMember::class, ActiveUser::class])->prefix('admin')->name('admin.')->group(function () {
     Route::get('approval', Approval::class)->name('approval');
@@ -60,8 +61,9 @@ Route::middleware(['auth', BoardMember::class, ActiveUser::class])->prefix('admi
 Route::middleware(['auth', President::class, ActiveUser::class])->prefix('admin')->name('admin.')->group(function () {
     Route::get('users', Users::class)->name('users');
     Route::get('mails', Mail::class)->name('mails');
-    Route::get('seizoenen', Seizoenen::class)->name('seizoenen');
     Route::get('registrations', Registrations::class)->name('registrations');
+    Route::get('approval', Approval::class)->name('approval');
+    Route::get('seasons', Seasons::class)->name('seasons');
 });
 
 Route::middleware([
