@@ -99,7 +99,6 @@
                 {{-- Bestuursleden --}}
                 @if(auth()->user()->type_id >= 6)
                     <div class="block px-4 py-2 text-xs text-gray-400">Bestuursleden</div>
-                    <x-dropdown-link href="{{ route('admin.registrations') }}">Registrations</x-dropdown-link>
                     <x-dropdown-link href="#">Materiaal beheren (under development)</x-dropdown-link>
                 @endif
 
@@ -109,8 +108,9 @@
                     <div class="block px-4 py-2 text-xs text-gray-400">Voorzitter</div>
                     <x-dropdown-link href="{{ route('admin.users') }}">Leden beheren</x-dropdown-link>
                     <x-dropdown-link href="{{ route('admin.mails') }}">Mails beheren</x-dropdown-link>
-                    <x-dropdown-link href="{{ route('admin.approval') }}">Lidmaatschap beheren</x-dropdown-link>
-                    <x-dropdown-link href="{{ route('admin.seizoenen') }}">Seizoen beheren</x-dropdown-link>
+                    <x-dropdown-link href="{{ route('admin.seasons') }}">Seizoen beheren</x-dropdown-link>
+                    <x-dropdown-link href="{{ route('admin.approval') }}">Inschrijvingen keuren</x-dropdown-link>
+                    <x-dropdown-link href="{{ route('admin.registrations') }}">Inschrijvingen en klassementen beheren</x-dropdown-link>
                 @endif
 
 
