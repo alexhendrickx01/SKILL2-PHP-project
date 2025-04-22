@@ -53,6 +53,7 @@ Route::middleware(['auth', InterclubLeader::class, ActiveUser::class])->prefix('
 
 // Admin pagina's voor de bestuursleden
 Route::middleware(['auth', BoardMember::class, ActiveUser::class])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('approval', Approval::class)->name('approval');
     Route::get('groepsaankoop', GroupPurchase::class)->name('groepsaankoop');
 });
 
@@ -60,7 +61,7 @@ Route::middleware(['auth', BoardMember::class, ActiveUser::class])->prefix('admi
 Route::middleware(['auth', President::class, ActiveUser::class])->prefix('admin')->name('admin.')->group(function () {
     Route::get('users', Users::class)->name('users');
     Route::get('mails', Mail::class)->name('mails');
-    Route::get('approval', Approval::class)->name('approval');
+    Route::get('registrations', Registrations::class)->name('registrations');
     Route::get('seasons', Seasons::class)->name('seasons');
     Route::get('registrations', Registrations::class)->name('registrations');
 });

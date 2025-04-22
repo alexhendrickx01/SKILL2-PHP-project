@@ -246,7 +246,7 @@ class TrainingBooking extends Component
             ->orderBy('endTime')
             ->get();
 
-        $trainers = User::where('type_id', 3)->get();
+        $trainers = User::where('type_id', 4)->get();
 
         return view('livewire.admin.training-booking', compact('trainings', 'trainers'));
     }
