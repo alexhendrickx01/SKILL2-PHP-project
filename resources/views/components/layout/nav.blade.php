@@ -26,7 +26,7 @@
                 <x-nav-link href="{{ route('matches') }}">Wedstrijden</x-nav-link>
             </div>
         </div>
-        <x-nav-link href="#">Materiaal</x-nav-link>
+        <x-nav-link href="{{ route('groepsaankoop') }}">Materiaal</x-nav-link>
         <x-nav-link href=" {{ route('registration') }}" :active="request()->routeIs('registration')">Inschrijven</x-nav-link>
 
 
@@ -99,7 +99,7 @@
                 {{-- Bestuursleden --}}
                 @if(auth()->user()->type_id >= 6)
                     <div class="block px-4 py-2 text-xs text-gray-400">Bestuursleden</div>
-                    <x-dropdown-link href="#">Materiaal beheren (under development)</x-dropdown-link>
+                    <x-dropdown-link href="{{ route('admin.groepsaankoop') }}">Materiaal beheren (under development)</x-dropdown-link>
                 @endif
 
 
