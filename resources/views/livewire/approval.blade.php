@@ -7,7 +7,7 @@
         <div class="text-left p-6 bg-gray-100">
             <h1 class="text-3xl font-bold text-gray-800">Inschrijvingen Keuren</h1>
             <p class="text-gray-600 mt-2 mb-5">
-                Gebruik deze pagina om inschrijvingen en betalingen goed te keuren.
+                Gebruik deze pagina om inschrijvingen en betalingen goed te keuren voor het huidige seizoen.
             </p>
             <x-ttcw.form.button
                                 class="mt-8 bg-red-600 hover:bg-red-800 text-white px-6 py-3 rounded-md shadow-md text-lg"
