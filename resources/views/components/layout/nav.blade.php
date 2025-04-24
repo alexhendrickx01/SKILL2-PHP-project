@@ -2,32 +2,40 @@
     {{-- left navigation --}}
     <div class="flex items-center space-x-2 flex-1">
         {{-- Logo en tekst links --}}
-        <a href="{{  route('home')}}">
+        <a href="{{route('home')}}">
             <x-ttcw.logo class="w-4 h-4"/>
         </a>
-        <a class="hidden sm:block font-medium text-lg" href="{{  route('home')}}">
+        <a class="hidden sm:block font-medium text-lg" href="{{route('home')}}">
             TTC Westel
         </a>
     </div>
 
     {{-- Center navigation --}}
     <div class="flex space-x-4">
-        <x-nav-link href="{{  route('home')}}" :active="request()->routeIs('home')">Home</x-nav-link>
 
+        @auth
+            {{-- Kandidaat leden --}}
+            @if(auth()->user()->type_id >= 3)
+                <x-nav-link href="{{  route('home')}}">Home</x-nav-link>
 
-        <div x-data="{ open: false }" class="relative">
-            <x-nav-link :active="request()->routeIs('aanwezigheid') || request()->routeIs('trainings') || request()->routeIs('matches')" x-on:click="open = !open" x-on:click.away="open = false" class="relative cursor-pointer">
-                Aanwezigheid
-                <x-phosphor-caret-down class="size-4" x-show="!open"/>
-                <x-phosphor-caret-up class="size-4" x-show="open"/>
-            </x-nav-link>
-            <div x-show="open" x-cloak class="absolute mt-2 flex flex-col space-y-2 bg-white shadow-lg p-2 w-max min-w-full left-0">
-                <x-nav-link href="{{ route('trainings') }}">Trainingen</x-nav-link>
-                <x-nav-link href="{{ route('matches') }}">Wedstrijden</x-nav-link>
-            </div>
-        </div>
-        <x-nav-link href="{{ route('groepsaankoop') }}">Materiaal</x-nav-link>
-        <x-nav-link href=" {{ route('registration') }}" :active="request()->routeIs('registration')">Inschrijven</x-nav-link>
+                <div x-data="{ open: false }" class="relative">
+                    <x-nav-link :active="request()->routeIs('aanwezigheid') || request()->routeIs('trainings') || request()->routeIs('matches')" x-on:click="open = !open" x-on:click.away="open = false" class="relative cursor-pointer">
+                        Aanwezigheid
+                        <x-phosphor-caret-down class="size-4" x-show="!open"/>
+                        <x-phosphor-caret-up class="size-4" x-show="open"/>
+                    </x-nav-link>
+                    <div x-show="open" x-cloak class="absolute mt-2 flex flex-col space-y-2 bg-white shadow-lg p-2 w-max min-w-full left-0">
+                        <x-nav-link href="{{ route('trainings') }}">Trainingen</x-nav-link>
+                        <x-nav-link href="{{ route('matches') }}">Wedstrijden</x-nav-link>
+                    </div>
+                </div>
+                <x-nav-link href="{{ route('groepsaankoop') }}">Materiaal</x-nav-link>
+            @endif
+            @if(auth()->user()->type_id >= 2)
+            <x-nav-link href=" {{ route('registration') }}" :active="request()->routeIs('registration')">Inschrijven</x-nav-link>
+
+            @endif
+        @endauth
 
 
         {{-- Dit is niet nodig hier --}}
