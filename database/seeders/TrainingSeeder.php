@@ -14,21 +14,21 @@ class TrainingSeeder extends Seeder
     public function run(): void
     {
         DB::table('trainings')->insert([
-            ['training_day_id' => 1, 'training_type_id' => 1, 'user_id' => 3, 'startTime' => '08:00', 'endTime' => '10:00'],
-            ['training_day_id' => 2, 'training_type_id' => 2, 'user_id' => 3, 'startTime' => '09:00', 'endTime' => '11:00'],
-            ['training_day_id' => 3, 'training_type_id' => 1, 'user_id' => 3, 'startTime' => '10:00', 'endTime' => '12:00'],
-            ['training_day_id' => 4, 'training_type_id' => 2, 'user_id' => 5, 'startTime' => '11:00', 'endTime' => '13:00'],
-            ['training_day_id' => 5, 'training_type_id' => 1, 'user_id' => 3, 'startTime' => '12:00', 'endTime' => '14:00'],
-            ['training_day_id' => 6, 'training_type_id' => 2, 'user_id' => 3, 'startTime' => '13:00', 'endTime' => '15:00'],
-            ['training_day_id' => 7, 'training_type_id' => 1, 'user_id' => 5, 'startTime' => '14:00', 'endTime' => '16:00'],
-            ['training_day_id' => 8, 'training_type_id' => 2, 'user_id' => 3, 'startTime' => '15:00', 'endTime' => '17:00'],
-            ['training_day_id' => 9, 'training_type_id' => 1, 'user_id' => 3, 'startTime' => '16:00', 'endTime' => '18:00'],
-            ['training_day_id' => 10, 'training_type_id' => 2, 'user_id' => 3, 'startTime' => '17:00', 'endTime' => '19:00'],
-            ['training_day_id' => 11, 'training_type_id' => 1, 'user_id' => 3, 'startTime' => '18:00', 'endTime' => '20:00'],
-            ['training_day_id' => 12, 'training_type_id' => 2, 'user_id' => 5, 'startTime' => '19:00', 'endTime' => '21:00'],
-            ['training_day_id' => 13, 'training_type_id' => 1, 'user_id' => 3, 'startTime' => '20:00', 'endTime' => '22:00'],
-            ['training_day_id' => 14, 'training_type_id' => 2, 'user_id' => 3, 'startTime' => '21:00', 'endTime' => '23:00'],
-            ['training_day_id' => 15, 'training_type_id' => 1, 'user_id' => 5, 'startTime' => '22:00', 'endTime' => '00:00'],
+            ['training_day_id' => 1, 'training_type_id' => 1, 'user_id' => 3, 'startTime' => '18:30', 'endTime' => '20:00'],
+            ['training_day_id' => 2, 'training_type_id' => 2, 'user_id' => 3, 'startTime' => '18:30', 'endTime' => '20:00'],
+            ['training_day_id' => 3, 'training_type_id' => 1, 'user_id' => 3, 'startTime' => '18:30', 'endTime' => '20:00'],
+            ['training_day_id' => 4, 'training_type_id' => 2, 'user_id' => 5, 'startTime' => '18:30', 'endTime' => '20:00'],
+            ['training_day_id' => 5, 'training_type_id' => 1, 'user_id' => 3, 'startTime' => '18:30', 'endTime' => '20:00'],
+            ['training_day_id' => 6, 'training_type_id' => 2, 'user_id' => 3, 'startTime' => '18:30', 'endTime' => '20:00'],
+            ['training_day_id' => 7, 'training_type_id' => 1, 'user_id' => 5, 'startTime' => '18:30', 'endTime' => '20:00'],
+            ['training_day_id' => 8, 'training_type_id' => 2, 'user_id' => 3, 'startTime' => '18:30', 'endTime' => '20:00'],
+            ['training_day_id' => 9, 'training_type_id' => 1, 'user_id' => 3, 'startTime' => '18:30', 'endTime' => '20:00'],
+            ['training_day_id' => 10, 'training_type_id' => 2, 'user_id' => 3, 'startTime' => '18:30', 'endTime' => '20:00'],
+            ['training_day_id' => 11, 'training_type_id' => 1, 'user_id' => 3, 'startTime' => '18:30', 'endTime' => '20:00'],
+            ['training_day_id' => 12, 'training_type_id' => 2, 'user_id' => 5, 'startTime' => '18:30', 'endTime' => '20:00'],
+            ['training_day_id' => 13, 'training_type_id' => 1, 'user_id' => 3, 'startTime' => '18:30', 'endTime' => '20:00'],
+            ['training_day_id' => 14, 'training_type_id' => 2, 'user_id' => 3, 'startTime' => '18:30', 'endTime' => '20:00'],
+            ['training_day_id' => 15, 'training_type_id' => 1, 'user_id' => 5, 'startTime' => '18:30', 'endTime' => '20:00'],
         ]);
     }
 
