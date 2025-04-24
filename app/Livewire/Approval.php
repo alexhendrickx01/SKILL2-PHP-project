@@ -19,53 +19,87 @@ class Approval extends Component
     use WithPagination;
     public $registrations;
 
+    public $changes = [];
+    public $showModal = false;
+
+    public function submitChanges()
+    {
+        $season = Season::where('active', 1)->first();
+
+        foreach ($this->changes as $userId => $change) {
+            $registration = SeasonRegistration::where('user_id', $userId)->where('season_id', $season->id)->first();
+
+            if (isset($change['payment'])) {
+                $newPaid = $change['payment']['new'];
+
+                // Apply the payment change
+                DB::table('season_registrations')
+                    ->where('user_id', $userId)
+                    ->where('season_id', $season->id)
+                    ->update(['payment_date' => $newPaid ? now() : null]);
+            }
+
+            if (isset($change['approval'])) {
+                $newApproved = $change['approval']['new'];
+
+                // Apply the approval change
+                DB::table('season_registrations')
+                    ->where('user_id', $userId)
+                    ->where('season_id', $season->id)
+                    ->update(['approval_date' => $newApproved ? now() : null]);
+
+                if ($newApproved && $registration->user->type_id == 2) {
+                    $registration->user->type_id = 3;
+                    $registration->user->save();
+                }
+            }
+        }
+
+        // Clear the changes and close the modal
+        $this->changes = [];
+        $this->showModal = false;
+
+        // Show success toast
+        $this->swalToast("Wijzigingen succesvol ingediend", 'success');
+    }
+
     public function togglePayment($userId)
     {
-        $activeSeason2 = Season::where('active', 1)->first();
-        $activeSeasonId2 = $activeSeason2 ? $activeSeason2->id : null;
-
-        // Retrieve the registration
-        $registration = SeasonRegistration::where('user_id', $userId)
-            ->where('season_id', $activeSeasonId2)
-            ->first();
+        $season = Season::where('active', 1)->first();
+        $registration = SeasonRegistration::where('user_id', $userId)->where('season_id', $season->id)->first();
 
         if ($registration) {
-            // Assign the current date to payment_date
-            DB::table('season_registrations')
-                ->where('user_id', $userId)
-                ->where('season_id', $activeSeasonId2)
-                ->update(['payment_date' => now()]);
-            // Show success toast
-            $this->swalToast("De betaling is geverifieerd",
-                'info', [
-                    'icon' => 'success'
-                ]);
+            $wasPaid = !is_null($registration->payment_date);
+            $newPaid = !$wasPaid;
+
+            // Log the change in the $changes array
+            $this->changes[$userId]['payment'] = [
+                'name' => $registration->user->first_name,
+                'season' => $registration->season->year,
+                'amount' => $registration->price ?? '€?', // optional
+                'old' => $wasPaid,
+                'new' => $newPaid,
+            ];
         }
     }
 
     public function toggleApproval($userId)
     {
-        $activeSeason = Season::where('active', 1)->first();
-        $activeSeasonId = $activeSeason ? $activeSeason->id : null;
-
-        $registration = SeasonRegistration::where('user_id', $userId)
-            ->where('season_id', $activeSeasonId)
-            ->first();
+        $season = Season::where('active', 1)->first();
+        $registration = SeasonRegistration::where('user_id', $userId)->where('season_id', $season->id)->first();
 
         if ($registration) {
-            $user = User::find($userId);
+            $wasApproved = !is_null($registration->approval_date);
+            $newApproved = !$wasApproved;
 
-            if ($user && $user->type_id == 2) {
-                $user->type_id = 3;
-                $user->save();
-            }
-
-            DB::table('season_registrations')
-                ->where('user_id', $userId)
-                ->where('season_id', $activeSeasonId)
-                ->update(['approval_date' => now()]);
-
-            $this->swalToast("De registratie is goedgekeurd", 'info', ['icon' => 'success']);
+            // Log the change in the $changes array
+            $this->changes[$userId]['approval'] = [
+                'name' => $registration->user->first_name,
+                'season' => $registration->season->year,
+                'amount' => $registration->price ?? '€?', // optional
+                'old' => $wasApproved,
+                'new' => $newApproved,
+            ];
         }
     }
 

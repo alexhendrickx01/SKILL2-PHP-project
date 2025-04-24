@@ -1,4 +1,7 @@
 <div class="m-0 p-0 bg-gray-50 min-h-screen">
+    @php
+        $showModal = $showModal ?? false;
+    @endphp
     <!-- Header Section -->
     <div class="bg-white">
         <div class="text-left p-6 bg-gray-100">
@@ -6,9 +9,52 @@
             <p class="text-gray-600 mt-2 mb-5">
                 Gebruik deze pagina om inschrijvingen goed te keuren indien deze betaald is.
             </p>
-            <x-ttcw.form.button class="mt-8 bg-red-600 hover:bg-red-800 text-white px-6 py-3 rounded-md shadow-md text-lg">
+            <x-ttcw.form.button class="mt-8 bg-red-600 hover:bg-red-800 text-white px-6 py-3 rounded-md shadow-md text-lg"
+                                wire:click="$set('showModal', true)"
+                                :disabled="empty($changes)">
                 Veranderingen Toepassen
             </x-ttcw.form.button>
+            <!-- Modal -->
+            @if($showModal)
+                <div class="fixed inset-0 bg-gray-900 bg-opacity-50 flex items-center justify-center z-50">
+                    <div class="bg-white rounded-xl shadow-lg p-8 w-full max-w-3xl">
+                        <h2 class="text-2xl font-bold mb-4">Toegepaste veranderingen</h2>
+
+                        <div class="space-y-6">
+                            @foreach ($changes as $userId => $change)
+                                @if(isset($change['payment']))
+                                    <div class="border p-4 rounded bg-gray-100">
+                                        <p class="text-lg font-semibold">{{ $change['payment']['name'] }}</p>
+                                        <p class="text-sm text-gray-600">{{ $change['payment']['season'] }}</p>
+                                        <div class="flex items-center justify-between mt-2">
+                                            <span>Betaald:</span>
+                                            <x-ttcw.form.toggle-switch :checked="$change['payment']['new']" disabled />
+                                        </div>
+                                    </div>
+                                @endif
+
+                                @if(isset($change['approval']))
+                                    <div class="border p-4 rounded bg-gray-100">
+                                        <p class="text-lg font-semibold">{{ $change['approval']['name'] }}</p>
+                                        <p class="text-sm text-gray-600">{{ $change['approval']['season'] }}</p>
+                                        <div class="flex items-center justify-between mt-2">
+                                            <span>Goedgekeurd:</span>
+                                            <x-ttcw.form.toggle-switch :checked="$change['approval']['new']" disabled />
+                                        </div>
+                                    </div>
+                                @endif
+                            @endforeach
+                        </div>
+
+                        <div class="flex justify-end mt-6 space-x-4">
+                            <x-ttcw.form.button class="bg-red-600 hover:bg-red-800 text-white px-6 py-3 rounded-md"
+                                                wire:click="submitChanges">Wijzigingen indienen</x-ttcw.form.button>
+                            <x-ttcw.form.button class="bg-gray-300 hover:bg-gray-400 text-black px-6 py-3 rounded-md"
+                                                wire:click="$set('showModal', false)">Annuleren</x-ttcw.form.button>
+                        </div>
+                    </div>
+                </div>
+            @endif
         </div>
     </div>
 
