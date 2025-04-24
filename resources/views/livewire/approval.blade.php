@@ -110,16 +110,8 @@
                 @endif
             </div>
         @endforeach
-
-        <!-- Pagination -->
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mt-6">
-            <div class="text-sm text-gray-600 mb-2 sm:mb-0">
-                {{ $userRegistrations->firstItem() }}–{{ $userRegistrations->lastItem() }} van {{ $userRegistrations->total() }} resultaten
-            </div>
-
-            <div class="mt-2 sm:mt-0">
-                {{ $userRegistrations->links() }}
-            </div>
+        <div class="mt-8">
+            {{ $userRegistrations->links() }}
         </div>
     </div>
 </div>

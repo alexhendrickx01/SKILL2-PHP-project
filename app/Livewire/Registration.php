@@ -81,11 +81,12 @@ class Registration extends Component
     #[Layout("layouts.ttc-westel-layout")]
     public function render()
     {
-        $seasons = Season::with('seasonregistrations')->orderBy('year', 'desc')->get();
         $seasonTypes = SeasonType::all();
         $activeSeason = Season::where('active', 1)->first();
         $activeSeasonId = $activeSeason ? $activeSeason->id : null;
         $prices = Price::where('seasonId', $activeSeasonId)->get()->keyBy('season_type_id');
+
+        $seasons = Season::with('seasonregistrations')->orderBy('year', 'desc')->paginate($this->perPage);
 
         return view('livewire.registration', [
             'seasons' => $seasons,
@@ -93,6 +94,7 @@ class Registration extends Component
             'prices' => $prices,
         ]);
     }
+
 }
 
 

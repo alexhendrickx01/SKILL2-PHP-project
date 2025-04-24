@@ -1,16 +1,9 @@
 <div class="p-6 bg-gray-100 min-h-screen">
-    <h2 class="text-3xl font-bold mb-4">Filters</h2>
-
-    <div class="flex space-x-4 items-end mb-6">
-        <div>
-            <label class="block text-sm font-medium text-gray-700">From</label>
-            <input type="date" class="mt-1 p-2 border rounded w-48">
-        </div>
-        <div>
-            <label class="block text-sm font-medium text-gray-700">To</label>
-            <input type="date" class="mt-1 p-2 border rounded w-48">
-        </div>
-        <button class="p-2 bg-black text-white rounded">Search</button>
+    <div class="mb-6">
+        <h2 class="text-3xl font-bold text-gray-800 mb-2">Seizoensinschrijvingen</h2>
+        <p class="text-gray-600 text-sm max-w-2xl">
+            Bekijk hier alle voorbije en actieve seizoenen van TTC Westel. Voor actieve seizoenen kan je je meteen inschrijven.
+        </p>
     </div>
 
     <div class="space-y-4 mt-8">
@@ -111,5 +104,8 @@
         @empty
             <div class="p-4 bg-white rounded-lg shadow">No seasons found.</div>
         @endforelse
+            <div class="mt-8">
+                {{ $seasons->links() }}
+            </div>
     </div>
 </div>
