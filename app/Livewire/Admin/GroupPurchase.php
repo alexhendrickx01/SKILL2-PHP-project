@@ -19,9 +19,22 @@ class GroupPurchase extends Component
     public $sortOrder = 'asc';
     public $showModal2 = false;
     public  $groupPurchaseId;
+    public GroupPurchaseForm $groupPurchaseForm;
 
-    #[Validate('required|numeric|min:0', as: 'price')]
-    public float $price;
+
+
+    public function setPrice( $groupPurchaseId, $materialId)
+    {
+        $this->groupPurchaseForm->savePrice(  $groupPurchaseId,$materialId);
+
+        $this->swalToast('De prijs is opgeslagen.', 'success', [
+            'icon' => 'success'
+        ]);
+
+        $this->groupPurchaseForm->reset();
+    }
+
+
 
     public function openInfo($groupPurchaseId)
     {
@@ -53,22 +66,7 @@ class GroupPurchase extends Component
         }
     }
 
-    public function  savePrice( $groupPurchaseId, $materialId)
-    {
-        $this->validateOnly('price');
-        $this->price = trim($this->price);
-        DB::table('person_group_purchases')
-            ->where('user_id', auth()->user()->id)
-            ->where('group_purchase_id', $groupPurchaseId)
-            ->where('material_id', $materialId)
-            ->update(['price' => $this->price]);
 
-        $this->swalToast('De prijs is opgeslagen.', 'success', [
-            'icon' => 'success'
-        ]);
-
-        $this->resetValues();
-    }
 
     public function resetValues()
     {
@@ -85,25 +83,6 @@ class GroupPurchase extends Component
         }
 
         $this->sortColumn = $column;
-    }
-
-    public function getGroupedPurchasesProperty()
-    {
-        return PersonGroupPurchase::query()
-            ->with(['user', 'material', 'groupPurchase'])
-            ->get()
-            ->groupBy('groupPurchase.id')
-            ->map(function ($group) {
-                $first = $group->first();
-                if ($first->price !== null) {
-                    return [
-                        'firstPurchase' => $first,
-                        'purchases' => $group->filter(fn($p) => $p->price !== null),
-                    ];
-                }
-                return null;
-            })
-            ->filter();
     }
 
     #[Layout('layouts.ttc-westel-layout', ['title' => 'Materiaal aankopen'])]
@@ -131,10 +110,26 @@ class GroupPurchase extends Component
                 })
                 ->map(fn($group) => $group->first());
 
+        $groupedPurchases = PersonGroupPurchase::query()
+            ->with(['user', 'material', 'groupPurchase'])
+            ->get()
+            ->groupBy('groupPurchase.id')
+            ->map(function ($group) {
+                $first = $group->first();
+                if ($first->price !== null) {
+                    return [
+                        'firstPurchase' => $first,
+                        'purchases' => $group->filter(fn($p) => $p->price !== null),
+                    ];
+                }
+                return null;
+            })
+            ->filter();
+
 
         $total = PersonGroupPurchase::query()->TotalPriceForGroup($this->groupPurchaseId);
 
 
-        return view('livewire.admin.group-purchase', compact('groupPurchases', 'total', 'validPurchases'));
+        return view('livewire.admin.group-purchase', compact('groupPurchases', 'total', 'validPurchases', 'groupedPurchases'));
     }
 }

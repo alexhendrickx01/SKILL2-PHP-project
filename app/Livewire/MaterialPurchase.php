@@ -62,22 +62,6 @@ class MaterialPurchase extends Component
         $this->groupPurchaseForm->reset();
     }
 
-    public function getGroupedPurchasesProperty()
-    {
-        return PersonGroupPurchase::query()
-            ->with(['user', 'material', 'groupPurchase'])
-            ->whereNotNull('price')
-            ->get()
-            ->groupBy('groupPurchase.id')
-            ->map(function ($group) {
-                return [
-                    'firstPurchase' => $group->first(),
-                    'purchases' => $group,
-                ];
-            });
-    }
-
-
     public function resort($column)
     {
         if ($this->sortColumn === $column) {
@@ -110,10 +94,26 @@ class MaterialPurchase extends Component
         $validPurchases = PersonGroupPurchase::query()
             ->with(['user', 'material', 'groupPurchase'])
             ->get()
-            ->filter(function ($purchase) {
-                return Carbon::today()->lt(Carbon::parse($purchase->groupPurchase->deadline));
-            });
+            ->filter(fn ($purchase) => Carbon::today()->lt(Carbon::parse($purchase->groupPurchase->deadline)))
+            ->groupBy('group_purchase_id')
+            ->map(fn ($group) => $group->first());
 
-        return view('livewire.material-purchase', compact('groupPurchases', 'validPurchases'));
+        $groupedPurchases = PersonGroupPurchase::query()
+            ->with(['user', 'material', 'groupPurchase'])
+            ->get()
+            ->groupBy('groupPurchase.id')
+            ->map(function ($group) {
+                $first = $group->first();
+                if ($first->price !== null) {
+                    return [
+                        'firstPurchase' => $first,
+                        'purchases' => $group->filter(fn($p) => $p->price !== null),
+                    ];
+                }
+                return null;
+            })
+            ->filter();
+
+        return view('livewire.material-purchase', compact('groupPurchases', 'validPurchases', 'groupedPurchases'));
     }
 }

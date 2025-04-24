@@ -1,9 +1,9 @@
 <div>
-    <div class="flex w-full flex-col gap-4 bg-gray-400 rounded-2xl p-3 overflow-hidden max-h-[500px] overflow-y-auto">
-        <div class="overflow-hidden rounded-radius max-h-[500px] overflow-y-auto">
+    <div class="flex w-full flex-col gap-4 bg-gray-400 rounded-2xl p-3 max-h-[500px] overflow-y-auto">
+        <div class="">
             @foreach($trainings as $training)
-                <div x-data="{ isExpanded: false }" class="mb-4 bg-white shadow-sm rounded-lg" :class="isExpanded ? 'pb-1' : ''">
-                    <div class="flex w-full items-center justify-between gap-2 p-4 text-left underline-offset-2" x-on:click="isExpanded = !isExpanded" :class="isExpanded ? 'bg-gray-200' : ''">
+                <div x-data="{ isExpanded: false }" class="mb-4 mr-2 bg-white shadow-sm rounded-2xl">
+                    <div class="flex w-full items-center justify-between gap-2 p-4 text-left underline-offset-2 rounded-t-2xl" x-on:click="isExpanded = !isExpanded" :class="isExpanded ? 'bg-gray-200' : ''">
                         <x-phosphor-caret-down class="size-6" x-show="!isExpanded"/>
                         <x-phosphor-caret-up class="size-6" x-show="isExpanded"/>
                         @if($training->user_id)
@@ -12,9 +12,9 @@
                             <span class="flex-1 pl-5">{{ $training->trainingDay->date }} | {{ $training->startTime }} - {{ $training->endTime }} ({{ $training->trainingType->name }})</span>
                         @endif
                     </div>
-                    <div x-cloak x-show="isExpanded" id="trainingInfo" x-collapse :class="isExpanded ? 'bg-gray-200' : ''">
-                        <div class="flex items-center mb-3">
-                            <p class="mr-2 pe-3 pl-1">Aanwezig</p>
+                    <div x-cloak x-show="isExpanded" id="trainingInfo" x-collapse :class="isExpanded ? 'bg-gray-200 pb-1 rounded-b-2xl ' : ''">
+                        <div class="flex items-center mb-3 rounded-2xl">
+                            <p class="mr-2 pe-3 pl-4 ">Aanwezig</p>
                             <x-ttcw.form.toggle-switch
                                     color="custom"
                                     :checked="$attendances->contains(function($attendance) use ($training) {
@@ -26,7 +26,7 @@
                         </div>
                         @foreach($attendances as $attendance)
                             @if($this->isAttendanceMatch($training, $attendance))
-                                <div x-data="{ open: false }" class="mb-4 shadow-sm rounded-lg">
+                                <div x-data="{ open: false }" class="mb-4 shadow-sm rounded-2xl">
                                     <div class="flex items-center justify-between gap-2 bg-white pl-4 pr-4 text-left border border-b-gray-400 py-5 mx-3" x-on:click="open = ! open" :class="open ? 'bg-gray-200' : ''">
                                         <x-phosphor-caret-down class="size-6" x-show="!open"/>
                                         <x-phosphor-caret-up class="size-6" x-show="open"/>
