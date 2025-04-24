@@ -7,13 +7,15 @@
         <div class="text-left p-6 bg-gray-100">
             <h1 class="text-3xl font-bold text-gray-800">Inschrijvingen Keuren</h1>
             <p class="text-gray-600 mt-2 mb-5">
-                Gebruik deze pagina om inschrijvingen goed te keuren indien deze betaald is.
+                Gebruik deze pagina om inschrijvingen en betalingen goed te keuren.
             </p>
-            <x-ttcw.form.button class="mt-8 bg-red-600 hover:bg-red-800 text-white px-6 py-3 rounded-md shadow-md text-lg"
+            <x-ttcw.form.button
+                                class="mt-8 bg-red-600 hover:bg-red-800 text-white px-6 py-3 rounded-md shadow-md text-lg"
                                 wire:click="$set('showModal', true)"
                                 :disabled="empty($changes)">
                 Veranderingen Toepassen
             </x-ttcw.form.button>
+
             <!-- Modal -->
             @if($showModal)
                 <div class="fixed inset-0 bg-gray-900 bg-opacity-50 flex items-center justify-center z-50">
@@ -73,7 +75,7 @@
                 @if ($registrationsForType->isEmpty())
                     <div class="flex items-center space-x-3 bg-gray-100 border border-gray-300 rounded-lg p-4 text-gray-700 shadow-sm">
                         <x-heroicon-o-information-circle class="w-6 h-6 text-blue-500" />
-                        <span class="text-base">Er zijn geen gebruikers in dit type seizoen.</span>
+                        <span class="text-base">Er zijn geen leden voor dit seizoens type.</span>
                     </div>
                 @else
                     <!-- Iterate over user registrations -->
