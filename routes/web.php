@@ -63,7 +63,6 @@ Route::middleware(['auth', President::class, ActiveUser::class])->prefix('admin'
     Route::get('mails', Mail::class)->name('mails');
     Route::get('registrations', Registrations::class)->name('registrations');
     Route::get('seasons', Seasons::class)->name('seasons');
-    Route::get('registrations', Registrations::class)->name('registrations');
 });
 
 Route::middleware([
