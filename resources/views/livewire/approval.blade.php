@@ -1,18 +1,65 @@
 <div class="m-0 p-0 bg-gray-50 min-h-screen">
+    @php
+        $showModal = $showModal ?? false;
+    @endphp
     <!-- Header Section -->
     <div class="bg-white">
         <div class="text-left p-6 bg-gray-100">
             <h1 class="text-3xl font-bold text-gray-800">Inschrijvingen Keuren</h1>
             <p class="text-gray-600 mt-2 mb-5">
-                Gebruik deze pagina om inschrijvingen goed te keuren indien deze betaald is.
+                Gebruik deze pagina om inschrijvingen en betalingen goed te keuren voor het huidige seizoen.
             </p>
-            <x-ttcw.form.button class="mt-8 bg-red-600 hover:bg-red-800 text-white px-6 py-3 rounded-md shadow-md text-lg">
+            <x-ttcw.form.button
+                                class="mt-8 bg-red-600 hover:bg-red-800 text-white px-6 py-3 rounded-md shadow-md text-lg"
+                                wire:click="$set('showModal', true)"
+                                :disabled="empty($changes)">
                 Veranderingen Toepassen
             </x-ttcw.form.button>
+
+            <!-- Modal -->
+            @if($showModal)
+                <div class="fixed inset-0 bg-gray-900 bg-opacity-50 flex items-center justify-center z-50">
+                    <div class="bg-white rounded-xl shadow-lg p-8 w-full max-w-3xl">
+                        <h2 class="text-2xl font-bold mb-4">Toegepaste veranderingen</h2>
+
+                        <div class="space-y-6">
+                            @foreach ($changes as $userId => $change)
+                                @if(isset($change['payment']))
+                                    <div class="border p-4 rounded bg-gray-100">
+                                        <p class="text-lg font-semibold">{{ $change['payment']['name'] }}</p>
+                                        <p class="text-sm text-gray-600">{{ $change['payment']['season'] }}</p>
+                                        <div class="flex items-center justify-between mt-2">
+                                            <span>Betaald:</span>
+                                            <x-ttcw.form.toggle-switch :checked="$change['payment']['new']" disabled />
+                                        </div>
+                                    </div>
+                                @endif
+
+                                @if(isset($change['approval']))
+                                    <div class="border p-4 rounded bg-gray-100">
+                                        <p class="text-lg font-semibold">{{ $change['approval']['name'] }}</p>
+                                        <p class="text-sm text-gray-600">{{ $change['approval']['season'] }}</p>
+                                        <div class="flex items-center justify-between mt-2">
+                                            <span>Goedgekeurd:</span>
+                                            <x-ttcw.form.toggle-switch :checked="$change['approval']['new']" disabled />
+                                        </div>
+                                    </div>
+                                @endif
+                            @endforeach
+                        </div>
+
+                        <div class="flex justify-end mt-6 space-x-4">
+                            <x-ttcw.form.button class="bg-red-600 hover:bg-red-800 text-white px-6 py-3 rounded-md"
+                                                wire:click="submitChanges">Wijzigingen indienen</x-ttcw.form.button>
+                            <x-ttcw.form.button class="bg-gray-300 hover:bg-gray-400 text-black px-6 py-3 rounded-md"
+                                                wire:click="$set('showModal', false)">Annuleren</x-ttcw.form.button>
+                        </div>
+                    </div>
+                </div>
+            @endif
         </div>
     </div>
 
-    <!-- Main Content Section -->
     <div class="container mx-auto p-8 space-y-6">
         <h2 class="text-2xl font-bold text-center mb-8">Inschrijvingen</h2>
 
@@ -21,42 +68,51 @@
             <div class="mb-8">
                 <h3 class="text-xl font-semibold text-gray-700 mb-4">{{ $seasonType->name ?? 'Unknown Season Type' }}</h3>
 
-                <!-- Iterate over user registrations -->
-                @foreach ($userRegistrations->where('season_type_id', $seasonType->id) as $registration)
-                    <div class="bg-white shadow-lg rounded-lg p-6 border border-gray-200 mb-6 flex items-center space-x-6 hover:shadow-xl transition-all">
-                        <!-- User Info -->
-                        <div class="flex items-center space-x-6">
-                            <!-- User Icon -->
-                            <div class="bg-gray-200 p-3 rounded-full">
-                                <x-heroicon-s-user class="h-12 w-12 text-gray-600" />
-                            </div>
-                            <!-- User Name & Season Year -->
-                            <div>
-                                <p class="font-semibold text-lg text-gray-800">{{ $registration->user->first_name }}</p>
-                                <p class="text-gray-500 text-sm">{{ $registration->season->year }}</p>
-                            </div>
-                        </div>
-
-                        <!-- Payment and Approval Toggles -->
-                        <div class="flex items-center space-x-6 ml-auto">
-                            <div class="flex items-center space-x-2">
-                                <p class="text-gray-600">Betaald:</p>
-                                <x-ttcw.form.toggle-switch color="custom" :checked="!is_null($registration->payment_date)"
-                                                           wire:model="togglePayment({{ $registration->user_id }})" />
-                            </div>
-                            <div class="flex items-center space-x-2">
-                                <p class="text-gray-600">Goedgekeurd:</p>
-                                <x-ttcw.form.toggle-switch color="custom" :checked="!is_null($registration->approval_date)"
-                                                           wire:click="toggleApproval({{ $registration->user_id }})" />
-                            </div>
-                        </div>
+                <!-- Check if there are user registrations for this season type -->
+                @php
+                    $registrationsForType = $userRegistrations->where('season_type_id', $seasonType->id);
+                @endphp
+                @if ($registrationsForType->isEmpty())
+                    <div class="flex items-center space-x-3 bg-gray-100 border border-gray-300 rounded-lg p-4 text-gray-700 shadow-sm">
+                        <x-heroicon-o-information-circle class="w-6 h-6 text-blue-500" />
+                        <span class="text-base">Er zijn geen leden voor dit seizoens type.</span>
                     </div>
-                @endforeach
+                @else
+                    <!-- Iterate over user registrations -->
+                    @foreach ($registrationsForType as $registration)
+                        <div class="bg-white shadow-lg rounded-lg p-6 border border-gray-200 mb-6 flex items-center justify-between hover:shadow-xl transition-all">
+                            <!-- User Info -->
+                            <div class="flex items-center space-x-6">
+                                <div class="bg-gray-200 p-3 rounded-full">
+                                    <x-heroicon-s-user class="h-12 w-12 text-gray-600" />
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-lg text-gray-800">{{ $registration->user->first_name }}</p>
+                                    <p class="text-gray-500 text-sm">{{ $registration->season->year }}</p>
+                                </div>
+                            </div>
+
+                            <!-- Center the price and align buttons to the right -->
+                            <div class="flex items-center space-x-6 ml-auto">
+                                <p class="text-gray-600 text-center">Prijs: €{{ $prices[$registration->season_type_id]->price ?? '€?' }}</p>
+
+                                <div class="flex items-center space-x-2">
+                                    <p class="text-gray-600">Betaald:</p>
+                                    <x-ttcw.form.toggle-switch color="custom" :checked="!is_null($registration->payment_date)"
+                                                               wire:model="togglePayment({{ $registration->user_id }})" />
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <p class="text-gray-600">Goedgekeurd:</p>
+                                    <x-ttcw.form.toggle-switch color="custom" :checked="!is_null($registration->approval_date)"
+                                                               wire:click="toggleApproval({{ $registration->user_id }})" />
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                @endif
             </div>
         @endforeach
-
-        <!-- Pagination -->
-        <div class="flex justify-center">
+        <div class="mt-8">
             {{ $userRegistrations->links() }}
         </div>
     </div>

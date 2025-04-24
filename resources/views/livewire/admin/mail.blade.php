@@ -1,7 +1,7 @@
 <div class="flex justify-center mt-8">
     <div class="w-3/4 p-6 bg-white shadow-xl rounded-xl">
         <div class="flex justify-between items-center mb-6">
-            <h1 class="text-3xl font-semibold text-gray-800">Mails Beheren</h1>
+            <h1 class="text-3xl font-bold text-gray-800">Mails Beheren</h1>
             <x-ttcw.form.button color="success" wire:click="newMail">Nieuwe Mail</x-ttcw.form.button>
         </div>
 
@@ -22,8 +22,8 @@
                             <td class="p-3">{{ $mail->subject }}</td>
                             <td class="p-3 text-center">
                                 <div class="flex justify-center gap-4">
-                                    <x-phosphor-pencil-line-duotone class="w-5 h-5 text-blue-500 hover:text-blue-700 cursor-pointer" wire:click="edit({{ $mail->id }})" />
-                                    <x-phosphor-trash-duotone class="w-5 h-5 text-red-500 hover:text-red-700 cursor-pointer" wire:click="delete({{ $mail->id }})" />
+                                    <x-phosphor-pencil-line-duotone class="w-5 h-5 cursor-pointer" wire:click="edit({{ $mail->id }})" />
+                                    <x-phosphor-trash-duotone class="w-5 h-5 cursor-pointer" wire:click="delete({{ $mail->id }})" />
                                 </div>
                             </td>
                         </tr>
