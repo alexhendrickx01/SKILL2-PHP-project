@@ -13,8 +13,7 @@ use Livewire\Component;
 
 class GamesAttendance extends Component
 {
-    #[Validate('required | max:200')]
-    public string $remark;
+    public $remark = [];
 
     public function toggleAttendance($teamId, $userId, $playweekId)
     {
@@ -42,16 +41,18 @@ class GamesAttendance extends Component
 
     public function saveRemark($teamId, $playweekId)
     {
-
-        $this->validate();
+        $key = "{$teamId}_{$playweekId}";
+        $this->validate([
+            "remark.$key" => 'nullable|string|max:500',
+        ]);
 
         DB::table('game_attendances')
             ->where('team_id', $teamId)
             ->where('play_week_id', $playweekId)
             ->where('user_id', auth()->id())
-            ->update(['remark' => $this->remark]);
+            ->update(['remark' => trim($this->remark[$key])]);
 
-        $this->resetValues();
+        unset($this->remark[$key]);
     }
 
     public function getUserRemark($playweekTeam, $attendance)

@@ -43,12 +43,12 @@
                                         @endif
                                         @if(auth()->id() === $attendance->user_id)
                                             <p class="font-bold pb-2">Jouw opmerking:</p>
-                                            <textarea
-                                                class="w-full p-2 border rounded-lg"
-                                                wire:model="comment"
-                                                wire:keydown.enter="saveComment({{ $attendance->training_day_id }}, {{ $attendance->training_type_id }})"
-                                                x-init="$el.focus()">
-                                            </textarea>
+                                                <textarea
+                                                    class="w-full p-2 border rounded-lg"
+                                                    wire:model="comment.{{ $attendance->training_day_id }}_{{ $attendance->training_type_id }}"
+                                                    wire:keydown.enter="saveComment({{ $attendance->training_day_id }}, {{ $attendance->training_type_id }})"
+                                                    x-init="$el.focus()">
+                                                </textarea>
                                                 <span class="ml-2">{{ $attendance->comment }}</span>
                                             @endif
                                     </div>
