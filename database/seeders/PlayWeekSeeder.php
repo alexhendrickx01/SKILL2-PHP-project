@@ -17,7 +17,7 @@ class PlayWeekSeeder extends Seeder
             [
                 'id' => 1,
                 'name' => 'Speelweek 1',
-                'start_date' => '2024-01-06',
+                'start_date' => '2025-01-06',
                 'end_date' => '2025-01-12',
             ],
             [
