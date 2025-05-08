@@ -2,15 +2,7 @@
 <div>
     <div class="flex flex-col gap-4 items-left px-16">
         <h1 class="font-bold text-3xl">Speeldag {{ $play_week_id }}
-
-            @if($has_matches_saturday && $has_matches_sunday)
-                ({{ \Carbon\Carbon::parse($date)->format('d/m') }}-{{ \Carbon\Carbon::parse($date)->addDay()->format('d/m') }})
-            @elseif($has_matches_saturday)
-                )
-            @elseif($has_matches_sunday)
-                {{ \Carbon\Carbon::parse($date)->addDay()->format('d/m') }}
-                )
-            @endif
+            ({{ $this->getFormattedDateRange() }})
 
 
         </h1>

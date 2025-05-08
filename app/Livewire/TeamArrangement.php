@@ -34,8 +34,6 @@ class TeamArrangement extends Component
     public TeamArrangementForm $TeamArrangementForm;
     public $isViewingSavedSelection = false; // Flag to check if saved selections are being viewed
 
-    public $has_matches_saturday = false;
-    public $has_matches_sunday = false;
 
 
     /**
@@ -54,24 +52,34 @@ class TeamArrangement extends Component
           $this->season_id = Season::getActiveSeasonId()
           ?? throw new \Exception("No active season found.");
 
-            // Check for weekend matches
-            $this->checkWeekendMatches();
         }
 
 
-    public function checkWeekendMatches(): void
+    /**
+     * date format to show correct dates
+     * works 8-5-2025 10:41
+     */
+    public function getFormattedDateRange(): string
     {
-        $saturday = Carbon::parse($this->date)->startOfDay();
-        $sunday = $saturday->copy()->addDay();
+        $date = Carbon::parse($this->date);
 
-        $this->has_matches_saturday = GameAttendance::where('play_week_id', $this->play_week_id)
-            ->whereDate('created_at', $saturday)
-            ->exists();
+        if ($date->isSaturday()) {
+            // If the date is Sunday, show Saturday - Sunday
+            $currentDay = $date->format('d/m');
+            $previousDay = $date->subDay()->format('d/m');
+            return "{$previousDay} - {$currentDay}";
+        }
 
-        $this->has_matches_sunday = GameAttendance::where('play_week_id', $this->play_week_id)
-            ->whereDate('created_at', $sunday)
-            ->exists();
+        if ($date->isFriday()) {
+            // If the date is Saturday, show Saturday - Sunday
+            $currentDay = $date->format('d/m');
+            $nextDay = $date->addDay()->format('d/m');
+            return "{$currentDay} - {$nextDay}";
+        }
+        // Default case (if needed)
+        return $date->format('d/m');
     }
+
 
     /**
      * global function to get the players
@@ -288,52 +296,6 @@ class TeamArrangement extends Component
      *  For Users CRUD, updating the player_index
      *  works 10-4-2025
      */
-    /*
-    public function updatePlayerIndex($userId, $newRanking): void
-    {
-        // Fetch all players sorted by ranking and player_index
-        $players = User::whereHas('ranking')
-            ->with('ranking')
-            ->orderBy('ranking.name', 'asc')
-            ->orderBy('ranking.player_index', 'asc')
-            ->get();
-
-        // Group players by ranking
-        $groupedPlayers = $players->groupBy('ranking.name');
-
-        // Calculate the new player_index for the new ranking
-        $newRankingPlayers = $groupedPlayers[$newRanking] ?? collect();
-        $newPlayerIndex = $newRankingPlayers->max('ranking.player_index') + 1;
-
-        // Ensure the new player_index respects the hierarchy
-        foreach ($groupedPlayers as $rank => $rankPlayers) {
-            if ($rank > $newRanking) {
-                $newPlayerIndex = max($newPlayerIndex, $rankPlayers->min('ranking.player_index') + 1);
-            }
-        }
-
-        // Update the player's ranking and player_index
-        $user = User::findOrFail($userId);
-        $user->ranking->update([
-            'name' => $newRanking,
-            'player_index' => $newPlayerIndex,
-        ]);
-
-        // Recalculate player_index for the old ranking group
-        $this->recalculatePlayerIndexes($groupedPlayers);
-    }
-
-    protected function recalculatePlayerIndexes($groupedPlayers): void
-    {
-        foreach ($groupedPlayers as $rank => $rankPlayers) {
-            $rankPlayers = $rankPlayers->sortBy('ranking.player_index')->values();
-            foreach ($rankPlayers as $index => $player) {
-                $player->ranking->update(['player_index' => $index]);
-            }
-        }
-    }
-*/
-
 
     /**
      * Mannual team arrangements
@@ -373,8 +335,6 @@ class TeamArrangement extends Component
             [
                 'date' => $this->date,
                 'teams' => $teams,
-                'has_matches_saturday' => $this->has_matches_saturday,
-                'has_matches_sunday' => $this->has_matches_sunday,
             ]);
     }
 }
