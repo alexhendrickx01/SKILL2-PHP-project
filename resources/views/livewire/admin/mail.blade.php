@@ -8,7 +8,7 @@
         <div class="overflow-y-auto
                     [&::-webkit-scrollbar]:w-2
                     [&::-webkit-scrollbar-track]:bg-gray-200
-                    [&::-webkit-scrollbar-thumb]:bg-gray-400"">
+                    [&::-webkit-scrollbar-thumb]:bg-gray-400">
             <table class="min-w-full text-sm text-left text-black border">
                 <thead class="bg-gray-100 text-gray-700 uppercase">
                 <tr class="bg-gray-200 rounded-2xl">
