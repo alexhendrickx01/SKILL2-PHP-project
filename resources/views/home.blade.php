@@ -14,7 +14,7 @@
                     <p class="mt-2 text-sm text-gray-600 max-w-md">
                         Welkom bij Tafeltennisclub Westel! Of je nu een beginner bent of een ervaren speler, bij ons kan je vaardigheden ontwikkelen en genieten van een gezellige sfeer.
                     </p>
-                    <button class="mt-6 bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600">Account aanmaken</button>
+                    <x-ttcw.form.button class="mt-4" color="primary_filled" href="{{ route('register') }}">Account aanmaken</x-ttcw.form.button>
                 </div>
                 <img src="/assets/images/tafeltennis1.png" alt="Tafeltennis" class="w-1/3 object-cover rounded-xl">
             </div>
