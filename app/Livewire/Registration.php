@@ -72,7 +72,7 @@ class Registration extends Component
         // send email
         $template = new RegisterMail([
             'fromName' => 'TTC Westel',
-            'fromEmail' => 'ttcwestel@gmail.com',
+            'fromEmail' => 'ttcwestel@example.com',
             'subject' => 'Registratie nieuw seizoen - TTC Westel',
             'name' => $user->name,
             'email' => $user->email,
