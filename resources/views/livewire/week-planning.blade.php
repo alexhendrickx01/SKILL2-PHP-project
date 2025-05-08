@@ -19,7 +19,7 @@
 
     <div class="grid grid-cols-2 md:grid-cols-7 gap-3">
         @foreach($currentWeek as $dag)
-            <div class="p-3 border rounded-lg {{ $dag['training'] !== 'Geen Training' ? 'border-primary bg-primary-light' : 'border-gray-200' }} transition-all hover:shadow-md">
+            <div class="p-3 border rounded-lg {{ $dag['training'] !== 'Geen Training' ? 'border-secondary bg-secondary-light' : 'border-gray-200' }} transition-all hover:shadow-md">
                 <div class="flex flex-col h-full">
                     <div class="text-center">
                         <p class="font-bold text-lg">{{ $dag['datum'] }}</p>
@@ -28,7 +28,7 @@
 
                     <div class="mt-auto text-center pt-2">
                         @if($dag['training'] !== 'Geen Training')
-                            <p class="text-primary font-semibold">{{ $dag['training'] }}</p>
+                            <p class="text-secondary font-semibold">{{ $dag['training'] }}</p>
                             @if($dag['tijd'])
                                 <p class="text-sm text-gray-600">{{ $dag['tijd'] }} uur</p>
                             @endif

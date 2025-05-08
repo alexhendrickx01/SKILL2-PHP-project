@@ -21,6 +21,7 @@ export default {
                 "primary-light": '#fcdad9',
                 "primary-hover": '#b8271a',
                 secondary: '#7BBCC4',
+                "secondary-light": '#f0fdff',
                 black1: '#141414',
                 black2: '#313131',
                 whiteTexture: '#F2F2F2',
