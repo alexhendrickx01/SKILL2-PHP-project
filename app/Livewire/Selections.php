@@ -89,7 +89,7 @@ class Selections extends Component
         $nextMonthDays = $totalCells - $daysInMonth - $firstDayIndex;
 
         return view('livewire.selections', [
-            'monthName' => $date->format('F Y'),
+            'monthName' => $date->locale('nl')->translatedFormat('F Y'),
             'prevMonthDays' => $prevMonthDays,
             'daysInMonth' => $daysInMonth,
             'nextMonthDays' => $nextMonthDays,

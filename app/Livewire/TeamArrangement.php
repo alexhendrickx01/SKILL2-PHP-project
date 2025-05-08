@@ -8,6 +8,7 @@ use App\Models\PlayWeek;
 use App\Models\Season;
 use App\Models\Team;
 use App\Traits\SweetAlertTrait;
+use Carbon\Carbon;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 
@@ -34,6 +35,7 @@ class TeamArrangement extends Component
     public $isViewingSavedSelection = false; // Flag to check if saved selections are being viewed
 
 
+
     /**
      * Initialize the component
      * Needed to get the date, play_week_id and season_id
@@ -41,13 +43,43 @@ class TeamArrangement extends Component
      */
     public function mount($date): void
         {
+            $this->date = $date;
+
           // Get the play_week_id for the given date
           $this->play_week_id = PlayWeek::getPlayWeekIdByDate($date)
           ?? throw new \Exception("No play week found for the given date: $date");
           // Get the active season ID
           $this->season_id = Season::getActiveSeasonId()
           ?? throw new \Exception("No active season found.");
+
         }
+
+
+    /**
+     * date format to show correct dates
+     * works 8-5-2025 10:41
+     */
+    public function getFormattedDateRange(): string
+    {
+        $date = Carbon::parse($this->date);
+
+        if ($date->isSaturday()) {
+            // If the date is Sunday, show Saturday - Sunday
+            $currentDay = $date->format('d/m');
+            $previousDay = $date->subDay()->format('d/m');
+            return "{$previousDay} - {$currentDay}";
+        }
+
+        if ($date->isFriday()) {
+            // If the date is Saturday, show Saturday - Sunday
+            $currentDay = $date->format('d/m');
+            $nextDay = $date->addDay()->format('d/m');
+            return "{$currentDay} - {$nextDay}";
+        }
+        // Default case (if needed)
+        return $date->format('d/m');
+    }
+
 
     /**
      * global function to get the players
@@ -264,52 +296,6 @@ class TeamArrangement extends Component
      *  For Users CRUD, updating the player_index
      *  works 10-4-2025
      */
-    /*
-    public function updatePlayerIndex($userId, $newRanking): void
-    {
-        // Fetch all players sorted by ranking and player_index
-        $players = User::whereHas('ranking')
-            ->with('ranking')
-            ->orderBy('ranking.name', 'asc')
-            ->orderBy('ranking.player_index', 'asc')
-            ->get();
-
-        // Group players by ranking
-        $groupedPlayers = $players->groupBy('ranking.name');
-
-        // Calculate the new player_index for the new ranking
-        $newRankingPlayers = $groupedPlayers[$newRanking] ?? collect();
-        $newPlayerIndex = $newRankingPlayers->max('ranking.player_index') + 1;
-
-        // Ensure the new player_index respects the hierarchy
-        foreach ($groupedPlayers as $rank => $rankPlayers) {
-            if ($rank > $newRanking) {
-                $newPlayerIndex = max($newPlayerIndex, $rankPlayers->min('ranking.player_index') + 1);
-            }
-        }
-
-        // Update the player's ranking and player_index
-        $user = User::findOrFail($userId);
-        $user->ranking->update([
-            'name' => $newRanking,
-            'player_index' => $newPlayerIndex,
-        ]);
-
-        // Recalculate player_index for the old ranking group
-        $this->recalculatePlayerIndexes($groupedPlayers);
-    }
-
-    protected function recalculatePlayerIndexes($groupedPlayers): void
-    {
-        foreach ($groupedPlayers as $rank => $rankPlayers) {
-            $rankPlayers = $rankPlayers->sortBy('ranking.player_index')->values();
-            foreach ($rankPlayers as $index => $player) {
-                $player->ranking->update(['player_index' => $index]);
-            }
-        }
-    }
-*/
-
 
     /**
      * Mannual team arrangements

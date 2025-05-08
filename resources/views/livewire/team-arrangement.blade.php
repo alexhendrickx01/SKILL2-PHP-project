@@ -1,7 +1,11 @@
 {{-- Brent --}}
 <div>
     <div class="flex flex-col gap-4 items-left px-16">
-        <h1 class="font-bold text-3xl">Speeldag 1 ({{ \Carbon\Carbon::parse($date)->format('d/m') }})</h1>
+        <h1 class="font-bold text-3xl">Speeldag {{ $play_week_id }}
+            ({{ $this->getFormattedDateRange() }})
+
+
+        </h1>
         <p class="text-1xl">Gebruik deze pagina om ploegopstellingen te genereren, handmatig toe te voegen, om ze te bewerken of te verwijderen.</p>
         <div class="text-sm">
             @if(!$showTeamData)
