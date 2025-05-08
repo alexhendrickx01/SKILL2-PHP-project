@@ -59,6 +59,7 @@
     @auth
         @if(auth()->user()->type_id > 1)
             <div class="max-w-5xl mx-auto px-6">
+                @if(auth()->user()->type_id > 3)
                 <h1 class="text-2xl font-bold mb-3">Snelle toegang</h1>
                 <!-- Dashboard tegels -->
                 @php
@@ -103,6 +104,7 @@
                     ];
                 @endphp
 
+
                 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 mb-10">
                     @foreach($cards as $card)
                         @if(auth()->user()->type_id > $card['visible'])
@@ -115,7 +117,7 @@
                         @endif
                     @endforeach
                 </div>
-
+                @endif
                 <!-- Weekplanning -->
                 @livewire('week-planning')
 
