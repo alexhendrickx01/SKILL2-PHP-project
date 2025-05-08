@@ -4,7 +4,7 @@
 
 
 {{--    Zonder account: ----------------------------------------------------------}}
-    @guest
+    @if(auth()->guest() || in_array(auth()->user()->type_id, [1, 2]))
         <div class="bg-gray-100 font-sans">
         <div class="max-w-5xl mx-auto p-6 space-y-10">
             <!-- Hero section -->
@@ -14,7 +14,9 @@
                     <p class="mt-2 text-sm text-gray-600 max-w-md">
                         Welkom bij Tafeltennisclub Westel! Of je nu een beginner bent of een ervaren speler, bij ons kan je vaardigheden ontwikkelen en genieten van een gezellige sfeer.
                     </p>
+                    @if(auth()->guest())
                     <x-ttcw.form.button class="mt-4" color="primary_filled" href="{{ route('register') }}">Account aanmaken</x-ttcw.form.button>
+                    @endif
                 </div>
                 <img src="/assets/images/tafeltennis1.png" alt="Tafeltennis" class="w-1/3 object-cover rounded-xl">
             </div>
@@ -53,7 +55,7 @@
 
         </div>
         </div>
-    @endguest
+    @endif
 
 {{--    Met account: ----------------------------------------------------------}}
     @auth
