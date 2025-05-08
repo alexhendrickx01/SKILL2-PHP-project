@@ -62,6 +62,7 @@
                 @livewire('partials.avatar')
             </x-slot>
             <x-slot name="content">
+                <div class="max-h-[80vh] overflow-y-auto">
                 {{-- all users --}}
                 <x-dropdown-link href="{{ route('profile.show') }}">Account</x-dropdown-link>
                 <div class="border-t border-gray-100"></div>
@@ -129,6 +130,7 @@
                     <button type="submit" class="block w-full text-left px-4 py-2 text-sm leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition">Uitloggen</button>
                 </form>
                 <div class="border-t border-gray-100"></div>
+                </div>
             </x-slot>
         </x-dropdown>
         @endauth

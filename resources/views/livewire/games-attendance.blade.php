@@ -91,7 +91,8 @@
                     </div>
                     <div class="mt-2">
                         <label for="remark-{{ $playweekTeam->team_id }}_{{ $playweekTeam->play_week_id }}" class="block font-semibold text-gray-700">Opmerking</label>
-                        <textarea wire:model="remark"
+                        <textarea
+                            wire:model="remark.{{ $playweekTeam->team_id }}_{{ $playweekTeam->play_week_id }}"
                                   wire:keydown.enter="saveRemark({{ $playweekTeam->team_id }}, {{ $playweekTeam->play_week_id }})"
                                   class="w-full h-16 border rounded-md p-2"></textarea>
                         @foreach($attendances as $attendance)
