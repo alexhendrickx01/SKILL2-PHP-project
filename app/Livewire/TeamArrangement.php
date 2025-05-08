@@ -8,6 +8,7 @@ use App\Models\PlayWeek;
 use App\Models\Season;
 use App\Models\Team;
 use App\Traits\SweetAlertTrait;
+use Carbon\Carbon;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 
@@ -33,6 +34,9 @@ class TeamArrangement extends Component
     public TeamArrangementForm $TeamArrangementForm;
     public $isViewingSavedSelection = false; // Flag to check if saved selections are being viewed
 
+    public $has_matches_saturday = false;
+    public $has_matches_sunday = false;
+
 
     /**
      * Initialize the component
@@ -41,13 +45,33 @@ class TeamArrangement extends Component
      */
     public function mount($date): void
         {
+            $this->date = $date;
+
           // Get the play_week_id for the given date
           $this->play_week_id = PlayWeek::getPlayWeekIdByDate($date)
           ?? throw new \Exception("No play week found for the given date: $date");
           // Get the active season ID
           $this->season_id = Season::getActiveSeasonId()
           ?? throw new \Exception("No active season found.");
+
+            // Check for weekend matches
+            $this->checkWeekendMatches();
         }
+
+
+    public function checkWeekendMatches(): void
+    {
+        $saturday = Carbon::parse($this->date)->startOfDay();
+        $sunday = $saturday->copy()->addDay();
+
+        $this->has_matches_saturday = GameAttendance::where('play_week_id', $this->play_week_id)
+            ->whereDate('created_at', $saturday)
+            ->exists();
+
+        $this->has_matches_sunday = GameAttendance::where('play_week_id', $this->play_week_id)
+            ->whereDate('created_at', $sunday)
+            ->exists();
+    }
 
     /**
      * global function to get the players
@@ -349,6 +373,8 @@ class TeamArrangement extends Component
             [
                 'date' => $this->date,
                 'teams' => $teams,
+                'has_matches_saturday' => $this->has_matches_saturday,
+                'has_matches_sunday' => $this->has_matches_sunday,
             ]);
     }
 }

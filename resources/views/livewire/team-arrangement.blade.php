@@ -1,7 +1,19 @@
 {{-- Brent --}}
 <div>
     <div class="flex flex-col gap-4 items-left px-16">
-        <h1 class="font-bold text-3xl">Speeldag 1 ({{ \Carbon\Carbon::parse($date)->format('d/m') }})</h1>
+        <h1 class="font-bold text-3xl">Speeldag {{ $play_week_id }}
+
+            @if($has_matches_saturday && $has_matches_sunday)
+                ({{ \Carbon\Carbon::parse($date)->format('d/m') }}-{{ \Carbon\Carbon::parse($date)->addDay()->format('d/m') }})
+            @elseif($has_matches_saturday)
+                )
+            @elseif($has_matches_sunday)
+                {{ \Carbon\Carbon::parse($date)->addDay()->format('d/m') }}
+                )
+            @endif
+
+
+        </h1>
         <p class="text-1xl">Gebruik deze pagina om ploegopstellingen te genereren, handmatig toe te voegen, om ze te bewerken of te verwijderen.</p>
         <div class="text-sm">
             @if(!$showTeamData)
