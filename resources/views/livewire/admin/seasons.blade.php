@@ -33,7 +33,7 @@
                                 <col class="w-max">
 
                             </colgroup>
-                            <thead class="sticky top-0">
+                            <thead class="sticky top-0 z-10">
                             <tr class="bg-gray-200 [&>th]:p-2">
                                 <th>Jaar</th>
                                 <th>Begindatum</th>
@@ -149,7 +149,7 @@
                                 <col class="w-max">
                                 <col class="w-16">
                             </colgroup>
-                            <thead class="sticky top-0">
+                            <thead class="sticky top-0 z-10">
                             <tr class="bg-gray-200 [&>th]:p-2">
                                 <th>Naam</th>
                                 <th class="text-center">
@@ -236,7 +236,7 @@
                                 <col class="w-max">
                                 <col class="w-max">
                             </colgroup>
-                            <thead class="sticky top-0">
+                            <thead class="sticky top-0 z-10">
                             <tr class="bg-gray-200 [&>th]:p-2">
                                 <th>Seizoentype</th>
                                 <th>Seizoen</th>
