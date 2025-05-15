@@ -204,7 +204,7 @@ class Seasons extends Component
         $this->year = $season->year;
         $this->startDate = $season->startDate;
         $this->endDate = $season->endDate;
-        $this->active = $season->active;
+        $this->active = (bool) $season->active; // Cast naar boolean
     }
 
     public function updateSeason($seasonId)

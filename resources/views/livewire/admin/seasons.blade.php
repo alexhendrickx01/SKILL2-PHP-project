@@ -84,8 +84,7 @@
                                 <td class="-2">
                                     <x-ttcw.form.toggle-switch
                                         class="w-full"
-                                        wire:model="active"
-                                        :checked="$active == 1">
+                                        wire:model="active">
                                     </x-ttcw.form.toggle-switch>
 
                                 </td>
