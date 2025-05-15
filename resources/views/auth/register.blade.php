@@ -9,7 +9,10 @@
         @if ($errors->any())
             <div class="mb-4">
                 <ul class="list-disc list-inside text-sm text-red-600">
-                    <li>{{ $error }}</li>
+                    <!-- Corrected error handling here -->
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
                 </ul>
             </div>
         @endif
@@ -43,8 +46,8 @@
             </div>
 
             <div class="mt-4">
-                <x-label for="phonenumber" value="{{ __('Telefoonnummer') }}" />
-                <x-input id="phonenumber" placeholder="bijv. 0475478352" class="block mt-1 w-full" type="text" name="phonenumber" required />
+                <x-label for="telephone_number" value="{{ __('Telephone Number') }}" />
+                <x-input id="telephone_number" placeholder="bijv. 0475478352" class="block mt-1 w-full" type="text" name="telephone_number" value="{{ old('telephone_number') }}" required />
             </div>
 
             @if (Laravel\Jetstream\Jetstream::hasTermsAndPrivacyPolicyFeature())

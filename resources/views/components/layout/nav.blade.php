@@ -29,7 +29,7 @@
                         <x-nav-link href="{{ route('matches') }}">Wedstrijden</x-nav-link>
                     </div>
                 </div>
-                <x-nav-link href="{{ route('groepsaankoop') }}">Materiaal</x-nav-link>
+                <x-nav-link href="{{ route('groepsaankoop') }}" :active="request()->routeIs('groepsaankoop')">Materiaal</x-nav-link>
             @endif
             @if(auth()->user()->type_id >= 2)
             <x-nav-link href=" {{ route('registration') }}" :active="request()->routeIs('registration')">Inschrijven</x-nav-link>
