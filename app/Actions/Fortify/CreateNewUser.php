@@ -30,11 +30,11 @@ class CreateNewUser implements CreatesNewUsers
 
 
         return User::create([
-            'first_name' => $input['first_name'],
-            'last_name' => $input['last_name'],
+            'firstname' => $input['first_name'],
+            'lastname' => $input['last_name'],
             'email' => $input['email'],
             'password' => Hash::make($input['password']),
-            'telephone_number' => $input['phonenumber'],
+            'telephonenumber' => $input['phonenumber'],
             'type_id' => 1,
         ]);
     }
