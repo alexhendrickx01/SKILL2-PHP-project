@@ -13,7 +13,7 @@ class Price extends Model
 
     public function season()
     {
-        return $this->belongsTo(Season::class)->withDefault();
+        return $this->belongsTo(Season::class, 'seasonId');
     }
     public function seasonType()
     {
