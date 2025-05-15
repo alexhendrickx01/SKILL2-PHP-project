@@ -1,3 +1,4 @@
+{{--Senne Fabri - R0987051--}}
 <div class="bg-white p-6 rounded-xl shadow-md">
     <div class="flex items-center justify-between mb-4">
         <!-- Linkerkant: titel en datums -->

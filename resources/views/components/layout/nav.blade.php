@@ -1,3 +1,4 @@
+{{--Senne Fabri - R0987051--}}
 <nav x-data="{ open: false }" class="container mx-auto p-4 flex items-center justify-between z-40 relative">
     {{-- left navigation --}}
     <div class="flex items-center space-x-2 flex-1">
