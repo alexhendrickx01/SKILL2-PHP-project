@@ -1,6 +1,8 @@
 <?php
+//Senne Fabri - R0987051
 
 namespace App\Actions\Fortify;
+
 
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;

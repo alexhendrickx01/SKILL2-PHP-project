@@ -1,5 +1,5 @@
 <?php
-
+//Senne Fabri - R0987051 & Omer Unlu
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;

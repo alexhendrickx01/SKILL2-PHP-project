@@ -1,3 +1,4 @@
+{{--Brent + Senne--}}
 @props([
     'color' => 'dark',  // default value is 'dark'
     'disabled' => false,  // default value is false
