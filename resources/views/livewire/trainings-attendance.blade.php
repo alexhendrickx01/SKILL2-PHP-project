@@ -1,5 +1,5 @@
 <div>
-    <div class="flex w-full flex-col gap-4 bg-gray-400 rounded-2xl p-3 max-h-[480px] overflow-y-auto scrollbar-hide">
+    <div class="flex w-full flex-col gap-4 bg-gray-400 rounded-2xl p-3 max-h-[480px] overflow-y-auto">
         <div>
             @foreach($trainings as $training)
                 <div x-data="{ isExpanded: false }" class="mb-4 mr-2 bg-white shadow-sm rounded-2xl">
