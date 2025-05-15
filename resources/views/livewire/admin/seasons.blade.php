@@ -53,46 +53,38 @@
                                     <x-input class="w-full" type="text" placeholder="Jaar" wire:model="year"/>
                                 </td>
                                 <td class="p-2">
-                                    <x-input class="w-full" type="text" placeholder="jjjj-mm-dd"
-                                             wire:model="startDate"/>
+                                    <input type="date" class="w-full border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" wire:model="startDate"/>
                                 </td>
                                 <td class="p-2">
-                                    <x-input class="w-full" type="text" placeholder="jjjj-mm-dd" wire:model="endDate"/>
+                                    <input type="date" class="w-full border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" wire:model="endDate"/>
                                 </td>
                                 <td class="p-2">
                                     <x-ttcw.form.toggle-switch class="w-full" wire:model="active"></x-ttcw.form.toggle-switch>
                                 </td>
                                 <td>
                                     <div class="flex gap-1 justify-center text">
-                                        <x-phosphor-check-bold @click="openAdd = false" wire:click="createSeason"
-                                                               class="w-5 text-gray-500 hover:text-black"/>
+                                        <x-phosphor-check-bold @click="openAdd = false" wire:click="createSeason" class="w-5 text-gray-500 hover:text-black"/>
                                     </div>
                                 </td>
                             </tr>
+
                             <!-- Edit Form -->
                             <tr x-show="openEdit" @click.away="openEdit = false" class="bg-gray-100">
                                 <td class="p-2">
                                     <x-input class="w-full" type="text" placeholder="Jaar" wire:model="year"/>
                                 </td>
                                 <td class="p-2">
-                                    <x-input class="w-full" type="text" placeholder="jjjj-mm-dd"
-                                             wire:model="startDate"/>
+                                    <input type="date" class="w-full border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" wire:model="startDate"/>
                                 </td>
                                 <td class="p-2">
-                                    <x-input class="w-full" type="text" placeholder="jjjj-mm-dd" wire:model="endDate"/>
+                                    <input type="date" class="w-full border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" wire:model="endDate"/>
                                 </td>
-                                <td class="-2">
-                                    <x-ttcw.form.toggle-switch
-                                        class="w-full"
-                                        wire:model="active">
-                                    </x-ttcw.form.toggle-switch>
-
+                                <td class="p-2">
+                                    <x-ttcw.form.toggle-switch class="w-full" wire:model="active"></x-ttcw.form.toggle-switch>
                                 </td>
                                 <td>
                                     <div class="flex gap-1 justify-center text">
-                                        <x-phosphor-check-bold @click="openEdit = false"
-                                                               wire:click="updateSeason({{ $editingSeasonId }})"
-                                                               class="w-5 text-gray-500 hover:text-black"/>
+                                        <x-phosphor-check-bold @click="openEdit = false" wire:click="updateSeason({{ $editingSeasonId }})" class="w-5 text-gray-500 hover:text-black"/>
                                     </div>
                                 </td>
                             </tr>
