@@ -24,7 +24,7 @@
                     [&::-webkit-scrollbar]:w-2
                     [&::-webkit-scrollbar-track]:bg-gray-200
                     [&::-webkit-scrollbar-thumb]:bg-gray-400">
-                        <table class="text-center w-full" x-data="{ openAdd: false, openEdit: false }">
+                        <table class="text-center w-full relative" x-data="{ openAdd: false, openEdit: false }">
                             <colgroup>
                                 <col class="w-max">
                                 <col class="w-max">
@@ -33,7 +33,7 @@
                                 <col class="w-max">
 
                             </colgroup>
-                            <thead class="sticky top-0">
+                            <thead class="sticky top-0 z-10">
                             <tr class="bg-gray-200 [&>th]:p-2">
                                 <th>Jaar</th>
                                 <th>Begindatum</th>
@@ -46,54 +46,45 @@
                                 </th>
                             </tr>
                             </thead>
-                            <tbody>
+                            <tbody class="-z-10">
                             <!-- Add Form -->
                             <tr x-show="openAdd" @click.away="openAdd = false" class="bg-gray-100">
                                 <td class="text-left p-2">
                                     <x-input class="w-full" type="text" placeholder="Jaar" wire:model="year"/>
                                 </td>
                                 <td class="p-2">
-                                    <x-input class="w-full" type="text" placeholder="jjjj-mm-dd"
-                                             wire:model="startDate"/>
+                                    <input type="date" class="w-full border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" wire:model="startDate"/>
                                 </td>
                                 <td class="p-2">
-                                    <x-input class="w-full" type="text" placeholder="jjjj-mm-dd" wire:model="endDate"/>
+                                    <input type="date" class="w-full border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" wire:model="endDate"/>
                                 </td>
                                 <td class="p-2">
                                     <x-ttcw.form.toggle-switch class="w-full" wire:model="active"></x-ttcw.form.toggle-switch>
                                 </td>
                                 <td>
                                     <div class="flex gap-1 justify-center text">
-                                        <x-phosphor-check-bold @click="openAdd = false" wire:click="createSeason"
-                                                               class="w-5 text-gray-500 hover:text-black"/>
+                                        <x-phosphor-check-bold @click="openAdd = false" wire:click="createSeason" class="w-5 text-gray-500 hover:text-black"/>
                                     </div>
                                 </td>
                             </tr>
+
                             <!-- Edit Form -->
                             <tr x-show="openEdit" @click.away="openEdit = false" class="bg-gray-100">
                                 <td class="p-2">
                                     <x-input class="w-full" type="text" placeholder="Jaar" wire:model="year"/>
                                 </td>
                                 <td class="p-2">
-                                    <x-input class="w-full" type="text" placeholder="jjjj-mm-dd"
-                                             wire:model="startDate"/>
+                                    <input type="date" class="w-full border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" wire:model="startDate"/>
                                 </td>
                                 <td class="p-2">
-                                    <x-input class="w-full" type="text" placeholder="jjjj-mm-dd" wire:model="endDate"/>
+                                    <input type="date" class="w-full border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" wire:model="endDate"/>
                                 </td>
-                                <td class="-2">
-                                    <x-ttcw.form.toggle-switch
-                                        class="w-full"
-                                        wire:model="active"
-                                        :checked="$active == 1">
-                                    </x-ttcw.form.toggle-switch>
-
+                                <td class="p-2">
+                                    <x-ttcw.form.toggle-switch class="w-full" wire:model="active"></x-ttcw.form.toggle-switch>
                                 </td>
                                 <td>
                                     <div class="flex gap-1 justify-center text">
-                                        <x-phosphor-check-bold @click="openEdit = false"
-                                                               wire:click="updateSeason({{ $editingSeasonId }})"
-                                                               class="w-5 text-gray-500 hover:text-black"/>
+                                        <x-phosphor-check-bold @click="openEdit = false" wire:click="updateSeason({{ $editingSeasonId }})" class="w-5 text-gray-500 hover:text-black"/>
                                     </div>
                                 </td>
                             </tr>
@@ -149,7 +140,7 @@
                                 <col class="w-max">
                                 <col class="w-16">
                             </colgroup>
-                            <thead class="sticky top-0">
+                            <thead class="sticky top-0 z-10">
                             <tr class="bg-gray-200 [&>th]:p-2">
                                 <th>Naam</th>
                                 <th class="text-center">
@@ -236,7 +227,7 @@
                                 <col class="w-max">
                                 <col class="w-max">
                             </colgroup>
-                            <thead class="sticky top-0">
+                            <thead class="sticky top-0 z-10">
                             <tr class="bg-gray-200 [&>th]:p-2">
                                 <th>Seizoentype</th>
                                 <th>Seizoen</th>
