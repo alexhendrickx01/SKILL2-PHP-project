@@ -24,7 +24,7 @@
                     [&::-webkit-scrollbar]:w-2
                     [&::-webkit-scrollbar-track]:bg-gray-200
                     [&::-webkit-scrollbar-thumb]:bg-gray-400">
-                        <table class="text-center w-full" x-data="{ openAdd: false, openEdit: false }">
+                        <table class="text-center w-full relative" x-data="{ openAdd: false, openEdit: false }">
                             <colgroup>
                                 <col class="w-max">
                                 <col class="w-max">
@@ -46,7 +46,7 @@
                                 </th>
                             </tr>
                             </thead>
-                            <tbody>
+                            <tbody class="-z-10">
                             <!-- Add Form -->
                             <tr x-show="openAdd" @click.away="openAdd = false" class="bg-gray-100">
                                 <td class="text-left p-2">
