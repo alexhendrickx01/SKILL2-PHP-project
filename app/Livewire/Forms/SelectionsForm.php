@@ -3,6 +3,7 @@
 namespace App\Livewire\Forms;
 
 use App\Models\PlayWeekTeam;
+use Carbon\Carbon;
 use Livewire\Form;
 
 class SelectionsForm extends Form
@@ -36,7 +37,7 @@ class SelectionsForm extends Form
     // gets the next month
     public function nextMonth(): void
     {
-        $date = \DateTime::createFromFormat('Y-m', "$this->currentYear-$this->currentMonth");
+        $date = Carbon::createFromFormat('Y-m', "$this->currentYear-$this->currentMonth");
         $date->modify('+1 month');
 
         $this->currentMonth = $date->format('m');
@@ -48,7 +49,7 @@ class SelectionsForm extends Form
     // gets the previous month
     public function previousMonth(): void
     {
-        $date = \DateTime::createFromFormat('Y-m', "$this->currentYear-$this->currentMonth");
+        $date = Carbon::createFromFormat('Y-m', "$this->currentYear-$this->currentMonth");
         $date->modify('-1 month');
 
         $this->currentMonth = $date->format('m');

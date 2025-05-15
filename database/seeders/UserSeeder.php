@@ -117,6 +117,7 @@ class UserSeeder extends Seeder
                 [ 'first_name' => 'Hélène', 'last_name' => 'Behiels', 'email' => 'hélène@test.com', 'telephone_number' => '+32400000028', 'password' => Hash::make('1234'), 'type_id' => 3, 'active' => true, 'created_at' => now() ],
                 [ 'first_name' => 'Betty', 'last_name' => 'Bruers', 'email' => 'betty@test.com', 'telephone_number' => '+32400000029', 'password' => Hash::make('1234'), 'type_id' => 3, 'active' => true, 'created_at' => now() ],
                 [ 'first_name' => 'Kevin', 'last_name' => 'Engelen', 'email' => 'kevin2@test.com', 'telephone_number' => '+32400000030', 'password' => Hash::make('1234'), 'type_id' => 3, 'active' => true, 'created_at' => now() ],
+                [ 'first_name' => 'Liese', 'last_name' => 'Everts', 'email' => 'liese@test.com', 'telephone_number' => '+32400000032', 'password' => Hash::make('1234'), 'type_id' => 3, 'active' => true, 'created_at' => now() ],
                 [ 'first_name' => 'Sem', 'last_name' => 'Van De Kerckhof', 'email' => 'sem@test.com', 'telephone_number' => '+32400000031', 'password' => Hash::make('1234'), 'type_id' => 3, 'active' => true, 'created_at' => now() ],
             ]
         );

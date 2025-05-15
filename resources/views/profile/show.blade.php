@@ -1,4 +1,5 @@
-<x-t-t-c-westel-layout>
+{{--Senne Fabri - R0987051--}}<
+x-t-t-c-westel-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
             Profiel
@@ -28,11 +29,6 @@
 
                 <x-section-border />
             @endif
-
-{{--            <div class="mt-10 sm:mt-0">--}}
-{{--                @livewire('profile.logout-other-browser-sessions-form')--}}
-{{--            </div>--}}
-
             @if (Laravel\Jetstream\Jetstream::hasAccountDeletionFeatures())
                 <x-section-border />
 

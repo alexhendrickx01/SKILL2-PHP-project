@@ -1,3 +1,4 @@
+{{--Senne Fabri - R0987051--}}
 <x-form-section submit="updateProfileInformation">
     <x-slot name="title">
         {{ __('Profile Information') }}
@@ -55,21 +56,21 @@
         <!-- First Name -->
         <div class="col-span-6 sm:col-span-4">
             <x-label for="firstname" value="{{ __('Voornaam') }}" />
-            <x-input id="firstname" type="text" class="mt-1 block w-full" wire:model="state.firstname" required autocomplete="firstname" />
+            <x-input id="firstname" type="text" class="mt-1 block w-full" wire:model="state.first_name" required autocomplete="first_name" />
             <x-input-error for="firstname" class="mt-2" />
         </div>
 
         <!-- Last Name -->
         <div class="col-span-6 sm:col-span-4">
             <x-label for="lastname" value="{{ __('Achternaam') }}" />
-            <x-input id="lastname" type="text" class="mt-1 block w-full" wire:model="state.lastname" required autocomplete="lastname" />
+            <x-input id="lastname" type="text" class="mt-1 block w-full" wire:model="state.last_name" required autocomplete="last_name" />
             <x-input-error for="lastname" class="mt-2" />
         </div>
 
         <!-- Telephone Number -->
         <div class="col-span-6 sm:col-span-4">
             <x-label for="telephonenumber" value="{{ __('Telefoonnummer') }}" />
-            <x-input id="telephonenumber" type="text" class="mt-1 block w-full" wire:model="state.telephonenumber" required autocomplete="telephonenumber" />
+            <x-input id="telephonenumber" type="text" class="mt-1 block w-full" wire:model="state.telephone_number" required autocomplete="telephone_number" />
             <x-input-error for="telephonenumber" class="mt-2" />
         </div>
 
