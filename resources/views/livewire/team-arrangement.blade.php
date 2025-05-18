@@ -12,8 +12,7 @@
                 {{-- Button voor Genereren ploegopstellingen  --}}
                 <x-ttcw.form.button
                     color="primary_filled"
-                    wire:click="generateTeams"
-                     :disabled="$isManualEditMode"> {{-- disable does not work --}}
+                    wire:click="generateTeams">
                     Genereer ploegopstellingen
                 </x-ttcw.form.button>
             @else
@@ -46,10 +45,6 @@
                                     <button class="text-green-500" wire:click="openSaveModal">
                                         <x-bi-floppy class="h-8 w-5" />
                                     </button>
-                                {{-- cancel button --}}
-                                <button class="text-red-500" wire:click="stopManualEdit">
-                                    <x-bi-x class="h-9 w-9" />
-                                </button>
                             @elseif(!$showTeamData && !$isViewingSavedSelection)
                                 {{--show Edit button when Teams are empty--}}
                                 {{-- Edit button --}}
