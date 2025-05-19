@@ -291,11 +291,6 @@ class TeamArrangement extends Component
         $this->loadAvailablePlayers(); // Reload available players
     }
 
-    /**
-     * UPDATE player_index
-     *  For Users CRUD, updating the player_index
-     *  works 10-4-2025
-     */
 
     /**
      * Mannual team arrangements
