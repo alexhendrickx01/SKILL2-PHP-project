@@ -1,3 +1,4 @@
+{{--Asan Yousoupov R0915550--}}
 <div>
     {{-- error messages --}}
     @if ($errors->any())
@@ -128,7 +129,7 @@
                                     <x-input class="w-full" type="text" placeholder="jjjj-mm-dd" wire:model="form.approval_date"/>
                                 </td>
                                 <td class="p-2">
-                                    <x-ttcw.form.select class="w-full" wire:model="form.ranking_id">
+                                    <x-ttcw.form.select class="w-full" wire:model="form.ranking_id">parameters
                                         <option value="">/</option>
                                         @foreach($rankings as $ranking)
                                             <option value="{{ $ranking->id }}">{{ $ranking->name }}</option>

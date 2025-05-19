@@ -7,5 +7,12 @@ use Illuminate\Database\Eloquent\Model;
 
 class Game extends Model
 {
-    protected $guarded = ['id', 'away_score', 'home_score', 'order'];
+    protected $guarded = ['id'];
+
+    protected $fillable = ['selection_id', 'opponent_person_id', 'home_score', 'away_score', 'order'];
+
+    public function selection()
+    {
+        return $this->belongsTo(Selection::class, 'selection_id');
+    }
 }

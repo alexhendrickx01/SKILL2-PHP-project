@@ -15,6 +15,7 @@ use App\Livewire\Admin\Mail;
 use App\Livewire\Admin\TrainingBooking;
 use App\Livewire\Approval;
 use App\Livewire\Admin\Users;
+use App\Livewire\Livescore;
 use App\Livewire\MaterialPurchase;
 use App\Livewire\Registration;
 use App\Livewire\Admin\Registrations;
@@ -48,6 +49,7 @@ Route::middleware(['auth', Trainer::class, ActiveUser::class])->prefix('trainer'
 
 // Admin pagina's voor de interclubleider
 Route::middleware(['auth', InterclubLeader::class, ActiveUser::class])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('livescore', Livescore::class)->name('livescore');
 });
 
 

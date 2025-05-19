@@ -2,8 +2,6 @@
 
 namespace App\Models;
 
-use App\Livewire\Forms\RegistrationForm;
-use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Livewire\Attributes\Validate;

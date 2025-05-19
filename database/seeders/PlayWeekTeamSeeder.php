@@ -17,8 +17,16 @@ class PlayWeekTeamSeeder extends Seeder
             [
                 'play_week_id' => 1,
                 'team_id' => 1,
-                'play_day' => '2025-01-02',
+                'play_day' => '2025-05-10',
                 'play_hour' => '18:00:00',
+                'home' => true,
+                'opponent_id' => 1,
+            ],
+            [
+                'play_week_id' => 1,
+                'team_id' => 2,
+                'play_day' => '2025-05-10',
+                'play_hour' => '19:00:00',
                 'home' => true,
                 'opponent_id' => 1,
             ],
