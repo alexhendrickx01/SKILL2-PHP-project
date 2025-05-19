@@ -1,4 +1,3 @@
-@php use Illuminate\Support\Carbon; @endphp
 <div x-data="{ showForm: false }" class="flex flex-col gap-4 w-full max-w-4xl mx-auto">
     <!-- Knoppen om te wisselen -->
     <div class="flex justify-between">
