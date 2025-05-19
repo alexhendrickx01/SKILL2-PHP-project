@@ -147,24 +147,9 @@
     {{-- Modal for add and update user--}}
     <x-dialog-modal id="userModal" wire:model.live="showModal">
         <x-slot name="title">
-            <h2>{{ is_null($form->id) ? 'New user' : 'Edit user' }}</h2>
-            <p>{{ $form->id }}</p>
+            <h2>{{ is_null($form->id) ? 'Nieuwe gebruiker' : 'Bewerk gebruiker' }}</h2>
         </x-slot>
         <x-slot name="content">
-            {{-- show only if $form->id is empty --}}
-            {{--
-            @if(!$form->id)
-                <div class="flex  gap-4 ">
-                    <div class="flex-1">
-                        <x-label for="first_name" value="Voornaam"/>
-                        <x-input wire:model="form.first_name" id="first_name" class="block mt-1 w-full "/>
-                    </div>
-                    <div class="flex-1">
-                        <x-label for="last_name" value="Famillienaam"/>
-                        <x-input wire:model="form.last_name" id="last_name" class="block mt-1 w-full "/>
-                    </div>
-                </div>
-            @endif--}}
                 {{-- Email field (full width)--}}
                 <div class="mt-4">
                     <x-label for="email" value="email"/>
@@ -188,37 +173,30 @@
                 </div>
         </x-slot>
         <x-slot name="footer">
-            <x-secondary-button @click="$wire.showModal = false">Cancel</x-secondary-button>
-            @if(is_null($form->id))
-            <x-ttcw.form.button color="success"
-                                wire:click="createUser()"
-                               class="ml-2">Save
-            </x-ttcw.form.button>
-            @else
-                <x-ttcw.form.button color="info"
+            <x-secondary-button @click="$wire.showModal = false">Annuleer</x-secondary-button>
+                <x-ttcw.form.button color="primary_filled"
                                    wire:click="updateUser({{ $form->id }})"
-                                   class="ml-2">Save changes
+                                   class="ml-2">Wijzigingen opslaan
                 </x-ttcw.form.button>
-            @endif
         </x-slot>
     </x-dialog-modal>
     {{-- Modal for types --}}
     <x-dialog-modal id="showTypeModal" wire:model.live="showTypeModal">
         <x-slot name="title">
-            <h2>{{ is_null($typeform->id) ? 'New Type' : 'Edit Type' }}</h2>
+            <h2>{{ is_null($typeform->id) ? 'Nieuwe Type' : 'Bewerk Type' }}</h2>
         </x-slot>
         <x-slot name="content">
             <div class="mt-4">
-                <x-label for="name" value="Name"/>
+                <x-label for="name" value="Naam"/>
                 <x-input wire:model="typeform.name" id="name" class="block mt-1 w-full"/>
             </div>
         </x-slot>
         <x-slot name="footer">
-            <x-secondary-button @click="$wire.showTypeModal = false">Cancel</x-secondary-button>
+            <x-secondary-button @click="$wire.showTypeModal = false">Annuleer</x-secondary-button>
             @if(is_null($typeform->id))
-                <x-ttcw.form.button color="success" wire:click="createType()" class="ml-2">Save</x-ttcw.form.button>
+                <x-ttcw.form.button color="success" wire:click="createType()" class="ml-2">Opslaan</x-ttcw.form.button>
             @else
-                <x-ttcw.form.button color="info" wire:click="updateType({{ $typeform->id }})" class="ml-2">Save changes</x-ttcw.form.button>
+                <x-ttcw.form.button color="primary_filled" wire:click="updateType({{ $typeform->id }})" class="ml-2">Wijzigingen opslaan</x-ttcw.form.button>
             @endif
         </x-slot>
     </x-dialog-modal>

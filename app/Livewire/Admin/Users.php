@@ -75,7 +75,7 @@ class Users extends Component
     {
         $this->typeform->create();
         $this->showTypeModal = false;
-        $this->swalToast("The type<b><i>{$this->typeform->name} </i></b> has been created",
+        $this->swalToast("De type <b><i>{$this->typeform->name} </i></b> is aangemaakt",
             'info', [
                 'icon' => 'success'
             ]);
@@ -91,7 +91,7 @@ class Users extends Component
     {
         $this->typeform->update($type);
         $this->showTypeModal = false;
-        $this->swalToast("The type <b><i>{$this->typeform->name}</i></b>  has been updated",
+        $this->swalToast("De type <b><i>{$this->typeform->name}</i></b>  is gewijzigd",
             'info', [
                 'icon' => 'success'
             ]);
@@ -100,7 +100,7 @@ class Users extends Component
     public function deleteType(Type $type): void
     {
         $type->delete();
-        $this->swalToast("The type <b><i>$type->name</i></b>  has been deleted",
+        $this->swalToast("De type <b><i>$type->name</i></b>  is verwijderd",
             'info', [
                 'icon' => 'info'
             ]);
