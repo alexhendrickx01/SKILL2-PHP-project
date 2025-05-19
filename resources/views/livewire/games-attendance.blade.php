@@ -1,4 +1,4 @@
-@php use Illuminate\Support\Carbon; @endphp
+{{--Ömer Ünlü--}}
 <div x-data="{ showForm: false }" class="flex flex-col gap-4 w-full max-w-4xl mx-auto">
     <!-- Knoppen om te wisselen -->
     <div class="flex justify-between">
@@ -15,7 +15,7 @@
                         <x-phosphor-caret-down class="size-6" x-show="!isExpanded"/>
                         <x-phosphor-caret-up class="size-6" x-show="isExpanded"/>
                         {{--                        speeldag dag van de week en datum--}}
-                        <span class="flex-1 pl-5">Speeldag {{ Carbon::parse($playDay)->locale('nl')->translatedFormat('l d-m-Y') }}</span>
+                        <span class="flex-1 pl-5">Speeldag {{ Carbon\Carbon::parse($playDay)->locale('nl')->translatedFormat('l d-m-Y') }}</span>
                     </div>
                     <div x-cloak x-show="isExpanded" x-collapse class="p-3 bg-gray-100">
                         @foreach($teams as $playweekTeam)

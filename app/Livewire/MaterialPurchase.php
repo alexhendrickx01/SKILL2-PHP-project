@@ -13,6 +13,7 @@ use Livewire\Component;
 
 class MaterialPurchase extends Component
 {
+    //Ömer Ünlü
     use SweetAlertTrait;
 
     public $sortColumn = 'name';

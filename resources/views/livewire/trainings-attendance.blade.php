@@ -1,6 +1,7 @@
+{{--Ömer Ünlü--}}
 <div>
-    <div class="flex w-full flex-col gap-4 bg-gray-400 rounded-2xl p-3 max-h-[500px] overflow-y-auto">
-        <div class="">
+    <div class="flex w-full flex-col gap-4 bg-gray-400 rounded-2xl p-3 max-h-[480px] overflow-y-auto">
+        <div>
             @foreach($trainings as $training)
                 <div x-data="{ isExpanded: false }" class="mb-4 mr-2 bg-white shadow-sm rounded-2xl">
                     <div class="flex w-full items-center justify-between gap-2 p-4 text-left underline-offset-2 rounded-t-2xl" x-on:click="isExpanded = !isExpanded" :class="isExpanded ? 'bg-gray-200' : ''">
@@ -16,11 +17,11 @@
                         <div class="flex items-center mb-3 rounded-2xl">
                             <p class="mr-2 pe-3 pl-4 ">Aanwezig</p>
                             <x-ttcw.form.toggle-switch
-                                    color="custom"
-                                    :checked="$attendances->contains(function($attendance) use ($training) {
+                                color="custom"
+                                :checked="$attendances->contains(function($attendance) use ($training) {
                                     return $attendance->training_day_id == $training->training_day_id && $attendance->training_type_id == $training->training_type_id && $attendance->user_id == auth()->id() && $attendance->attendance == 1;
                                 })"
-                                    wire:click="toggleAttendance({{ $training->trainingDay->id }}, {{ auth()->id() }}, {{ $training->trainingType->id }})"
+                                wire:click="toggleAttendance({{ $training->trainingDay->id }}, {{ auth()->id() }}, {{ $training->trainingType->id }})"
                             />
 
                         </div>
@@ -43,14 +44,14 @@
                                         @endif
                                         @if(auth()->id() === $attendance->user_id)
                                             <p class="font-bold pb-2">Jouw opmerking:</p>
-                                                <textarea
-                                                    class="w-full p-2 border rounded-lg"
-                                                    wire:model="comment.{{ $attendance->training_day_id }}_{{ $attendance->training_type_id }}"
-                                                    wire:keydown.enter="saveComment({{ $attendance->training_day_id }}, {{ $attendance->training_type_id }})"
-                                                    x-init="$el.focus()">
+                                            <textarea
+                                                class="w-full p-2 border rounded-lg"
+                                                wire:model="comment.{{ $attendance->training_day_id }}_{{ $attendance->training_type_id }}"
+                                                wire:keydown.enter="saveComment({{ $attendance->training_day_id }}, {{ $attendance->training_type_id }})"
+                                                x-init="$el.focus()">
                                                 </textarea>
-                                                <span class="ml-2">{{ $attendance->comment }}</span>
-                                            @endif
+                                            <span class="ml-2">{{ $attendance->comment }}</span>
+                                        @endif
                                     </div>
                                 </div>
                             @endif

@@ -14,6 +14,7 @@ use function Laravel\Prompts\table;
 
 class TrainingsAttendance extends Component
 {
+    //Ömer Ünlü
     public $comment= [];
 
 
