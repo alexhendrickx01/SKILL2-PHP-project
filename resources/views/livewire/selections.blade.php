@@ -3,7 +3,7 @@
         <h1 class="font-bold text-3xl">Ploegopstelling genereren</h1>
         <div class="text-1xl">
             {{-- toont huidige datum in dag, maand --}}
-            <p>Vandaag is het {{ now()->format('j F') }}.</p>
+            <p>Vandaag is het {{ \Carbon\Carbon::now()->locale('nl')->translatedFormat('j F') }}.</p>
             <p>Selecteer een speeldag.</p>
         </div>
         <div class="text-sm">
@@ -84,13 +84,6 @@
                 </div>
             </div>
         </div>
-
-        @if(in_array($selectedDate, $matchDates))
-            <div class="mt-4 bg-white rounded-lg shadow p-4">
-                <h3 class="text-lg font-semibold mb-2">Match on {{ date('F j, Y', strtotime($selectedDate)) }}</h3>
-                <p>Double-click on the date to generate teams for this match.</p>
-            </div>
-        @endif
     </div>
 </div>
 

@@ -48,6 +48,11 @@ class User extends Authenticatable
         return $this->belongsTo(Type::class, 'type_id');
     }
 
+    public function personGroupPurchases()
+    {
+        return $this->hasMany(PersonGroupPurchase::class, 'user_id');
+    }
+
 
 
 
@@ -58,12 +63,12 @@ class User extends Authenticatable
      * @var array<int, string>
      */
     protected $fillable = [
-        'firstname',
-        'lastname',
+        'first_name',
+        'last_name',
         'email',
         'type_id',
         'password',
-        'telephonenumber',
+        'telephone_number',
         'type_id',
     ];
 

@@ -1,3 +1,4 @@
+{{--Senne Fabri - R0987051--}}
 <x-form-section submit="updatePassword">
     <x-slot name="title">
         {{ __('Update Password') }}

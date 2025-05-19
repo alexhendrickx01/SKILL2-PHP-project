@@ -1,3 +1,4 @@
+{{--Senne Fabri - R0987051--}}
 <footer class="w-full mx-auto p-4 text-sm border-t bg-white">
     <div class="flex justify-center items-center text-center space-x-2 my-2">
         <div>

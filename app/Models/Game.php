@@ -8,4 +8,14 @@ use Illuminate\Database\Eloquent\Model;
 class Game extends Model
 {
     protected $guarded = ['id', 'away_score', 'home_score', 'order'];
+
+    public function opponent_people()
+    {
+        return $this->belongsTo(OpponentPerson::class);
+    }
+
+    public function selection()
+    {
+        return $this->belongsTo(Selection::class);
+    }
 }
