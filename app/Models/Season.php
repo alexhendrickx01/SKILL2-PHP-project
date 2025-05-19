@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Season extends Model
 {
+    // Youssouf Nait Salah & Brent Paessens
     use HasFactory;
 
     protected $guarded = ['id'];

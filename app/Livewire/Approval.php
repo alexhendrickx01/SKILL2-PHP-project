@@ -15,6 +15,7 @@ use Livewire\WithPagination;
 
 class Approval extends Component
 {
+    // Youssouf Nait Salah - r1011105
     use SweetAlertTrait;
     use WithPagination;
     public $registrations;

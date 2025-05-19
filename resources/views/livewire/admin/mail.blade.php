@@ -1,8 +1,9 @@
 <div class="flex justify-center mt-8">
+    {{-- Youssouf Nait Salah - r1011105 --}}
     <div class="w-3/4 p-6">
         <div class="flex justify-between items-center mb-6">
             <h1 class="text-3xl font-bold text-gray-800">Mails Beheren</h1>
-            <x-ttcw.form.button color="success" wire:click="newMail">Nieuwe Mail</x-ttcw.form.button>
+            <x-ttcw.form.button color="success" wire:click="newMail">Mail Aanmaken</x-ttcw.form.button>
         </div>
 
         <div class="overflow-y-auto
