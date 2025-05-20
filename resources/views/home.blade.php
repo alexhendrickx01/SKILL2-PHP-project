@@ -89,7 +89,7 @@
                             [
                                 'title' => 'Live Score Ingeven',
                                 'image' => 'livescore.png',
-                                'link' => '/livescore',
+                                'link' => '/admin/livescore',
                                 'visible' => '4'
                             ],
 
