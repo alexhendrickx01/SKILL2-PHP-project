@@ -14,16 +14,17 @@
                         @endif
                     </div>
                     <div x-cloak x-show="isExpanded" id="trainingInfo" x-collapse :class="isExpanded ? 'bg-gray-200 pb-1 rounded-b-2xl ' : ''">
+
                         <div class="flex items-center mb-3 rounded-2xl">
                             <p class="mr-2 pe-3 pl-4 ">Aanwezig</p>
                             <x-ttcw.form.toggle-switch
                                 color="custom"
+                                class="z-10"
                                 :checked="$attendances->contains(function($attendance) use ($training) {
                                     return $attendance->training_day_id == $training->training_day_id && $attendance->training_type_id == $training->training_type_id && $attendance->user_id == auth()->id() && $attendance->attendance == 1;
                                 })"
                                 wire:click="toggleAttendance({{ $training->trainingDay->id }}, {{ auth()->id() }}, {{ $training->trainingType->id }})"
                             />
-
                         </div>
                         @foreach($attendances as $attendance)
                             @if($this->isAttendanceMatch($training, $attendance))
