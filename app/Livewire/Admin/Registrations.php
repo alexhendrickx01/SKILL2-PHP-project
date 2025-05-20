@@ -1,5 +1,5 @@
 <?php
-
+//Asan Yousoupov R0915550
 namespace App\Livewire\Admin;
 
 use App\Livewire\Forms\RankingForm;
@@ -32,29 +32,30 @@ class Registrations extends Component
     public function createRegistration()
     {
         $this->form->create();
+        // Succesbericht
+        session()->flash('message', 'Inschrijving succesvol toegevoegd.');
     }
 
     public function editRegistration(SeasonRegistration $registration)
     {
         $this->resetErrorBag();
-
-        // Convert model to array
         $registrationData = $registration->toArray();
-        // Convert user_id to user_email
         $registrationData['user_email'] = $registration->user->email ?? null;
-
         $this->form->fill($registrationData);
-
     }
 
     public function updateRegistration(SeasonRegistration $registration)
     {
         $this->form->update($registration);
+        // Succesbericht
+        session()->flash('message', 'Inschrijving succesvol aangepast.');
     }
 
     public function deleteRegistration(SeasonRegistration $registration)
     {
         $registration->delete();
+        // Succesbericht
+        session()->flash('message', 'Inschrijving succesvol verwijderd.');
     }
 
     // CRUD operations rankings
@@ -67,27 +68,28 @@ class Registrations extends Component
     public function createRanking()
     {
         $this->formRanking->create();
+        session()->flash('message', 'Klassement succesvol toegevoegd.');
     }
 
     public function editRanking(Ranking $ranking)
     {
         $this->resetErrorBag();
-
-        // Convert model to array
         $rankingData = $ranking->toArray();
-
         $this->formRanking->fill($rankingData);
-
     }
 
     public function updateRanking(Ranking $ranking)
     {
         $this->formRanking->update($ranking);
+        // Succesbericht
+        session()->flash('message', 'Klassement succesvol aangepast.');
     }
 
     public function deleteRanking(Ranking $ranking)
     {
         $ranking->delete();
+        // Succesbericht
+        session()->flash('message', 'Klassement succesvol verwijderd.');
     }
 
     #[Layout('layouts.ttc-westel-layout')]
@@ -98,9 +100,11 @@ class Registrations extends Component
         $season_types = SeasonType::orderBy('id')->get();
         $rankings = Ranking::orderBy('name')->get();
         $registrations = SeasonRegistration::query()
-            ->join('users', 'users.id', '=', 'season_registrations.user_id')
+            ->with(['user', 'season', 'season_type', 'ranking']) // eager load all needed
+            ->when($this->filter, fn($query) =>
+            $query->whereHas('user', fn($q) =>
+            $q->where('email', 'like', "%{$this->filter}%")))
             ->orderBy($this->sortColumn, $this->sortOrder)
-            ->where('users.email', 'like', "%{$this->filter}%")
             ->get();
         return view('livewire.admin.registrations', compact('rankings', 'registrations','seasons','season_types'));
     }
