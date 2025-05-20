@@ -1,5 +1,5 @@
 <?php
-
+// brent
 namespace App\Livewire;
 
 use App\Livewire\Forms\TeamArrangementForm;
@@ -291,11 +291,6 @@ class TeamArrangement extends Component
         $this->loadAvailablePlayers(); // Reload available players
     }
 
-    /**
-     * UPDATE player_index
-     *  For Users CRUD, updating the player_index
-     *  works 10-4-2025
-     */
 
     /**
      * Mannual team arrangements
@@ -313,17 +308,6 @@ class TeamArrangement extends Component
         $this->isManualEditMode = true;
         $this->showTeamData = true; // Make sure this is also set to true
     }
-
-    public function stopManualEdit(): void
-    {
-        // Reset the players for the team being edited
-        if ($this->editTeam !== null) {
-            $this->teamPlayers[$this->editTeam] = []; // Clear the players for the specific team
-        }
-        $this->isManualEditMode = false;
-        $this->editTeam = null; // Reset the team being edited
-    }
-
 
     #[Layout('layouts.ttc-westel-layout')]
     public function render()

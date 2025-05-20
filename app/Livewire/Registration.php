@@ -17,6 +17,7 @@ use App\Mail\RegisterMail;
 
 class Registration extends Component
 {
+    // Youssouf Nait Salah - r1011105
     use WithPagination;
 
     #[Validate('required')]

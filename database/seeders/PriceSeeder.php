@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\DB;
 
 class PriceSeeder extends Seeder
 {
+    // Youssouf Nait Salah - r1011105
     /**
      * Run the database seeds.
      */

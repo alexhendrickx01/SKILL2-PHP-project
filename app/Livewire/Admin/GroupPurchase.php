@@ -13,7 +13,8 @@ use Livewire\Component;
 
 class GroupPurchase extends Component
 {
-    use SweetAlertTrait;
+//Ömer Ünlü
+use SweetAlertTrait;
 
     public $sortColumn = 'name';
     public $sortOrder = 'asc';

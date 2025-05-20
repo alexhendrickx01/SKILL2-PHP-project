@@ -1,3 +1,4 @@
+{{--Senne Fabri - R0987051--}}
 <svg width="70" height="55" viewBox="0 0 70 55" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <rect width="70" height="55" fill="url(#pattern0_81_9072)"/>
     <defs>

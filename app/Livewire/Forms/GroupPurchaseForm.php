@@ -13,6 +13,7 @@ use Livewire\Form;
 
 class GroupPurchaseForm extends Form
 {
+    //Ömer Ünlü
     #[Validate('required', as: 'deadline')]
     public $deadline = null;
     #[Validate('required| max:150', as: 'description')]

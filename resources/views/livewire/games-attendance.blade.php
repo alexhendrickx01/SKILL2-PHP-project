@@ -1,4 +1,4 @@
-@php use Illuminate\Support\Carbon; @endphp
+{{--Ömer Ünlü--}}
 <div x-data="{ showForm: false }" class="flex flex-col gap-4 w-full max-w-4xl mx-auto">
     <!-- Knoppen om te wisselen -->
     <div class="flex justify-between">
@@ -15,7 +15,7 @@
                         <x-phosphor-caret-down class="size-6" x-show="!isExpanded"/>
                         <x-phosphor-caret-up class="size-6" x-show="isExpanded"/>
                         {{--                        speeldag dag van de week en datum--}}
-                        <span class="flex-1 pl-5">Speeldag {{ Carbon::parse($playDay)->locale('nl')->translatedFormat('l d-m-Y') }}</span>
+                        <span class="flex-1 pl-5">Speeldag {{ Carbon\Carbon::parse($playDay)->locale('nl')->translatedFormat('l d-m-Y') }}</span>
                     </div>
                     <div x-cloak x-show="isExpanded" x-collapse class="p-3 bg-gray-100">
                         @foreach($teams as $playweekTeam)
@@ -79,14 +79,15 @@
                             </table>
                         </div>
                     </div>
-                    <div class="flex justify-between items-center">
-                        <label class="text-black font-semibold">Aanwezig:</label>
+                    <div class="flex items-center gap-2">
+                        <label class="text-black font-semibold mb-0">Aanwezig:</label>
                         <x-ttcw.form.toggle-switch color="custom"
+                                                   class="z-10"
                                                    :checked="$attendances->contains(function ($attendance) use ($playweekTeam) {
-                                                    return $attendance->play_week_id == $playweekTeam->play_week_id
-                                                        && $attendance->team_id == $playweekTeam->team_id
-                                                        && $attendance->user_id == auth()->id();
-                                                })"
+                                return $attendance->play_week_id == $playweekTeam->play_week_id
+                                    && $attendance->team_id == $playweekTeam->team_id
+                                    && $attendance->user_id == auth()->id();
+                            })"
                                                    wire:click="toggleAttendance({{ $playweekTeam->team_id }}, {{ auth()->id() }}, {{ $playweekTeam->play_week_id }})"/>
                     </div>
                     <div class="mt-2">

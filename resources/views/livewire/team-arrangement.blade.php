@@ -3,8 +3,6 @@
     <div class="flex flex-col gap-4 items-left px-16">
         <h1 class="font-bold text-3xl">Speeldag {{ $play_week_id }}
             ({{ $this->getFormattedDateRange() }})
-
-
         </h1>
         <p class="text-1xl">Gebruik deze pagina om ploegopstellingen te genereren, handmatig toe te voegen, om ze te bewerken of te verwijderen.</p>
         <div class="text-sm">
@@ -12,8 +10,7 @@
                 {{-- Button voor Genereren ploegopstellingen  --}}
                 <x-ttcw.form.button
                     color="primary_filled"
-                    wire:click="generateTeams"
-                     :disabled="$isManualEditMode"> {{-- disable does not work --}}
+                    wire:click="generateTeams">
                     Genereer ploegopstellingen
                 </x-ttcw.form.button>
             @else
@@ -46,10 +43,6 @@
                                     <button class="text-green-500" wire:click="openSaveModal">
                                         <x-bi-floppy class="h-8 w-5" />
                                     </button>
-                                {{-- cancel button --}}
-                                <button class="text-red-500" wire:click="stopManualEdit">
-                                    <x-bi-x class="h-9 w-9" />
-                                </button>
                             @elseif(!$showTeamData && !$isViewingSavedSelection)
                                 {{--show Edit button when Teams are empty--}}
                                 {{-- Edit button --}}

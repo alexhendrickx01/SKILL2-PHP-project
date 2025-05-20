@@ -13,6 +13,7 @@ use Livewire\Component;
 
 class GamesAttendance extends Component
 {
+    //Ömer Ünlü
     public $remark = [];
 
     public function toggleAttendance($teamId, $userId, $playweekId)

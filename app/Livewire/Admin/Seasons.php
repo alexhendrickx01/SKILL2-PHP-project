@@ -1,5 +1,5 @@
 <?php
-
+//Senne Fabri - R0987051
 namespace App\Livewire\Admin;
 
 use App\Livewire\Forms\RegistrationForm;
@@ -46,6 +46,8 @@ class Seasons extends Component
     public function newRegistration()
     {
         $this->form->reset();
+        $this->reset(['year', 'startDate', 'endDate']);
+        $this->active = false; // Set default value to false
         $this->resetErrorBag();
     }
 
@@ -62,7 +64,7 @@ class Seasons extends Component
             'year' => 'required|min:1|max:10000' . date('Y'),
             'startDate' => 'required|date',
             'endDate' => 'required|date',
-            'active' => 'required|boolean',
+            'active' => 'boolean',
         ]);
 
         // Nieuw seizoen aanmaken
@@ -204,7 +206,7 @@ class Seasons extends Component
         $this->year = $season->year;
         $this->startDate = $season->startDate;
         $this->endDate = $season->endDate;
-        $this->active = $season->active;
+        $this->active = (bool) $season->active; // Cast naar boolean
     }
 
     public function updateSeason($seasonId)

@@ -1,4 +1,5 @@
 <div class="p-6 bg-gray-100 min-h-screen">
+    {{-- Youssouf Nait Salah - r1011105 --}}
     <div class="mb-6">
         <h2 class="text-3xl font-bold text-gray-800 mb-2">Seizoensinschrijvingen</h2>
         <p class="text-gray-600 text-sm max-w-2xl">

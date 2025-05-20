@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Mail extends Model
 {
+    // Youssouf Nait Salah - r1011105
     use HasFactory;
 
     protected $guarded = ['id'];

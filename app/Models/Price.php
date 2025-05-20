@@ -7,13 +7,14 @@ use Illuminate\Database\Eloquent\Model;
 
 class Price extends Model
 {
+    // Youssouf Nait Salah - r1011105
     use HasFactory;
 
     protected $guarded = [];
 
     public function season()
     {
-        return $this->belongsTo(Season::class)->withDefault();
+        return $this->belongsTo(Season::class, 'seasonId');
     }
     public function seasonType()
     {
