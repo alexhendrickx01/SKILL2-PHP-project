@@ -99,14 +99,14 @@
                         @if(auth()->user()->type_id >= 5)
                             <div class="block px-4 py-2 text-xs text-gray-400">Interclubleiders</div>
                             <x-dropdown-link href="{{ route('admin.livescore') }}">Live scores ingeven</x-dropdown-link>
-                            <x-dropdown-link href="#">Tegenstander data beheren (under development)</x-dropdown-link>
+                            <x-dropdown-link href="{{ route('admin.tegenstander') }}">Tegenstander data beheren</x-dropdown-link>
                         @endif
 
 
                         {{-- Bestuursleden --}}
                         @if(auth()->user()->type_id >= 6)
                             <div class="block px-4 py-2 text-xs text-gray-400">Bestuursleden</div>
-                            <x-dropdown-link href="{{ route('admin.groepsaankoop') }}">Materiaal beheren (under development)</x-dropdown-link>
+                            <x-dropdown-link href="{{ route('admin.groepsaankoop') }}">Materiaal beheren</x-dropdown-link>
                         @endif
 
 
