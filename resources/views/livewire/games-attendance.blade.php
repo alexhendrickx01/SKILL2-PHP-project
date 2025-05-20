@@ -79,14 +79,15 @@
                             </table>
                         </div>
                     </div>
-                    <div class="flex justify-between items-center">
-                        <label class="text-black font-semibold">Aanwezig:</label>
+                    <div class="flex items-center gap-2">
+                        <label class="text-black font-semibold mb-0">Aanwezig:</label>
                         <x-ttcw.form.toggle-switch color="custom"
+                                                   class="z-10"
                                                    :checked="$attendances->contains(function ($attendance) use ($playweekTeam) {
-                                                    return $attendance->play_week_id == $playweekTeam->play_week_id
-                                                        && $attendance->team_id == $playweekTeam->team_id
-                                                        && $attendance->user_id == auth()->id();
-                                                })"
+                                return $attendance->play_week_id == $playweekTeam->play_week_id
+                                    && $attendance->team_id == $playweekTeam->team_id
+                                    && $attendance->user_id == auth()->id();
+                            })"
                                                    wire:click="toggleAttendance({{ $playweekTeam->team_id }}, {{ auth()->id() }}, {{ $playweekTeam->play_week_id }})"/>
                     </div>
                     <div class="mt-2">
