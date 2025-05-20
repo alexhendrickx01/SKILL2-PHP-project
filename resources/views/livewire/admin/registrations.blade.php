@@ -182,12 +182,14 @@
                     [&::-webkit-scrollbar-thumb]:bg-gray-400">
                         <table class="w-full" x-data="{ openAdd: false, openEdit: false }">
                             <colgroup>
-                                <col class="w-max">
+                                <col class="w-1/2">
+                                <col class="w-1/2">
                                 <col class="w-16">
                             </colgroup>
                             <thead class="sticky top-0">
                             <tr class="text-left bg-gray-200 [&>th]:p-2">
                                 <th>Naam</th>
+                                <th>Index</th>
                                 <th class="text-center">
                                     <p class="flex justify-center">
                                         <x-phosphor-plus-circle @click="openAdd = true" class="w-6 text-gray-500 hover:text-success"/>
@@ -198,6 +200,9 @@
                             <tr x-show="openAdd" @click.away="openAdd = false" class="bg-gray-100">
                                 <td class="text-left p-2">
                                     <x-input class="w-full" type="text" placeholder="Name" wire:model="formRanking.name"/>
+                                </td>
+                                <td class="text-left p-2">
+                                    <x-input class="w-full" type="number" placeholder="Index" wire:model="formRanking.index"/>
                                 </td>
                                 <td>
                                     <div class="flex gap-1 justify-center text">
@@ -210,6 +215,9 @@
                                 <td class="text-left p-2">
                                     <x-input class="w-full" type="text" placeholder="Name" wire:model="formRanking.name"/>
                                 </td>
+                                <td class="text-left p-2">
+                                    <x-input class="w-full" type="number" placeholder="Index" wire:model="formRanking.index"/>
+                                </td>
                                 <td>
                                     <div class="flex gap-1 justify-center text">
                                         <x-phosphor-check-bold @click="openEdit = false" wire:click="updateRanking({{ $formRanking->id }})" class="w-5 text-gray-500 hover:text-black"/>
@@ -221,6 +229,7 @@
                             @foreach($rankings as $ranking)
                                 <tr class="border-t border-gray-300 [&>td]:p-2">
                                     <td>{{ $ranking->name }}</td>
+                                    <td>{{ $ranking->player_index }}</td>
                                     <td>
                                         <div class="flex gap-1 justify-center">
                                             <x-phosphor-pencil-line-duotone wire:click="editRanking({{ $ranking->id }})" @click="openEdit = true" class="w-5 text-gray-500 hover:text-black"/>

@@ -12,6 +12,7 @@ class RankingForm extends Form
 {
     public $id = null;
     public $name = null;
+    public $index = null;
 
     public function rules()
     {
@@ -30,6 +31,7 @@ class RankingForm extends Form
 
         Ranking::create([
             'name' => $this->name,
+            'player_index' => $this->index,
         ]);
     }
 
@@ -38,6 +40,7 @@ class RankingForm extends Form
         $this->validate();
         $ranking->update([
             'name' => $this->name,
+            'player_index' => $this->index,
         ]);
     }
 }
