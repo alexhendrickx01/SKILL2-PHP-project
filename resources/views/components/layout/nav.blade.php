@@ -88,7 +88,7 @@
 
 
                         {{-- trainers --}}
-                        @if(auth()->user()->type_id == 4)
+                        @if(auth()->user()->type_id >= 4)
                             <div class="block px-4 py-2 text-xs text-gray-400">Trainer</div>
                             <x-dropdown-link href="{{ route('trainer.training-inplannen') }}">Trainingen inplannen</x-dropdown-link>
                             <x-dropdown-link href="{{ route('trainer.selectie') }}">Ploeg opstelling genereren</x-dropdown-link>
