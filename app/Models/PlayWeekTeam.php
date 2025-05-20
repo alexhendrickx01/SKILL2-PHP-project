@@ -28,7 +28,7 @@ class PlayWeekTeam extends Model
             ->where('team_id', $this->team_id);
     }
 
-    public function selections()
+    public function selection() // we have a composite primary key
     {
         return $this->hasMany(Selection::class, 'team_id', 'team_id')
             ->whereColumn('play_week_id', 'play_week_id');

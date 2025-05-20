@@ -14,8 +14,8 @@ use function Laravel\Prompts\table;
 
 class TrainingsAttendance extends Component
 {
-    #[Validate('required | max:200')]
-    public string $comment;
+    //Ömer Ünlü
+    public $comment= [];
 
 
     public function toggleAttendance($trainingDayId, $userId, $trainingTypeId)
@@ -56,17 +56,20 @@ class TrainingsAttendance extends Component
 
     public function saveComment($trainingDayId, $trainingTypeId)
     {
-        $this->validate();
+        $key = "{$trainingDayId}_{$trainingTypeId}";
+        $this->validate([
+            "comment.$key" => 'nullable|string|max:500',
+        ]);
 
-        DB::table( 'training_attendances')
+        DB::table('training_attendances')
             ->where('training_day_id', $trainingDayId)
             ->where('user_id', auth()->id())
             ->where('training_type_id', $trainingTypeId)
-            ->update(['comment' => trim($this->comment)]
-        );
+            ->update(['comment' => trim($this->comment[$key])]);
 
-        $this->resetValues();
+        unset($this->comment[$key]);
     }
+
 
     public function isAttendanceMatch($training, $attendance)
     {

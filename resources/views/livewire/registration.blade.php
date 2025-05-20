@@ -1,4 +1,5 @@
 <div class="p-6 bg-gray-100 min-h-screen">
+    {{-- Youssouf Nait Salah - r1011105 --}}
     <div class="mb-6">
         <h2 class="text-3xl font-bold text-gray-800 mb-2">Seizoensinschrijvingen</h2>
         <p class="text-gray-600 text-sm max-w-2xl">
@@ -29,7 +30,7 @@
                     <div class="flex items-center space-x-4">
                         <span class="text-white text-sm px-3 py-1 rounded-full {{ $season->active ? 'bg-green-500' : 'bg-gray-500' }}">
                             @if($season->active)
-                                {{ $alreadyRegistered ? 'Actief Seizoen (Ingeschreven)' : 'Actief Seizoen (Niet ingeschreven)' }}
+                                {{ in_array($season->id, $alreadyRegisteredSeasons) ? 'Actief Seizoen (Ingeschreven)' : 'Actief Seizoen (Niet ingeschreven)' }}
                             @else
                                 Verlopen
                             @endif
@@ -45,8 +46,8 @@
                 <div x-show="open" x-collapse class="bg-white border-t">
                     <div class="p-6 space-y-4">
                         @if($season->active)
-                            @if(!$alreadyRegistered)
-                                <div>
+                            @if(!in_array($season->id, $alreadyRegisteredSeasons))
+                            <div>
                                     <label class="block font-semibold text-gray-700">Type lidmaatschap</label>
                                     <x-ttcw.form.select id="type"
                                                         wire:model="type" class="mt-1 p-2 w-60 border rounded">

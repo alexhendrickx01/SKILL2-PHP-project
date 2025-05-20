@@ -1,4 +1,4 @@
-@php use Illuminate\Support\Carbon; @endphp
+{{--Ömer Ünlü--}}
 <div class="overflow-x-auto">
     <div class="flex justify-between items-center">
         <div>
@@ -137,7 +137,7 @@
     <h1 class="text-center font-bold my-5 text-3xl">Gekochte Aankopen</h1>
     <div class="flex w-full flex-col gap-4 bg-gray-100 rounded-2xl p-3 overflow-hidden max-h-[500px] overflow-y-auto">
         <div class="overflow-hidden rounded-lg max-h-[500px] overflow-y-auto">
-            @foreach($this->groupedPurchases as $group)
+            @foreach($groupedPurchases as $group)
                 <div x-data="{ isExpanded: false }" class="bg-white shadow-sm rounded-lg mb-2">
                     <div class="flex items-center justify-between p-4 cursor-pointer" x-on:click="isExpanded = !isExpanded">
                         <div class="flex items-center gap-3">

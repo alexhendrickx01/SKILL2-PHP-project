@@ -1,3 +1,4 @@
+{{--Brent + Senne--}}
 @props([
     'color' => 'dark',  // default value is 'dark'
     'disabled' => false,  // default value is false
@@ -7,14 +8,14 @@
 @php
     $disabled = filter_var($disabled, FILTER_VALIDATE_BOOLEAN);
     $options = [
-        'dark' => 'bg-gray-800 hover:bg-gray-700 active:bg-gray-900 focus:border-gray-900 focus:ring-gray-300',
+        'dark' => 'bg-gray-800 hover:bg-gray-700 active:bg-gray-900 focus:outline-none',
 
-        'primary_filled' => 'bg-primary hover:bg-primary-dark active:bg-primary-darker focus:border-primary-dark focus:ring-primary-dark',
+        'primary_filled' => 'bg-primary hover:bg-primary-dark hover:shadow-md active:bg-primary-darker',
 
-        'secondary' => 'bg-white !text-[#7BBCC4] hover:bg-secondary/10 active:bg-secondary/20 focus:border-secondary focus:ring-secondary',
+        'secondary' => 'bg-white !text-[#7BBCC4] hover:bg-secondary/10 active:bg-secondary/20',
         'success' => 'bg-success hover:bg-success-dark active:bg-success-darker focus:border-success-dark focus:ring-success-dark',
-        'black2' => 'bg-black2 hover:bg-black2-dark active:bg-black2-darker focus:border-black2-dark focus:ring-black2-dark',
-        'secondary_filled' => 'bg-secondary hover:bg-secondary-darker active:bg-secondary-darker focus:border-secondary-dark focus:ring-secondary-dark',
+        'black2' => 'bg-black2 hover:bg-black2-dark active:bg-black2-darker focus:border-black2-dark',
+        'secondary_filled' => 'bg-secondary hover:bg-secondary-darker active:bg-secondary-darker focus:border-secondary-dark',
 
     ];
     $style = $options[$color] ?? $options['dark'];
@@ -29,7 +30,7 @@
         {{ $attributes->merge([
             'class' => "
                 $style
-                inline-flex items-center justify-center px-4 py-2 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest focus:outline-none focus:ring-2 focus:ring-offset-2 transition ease-in-out duration-150"
+                inline-flex items-center justify-center px-4 py-2 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest focus:outline-none focus:ring-0 focus:ring-offset-0 focus:border-transparent transition ease-in-out duration-150"
         ]) }}
     >
         {{ $slot }}
@@ -40,7 +41,8 @@
             'type' => 'submit',
             'class' => "
                 $style
-                inline-flex items-center justify-center px-4 py-2 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest focus:outline-none focus:ring-2 focus:ring-offset-2 transition ease-in-out duration-150"
+                inline-flex items-center justify-center px-4 py-2 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest 'focus:outline-none focus:ring-0 focus:ring-offset-0 focus:border-transparent'
+ transition ease-in-out duration-150"
         ]) }}
         {{ $disabled ? 'disabled' : '' }}
     >

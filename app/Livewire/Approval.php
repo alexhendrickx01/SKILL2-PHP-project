@@ -15,6 +15,7 @@ use Livewire\WithPagination;
 
 class Approval extends Component
 {
+    // Youssouf Nait Salah - r1011105
     use SweetAlertTrait;
     use WithPagination;
     public $registrations;
@@ -113,14 +114,13 @@ class Approval extends Component
         $activeSeasonId = $activeSeason ? $activeSeason->id : null;
         $prices = Price::where('seasonId', $activeSeasonId)->get()->keyBy('season_type_id');
 
-        // Use pagination here
         $approval = SeasonRegistration::where("season_id", $activeSeasonId)
-            ->paginate(10); // Adjust the number of items per page
+            ->paginate(10);
 
         return view('livewire.approval', [
             'seasonTypes' => $seasonTypes,
             'prices' => $prices,
-            'userRegistrations' => $approval,  // Now this will be paginated
+            'userRegistrations' => $approval,
         ]);
     }
 

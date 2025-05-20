@@ -7,17 +7,23 @@ use App\Models\Material;
 use App\Models\PersonGroupPurchase;
 use Auth;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
 use Livewire\Attributes\Validate;
 use Livewire\Form;
 
 class GroupPurchaseForm extends Form
 {
+    //Ömer Ünlü
     #[Validate('required', as: 'deadline')]
     public $deadline = null;
     #[Validate('required| max:150', as: 'description')]
     public $description = null;
     #[Validate('required|min:0', as: 'quantity')]
     public $quantity = null;
+
+    public $prices = [];
+
+
 
     public function addGroupPurchase()
     {
@@ -70,5 +76,22 @@ class GroupPurchaseForm extends Form
             'paid' => 0,
             'price' => null
         ]);
+    }
+
+    public function  savePrice( $groupPurchaseId, $materialId)
+    {
+        $key = "{$groupPurchaseId}_{$materialId}";
+
+        $this->validate([
+            "prices.$key" => 'required|numeric|min:0',
+        ]);
+
+        $price = $this->prices[$key];
+
+        DB::table('person_group_purchases')
+            ->where('user_id', auth()->user()->id)
+            ->where('group_purchase_id', $groupPurchaseId)
+            ->where('material_id', $materialId)
+            ->update(['price' => $price]);
     }
 }

@@ -1,5 +1,5 @@
 <?php
-
+//Senne Fabri - R0987051 & Omer Unlu
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;

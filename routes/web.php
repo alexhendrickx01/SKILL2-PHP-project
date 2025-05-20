@@ -1,6 +1,7 @@
 <?php
 // Alex Hendrickx
 
+use App\Livewire\Admin\Opponents;
 use App\Livewire\Admin\Seasons;
 use App\Livewire\Admin\GroupPurchase;
 use App\Http\Middleware\ProspectiveMember;
@@ -50,6 +51,7 @@ Route::middleware(['auth', Trainer::class, ActiveUser::class])->prefix('trainer'
 // Admin pagina's voor de interclubleider
 Route::middleware(['auth', InterclubLeader::class, ActiveUser::class])->prefix('admin')->name('admin.')->group(function () {
     Route::get('livescore', Livescore::class)->name('livescore');
+    Route::get('tegenstander', Opponents::class)->name('tegenstander');
 });
 
 

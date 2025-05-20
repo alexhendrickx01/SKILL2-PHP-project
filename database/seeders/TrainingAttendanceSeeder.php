@@ -1,7 +1,7 @@
 <?php
 
 namespace Database\Seeders;
-
+//Senne Fabri - R0987051 & Omer Unlu
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;

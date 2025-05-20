@@ -11,8 +11,13 @@ class Game extends Model
 
     protected $fillable = ['selection_id', 'opponent_person_id', 'home_score', 'away_score', 'order'];
 
+    public function opponent_people()
+    {
+        return $this->belongsTo(OpponentPerson::class);
+    }
+
     public function selection()
     {
-        return $this->belongsTo(Selection::class, 'selection_id');
+        return $this->belongsTo(Selection::class);
     }
 }

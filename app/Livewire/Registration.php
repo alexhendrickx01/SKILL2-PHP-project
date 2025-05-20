@@ -5,29 +5,33 @@ namespace App\Livewire;
 use App\Models\SeasonRegistration;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Layout;
+use Livewire\Attributes\Validate;
 use Livewire\Component;
 use App\Models\Season;
 use App\Models\SeasonType;
 use App\Models\Price;
 use Livewire\WithPagination;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Mail\Mailables\Address;
+use App\Mail\RegisterMail;
 
 class Registration extends Component
 {
+    // Youssouf Nait Salah - r1011105
     use WithPagination;
-    public $selectedType;
+
+    #[Validate('required')]
     public $type;
     public $remarks = '';
     public $perPage = 5;
 
-    public $alreadyRegistered;
+    public $alreadyRegisteredSeasons = [];
 
     public function mount()
     {
-        $this->alreadyRegistered = SeasonRegistration::where('user_id', auth()->id())
-            ->whereHas('season', function ($query) {
-                $query->where('active', true);
-            })
-            ->exists();
+        $this->alreadyRegisteredSeasons = SeasonRegistration::where('user_id', auth()->id())
+            ->pluck('season_id')
+            ->toArray();
     }
 
 
@@ -64,7 +68,24 @@ class Registration extends Component
             'registration_date' => now(),
         ]);
 
-        $this->alreadyRegistered = true;
+        $user = auth()->user();
+        $type = SeasonType::find($this->type);
+        // send email
+        $template = new RegisterMail([
+            'fromName' => 'TTC Westel',
+            'fromEmail' => 'ttcwestel@example.com',
+            'subject' => 'Registratie nieuw seizoen - TTC Westel',
+            'name' => $user->name,
+            'email' => $user->email,
+            'remarks' => $this->remarks,
+            'season' => $activeSeason,
+            'type' => $type
+        ]);
+        $to = new Address($user->email, $user->name);
+        Mail::to($to)
+            ->send($template);
+
+        $this->alreadyRegisteredSeasons[] = $activeSeason->id;
 
         $this->dispatch('swal:toast', [
             'background' => 'success',

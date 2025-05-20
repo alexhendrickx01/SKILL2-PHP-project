@@ -12,4 +12,9 @@ class OpponentPerson extends Model
     {
         return $this->hasMany(Game::class);
     }
+
+    public function opponent()
+    {
+        return $this->belongsTo(Opponent::class);
+    }
 }
