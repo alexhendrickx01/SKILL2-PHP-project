@@ -6,17 +6,18 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
+    // Youssouf Nait Salah - r1011105
     /**
      * Run the migrations.
      */
     public function up(): void
     {
         Schema::create('prices', function (Blueprint $table) {
-            $table->id(); // Voegt een auto-incrementing 'id' kolom toe
+            $table->id();
             $table->foreignId('season_type_id')->constrained('season_types')->cascadeOnDelete();
             $table->foreignId('seasonId')->constrained('seasons')->cascadeOnDelete();
             $table->double('price')->notNull();
-            $table->unique(['season_type_id', 'seasonId']); // Zorgt ervoor dat de combinatie uniek is
+            $table->unique(['season_type_id', 'seasonId']);
             $table->timestamps();
         });
     }

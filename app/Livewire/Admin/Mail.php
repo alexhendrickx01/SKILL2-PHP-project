@@ -11,6 +11,7 @@ use Livewire\WithPagination;
 
 class Mail extends Component
 {
+    // Youssouf Nait Salah - r1011105
     use WithPagination;
     use SweetAlertTrait;
 

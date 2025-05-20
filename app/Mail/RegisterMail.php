@@ -12,6 +12,7 @@ use Illuminate\Queue\SerializesModels;
 
 class RegisterMail extends Mailable
 {
+    // Youssouf Nait Salah - r1011105
     use Queueable, SerializesModels;
 
     public $data;

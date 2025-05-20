@@ -1,4 +1,5 @@
 <div class="m-0 p-0 bg-gray-50 min-h-screen">
+    {{-- Youssouf Nait Salah - r1011105 --}}
     @php
         $showModal = $showModal ?? false;
     @endphp
@@ -63,12 +64,10 @@
     <div class="container mx-auto p-8 space-y-6">
         <h2 class="text-2xl font-bold text-center mb-8">Inschrijvingen</h2>
 
-        <!-- Iterate over each season type -->
         @foreach ($seasonTypes as $seasonType)
             <div class="mb-8">
                 <h3 class="text-xl font-semibold text-gray-700 mb-4">{{ $seasonType->name ?? 'Unknown Season Type' }}</h3>
 
-                <!-- Check if there are user registrations for this season type -->
                 @php
                     $registrationsForType = $userRegistrations->where('season_type_id', $seasonType->id);
                 @endphp
@@ -78,7 +77,7 @@
                         <span class="text-base">Er zijn geen leden voor dit seizoens type.</span>
                     </div>
                 @else
-                    <!-- Iterate over user registrations -->
+
                     @foreach ($registrationsForType as $registration)
                         <div class="bg-white shadow-lg rounded-lg p-6 border border-gray-200 mb-6 flex items-center justify-between hover:shadow-xl transition-all">
                             <!-- User Info -->
@@ -92,7 +91,6 @@
                                 </div>
                             </div>
 
-                            <!-- Center the price and align buttons to the right -->
                             <div class="flex items-center space-x-6 ml-auto">
                                 <p class="text-gray-600 text-center">Prijs: €{{ $prices[$registration->season_type_id]->price ?? '€?' }}</p>
 

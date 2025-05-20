@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
+    // Youssouf Nait Salah - r1011105
     /**
      * Run the migrations.
      */
