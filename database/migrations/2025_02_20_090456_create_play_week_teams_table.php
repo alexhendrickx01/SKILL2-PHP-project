@@ -20,6 +20,7 @@ return new class extends Migration
             $table->boolean('home')->default(true);
             $table->foreignId('opponent_id');
             $table->timestamps();
+            $table->unique(['team_id', 'play_week_id']);
         });
     }
 
