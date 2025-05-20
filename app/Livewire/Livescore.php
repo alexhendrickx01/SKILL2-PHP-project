@@ -18,7 +18,6 @@ class Livescore extends Component
     public $today;
 
     // Kalender
-    public $opponentName;
     public $currentMonth;
     public $currentYear;
     public $selectedDate;
@@ -225,7 +224,7 @@ class Livescore extends Component
                 $this->opponentMap[$selection->id] = $game->opponent_person_id;  // <-- hier toevoegen
             } else {
                 // Optioneel: als er geen game is, vul je opponentMap met een default tegenstander
-                if (!empty($this->opponentPlayers)) {
+                if ($this->opponentPlayers->isNotEmpty()) {
                     $this->opponentMap[$selection->id] = $this->opponentPlayers->first()->id;
                 }
             }
