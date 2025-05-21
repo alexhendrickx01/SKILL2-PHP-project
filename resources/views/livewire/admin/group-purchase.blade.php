@@ -1,4 +1,3 @@
-<!-- livewire.admin.group-purchase.blade.php -->
 <div>
     <div class="overflow-x-auto">
         <div class="flex justify-between items-center">
@@ -8,7 +7,6 @@
             </div>
         </div>
 
-        <!-- Improved Modal Implementation -->
         @if($showModal2)
             <div class="fixed inset-0 z-50 overflow-auto bg-gray-800 bg-opacity-75 flex items-center justify-center">
                 <div class="bg-white rounded-lg shadow-xl max-w-2xl w-full mx-4">
