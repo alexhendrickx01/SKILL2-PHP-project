@@ -127,9 +127,18 @@ class TeamArrangement extends Component
      */
     public function generateTeams(): void
     {
-        $players = $this->fetchPlayers(); // fetchPlayers method to get players
+        $players = collect($this->fetchPlayers()); // fetchPlayers method to get players - convert array to collection
         $teams = Team::orderBy('name')->get();
         $positions = 4; // Max players per team
+
+        // Define minimum player_index for each team
+        $teamMinPlayerIndex  = [
+            'A' => 1,
+            'B' => 5,
+            'C' => 9,
+            'D' => 13,
+            'E' => 17,
+        ];
         /** Distribute players following the rules
          * 1. Each team has max 4 players
          * 2. Players are sorted by player_index
@@ -138,15 +147,20 @@ class TeamArrangement extends Component
         // Initialize teamPlayers array
         foreach ($teams as $team) {
             $this->teamPlayers[$team->id] = [];
-        }
+            $teamLetter = substr($team->name, -1); // Get the team letter (A, B, C, D, or E)
+            $minIndex = $teamMinPlayerIndex[$teamLetter] ?? 1; // Default to 1 if not found
 
-        // Distribute players across teams
-        foreach ($players as $player) {
-            foreach ($teams as $team) {
-                if (count($this->teamPlayers[$team->id]) < $positions) {
-                    $this->teamPlayers[$team->id][] = $player;
-                    break; // Move to the next player
-                }
+            // Filter eligible players for this team based on their player_index
+            $eligiblePlayers = $players->filter(function($player) use ($minIndex) {
+                return $player['index'] >= $minIndex; // Use 'index' instead of 'player_index'
+            });
+
+            // Get the eligible players for this team
+            $teamEligiblePlayers = $eligiblePlayers->take($positions)->toArray();
+
+            // Add the eligible players to the team
+            foreach ($teamEligiblePlayers as $player) {
+                $this->teamPlayers[$team->id][] = $player;
             }
         }
         $this->showTeamData = true;
@@ -222,11 +236,35 @@ class TeamArrangement extends Component
      */
     public function openModal($teamId): void
     {
-        $team = Team::findOrFail($teamId); // Fetch the team or throw an exception if not found
-        $this->currentTeamId = $team->id; // Set the current team ID
-        $this->currentTeamName = $team->name; // Set the team name
-        $this->availablePlayers = $this->fetchPlayers($this->getAllTeamPlayerIds()); // Load available players
-        $this->showModal = true; // Show the modal
+        $team = Team::findOrFail($teamId);
+        $this->currentTeamId = $team->id;
+        $this->currentTeamName = $team->name;
+
+        // Determine the minimum player_index for this team
+        $teamMinPlayerIndex = [
+            'A' => 1,
+            'B' => 5,
+            'C' => 9,
+            'D' => 13,
+            'E' => 17,
+        ];
+        $teamLetter = substr($team->name, -1);
+        $minIndex = $teamMinPlayerIndex[$teamLetter] ?? 1;
+
+        // Get all players already assigned to teams
+        $assignedPlayerIds = $this->getAllTeamPlayerIds();
+
+        // Get available players, excluding those already assigned
+        $allPlayers = collect($this->fetchPlayers());
+        $this->availablePlayers = $allPlayers
+            ->filter(function($player) use ($minIndex, $assignedPlayerIds) {
+                // Filter by minimum index and exclude already assigned players
+                return $player['index'] >= $minIndex && !in_array($player['id'], $assignedPlayerIds);
+            })
+            ->values()
+            ->toArray();
+
+        $this->showModal = true;
     }
 
     protected function loadAvailablePlayers(): void
