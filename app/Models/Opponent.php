@@ -16,4 +16,6 @@ class Opponent extends Model
     {
         return $this->hasMany(OpponentPerson::class, 'opponent_id');
     }
+
+
 }
