@@ -76,7 +76,7 @@
                         @endforeach
 
                         <p class="text-left font-bold mt-4">
-                            Totale prijs: {{ $total }} €
+                            Totale prijs: {{ $total }} &euro;
                         </p>
                     </div>
 
