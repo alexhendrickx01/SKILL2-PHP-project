@@ -56,8 +56,8 @@
     </div>
 
     <!-- Formulier voor aanwezigheid en opmerking -->
-    <div x-show="showForm" class="bg-gray-400 rounded-2xl p-3 overflow-hidden  transition-all duration-300">
-        <div class="space-y-4 overflow-y-auto max-h-[410px]">
+    <div x-show="showForm" class="bg-gray-400 rounded-2xl p-3 overflow-hidden  transition-all duration-300 overflow-y-auto max-h-[410px]">
+        <div class="space-y-4 ">
             @foreach($playweekTeams as $playweekTeam)
                 <div class="bg-white shadow-md rounded-lg p-4 border border-gray-300">
                     <div class="flex justify-between items-start border-b pb-2 mb-2">
