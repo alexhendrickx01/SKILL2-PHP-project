@@ -169,7 +169,7 @@
                                 <label class="block text-sm font-semibold mb-1">
                                     {{ $player->user->first_name }} {{ $player->user->last_name }}
                                 </label>
-                                <select wire:model.defer="opponentMap.{{ $player->id }}" class="w-full mb-1 border rounded px-2 py-1">
+                                <select wire:model="opponentMap.{{ $player->id }}" class="w-full mb-1 border rounded px-2 py-1">
                                     <option value="">Selecteer tegenstander</option>
                                     @foreach($opponentPlayers as $opponent)
                                         <option value="{{ $opponent->id }}">
