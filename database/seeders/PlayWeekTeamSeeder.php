@@ -187,8 +187,8 @@ class PlayWeekTeamSeeder extends Seeder
                 'team_id' => 4,
                 'play_day' => '2025-04-12',
                 'play_hour' => '19:00:00',
-                'home' => false,
-                'opponent_id' => 6,
+                'home' => true,
+                'opponent_id' => 2,
             ],
         ]);
     }
