@@ -169,10 +169,8 @@
         <div class="w-1/5 p-4">
             <div>
                 <div>
-                    <p class="font-bold text-xl pb-4">Klassementen</p>
-                    <div class="mb-6">
-                        {{--Filters hier--}}
-                    </div>
+                    <p class="font-bold text-xl mb-2">Klassementen</p>
+                    <div class="py-4" style="visibility: hidden; height: 76px;">
                 </div>
                 <x-ttcw.section>
                     <!-- Scrollbare container toegevoegd rondom de tabel -->

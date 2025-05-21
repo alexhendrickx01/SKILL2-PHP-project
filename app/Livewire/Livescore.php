@@ -109,7 +109,7 @@ class Livescore extends Component
             ->orderBy('play_hour')
             ->get()
             ->groupBy('play_day')
-            ->first();
+            ->first() ?? collect(); // <-- fallback naar lege Collection
     }
 
     private function generateCalendarDays()
