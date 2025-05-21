@@ -35,12 +35,12 @@ class Users extends Component
         $fullName = "$user->first_name $user->last_name";
 
         if ($user->active) {
-            $this->swalToast("<b><i>$fullName</i></b> has been activated",
+            $this->swalToast("<b><i>$fullName</i></b> is nu geactiveerd",
                 'info', [
                     'icon' => 'success'
                 ]);
         } else {
-            $this->swalToast("<b><i>$fullName</i></b> has been deactivated",
+            $this->swalToast("<b><i>$fullName</i></b> is nu gedeactiveerd",
                 'info', [
                     'icon' => 'info'
                 ]);
