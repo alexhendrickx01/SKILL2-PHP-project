@@ -51,7 +51,7 @@
                         <p><strong>Startuur:</strong> {{ \Carbon\Carbon::parse($match->play_hour)->translatedFormat('H:i') }}</p>
                     </div>
                     @if($match->home == 1)
-                        <button wire:click="openModal({{ $match->id }})" class="mt-3 px-3 py-1 bg-error rounded-md text-white">Bekijk</button>
+                        <button wire:click="openModal({{ $match->play_week_id }}, {{ $match->team_id }})" class="mt-3 px-3 py-1 bg-error rounded-md text-white">Bekijk</button>
                     @endif
                 </div>
             @endforeach
@@ -61,7 +61,6 @@
     @endif
 
 {{--    modal--}}
-
     @if($showModal && $selectedMatch)
         <div class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
             <div class="bg-white p-6 rounded shadow-lg relative">
