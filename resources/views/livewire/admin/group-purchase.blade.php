@@ -195,8 +195,7 @@
                                             color="custom"
                                             class="z-10"
                                             :checked="$purchase->paid == 1"
-                                            wire:click="togglePaid({{ $purchase->id }})"
-                                        />
+                                            wire:click="paid({{ $purchase->user_id }}, {{ $purchase->group_purchase_id }}, {{ $purchase->material_id }})"/>
                                     </div>
                                 </div>
                             @endforeach
