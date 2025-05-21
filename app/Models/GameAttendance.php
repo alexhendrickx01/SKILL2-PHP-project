@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class GameAttendance extends Model
 {
-    protected $guarded = ['id', 'remark'];
+    protected $guarded = ['id'];
 
     public function user()
     {

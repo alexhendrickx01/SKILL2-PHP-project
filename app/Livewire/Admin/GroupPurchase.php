@@ -14,13 +14,14 @@ use Livewire\Component;
 class GroupPurchase extends Component
 {
 //Ömer Ünlü
-use SweetAlertTrait;
+    use SweetAlertTrait;
 
     public $sortColumn = 'name';
     public $sortOrder = 'asc';
     public $showModal2 = false;
     public  $groupPurchaseId;
     public GroupPurchaseForm $groupPurchaseForm;
+    public $openedGroupPurchase = null;
 
 
 
@@ -41,6 +42,15 @@ use SweetAlertTrait;
     {
         $this->groupPurchaseId = $groupPurchaseId;
         $this->showModal2 = true;
+    }
+
+    public function updated($name, $value)
+    {
+        // Reset any necessary state variables when modal is closed
+        if ($name === 'showModal2' && $value === false) {
+            $this->groupPurchaseId = null;
+            $this->groupPurchaseForm->reset();
+        }
     }
 
     public function paid( $userId, $groupPurchaseId, $materialId )
@@ -103,13 +113,13 @@ use SweetAlertTrait;
             ->orderBy($this->sortColumn, $this->sortOrder)
             ->get();
 
-            $validPurchases = $groupPurchases
-                ->groupBy('groupPurchase.id')
-                ->filter(function ($group) {
-                    $first = $group->first();
-                    return Carbon::today()->lt(Carbon::parse($first->groupPurchase->deadline));
-                })
-                ->map(fn($group) => $group->first());
+        $validPurchases = $groupPurchases
+            ->groupBy('groupPurchase.id')
+            ->filter(function ($group) {
+                $first = $group->first();
+                return Carbon::today()->lt(Carbon::parse($first->groupPurchase->deadline));
+            })
+            ->map(fn($group) => $group->first());
 
         $groupedPurchases = PersonGroupPurchase::query()
             ->with(['user', 'material', 'groupPurchase'])
