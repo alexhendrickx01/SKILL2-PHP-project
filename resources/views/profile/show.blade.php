@@ -1,5 +1,5 @@
-{{--Senne Fabri - R0987051--}}<
-x-t-t-c-westel-layout>
+{{--Senne Fabri - R0987051--}}
+<x-t-t-c-westel-layout :showName="2">
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
             Profiel
