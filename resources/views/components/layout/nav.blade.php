@@ -1,4 +1,4 @@
-{{--Senne Fabri - R0987051--}}
+{{--Senne Fabri - R0987051 & Alex Hendrickx - R0892196--}}
 <nav x-data="{ mobileMenuOpen: false }" class="container mx-auto p-4 flex flex-wrap items-center justify-between z-40 relative">
     {{-- left navigation --}}
     <div class="flex items-center space-x-2">
