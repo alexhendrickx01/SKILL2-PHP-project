@@ -37,7 +37,7 @@ class CreateNewUser implements CreatesNewUsers
             'email' => $input['email'],
             'password' => Hash::make($input['password']),
             'telephone_number' => $input['phonenumber'],
-            'type_id' => 1,
+            'type_id' => 2,
         ]);
     }
 }
