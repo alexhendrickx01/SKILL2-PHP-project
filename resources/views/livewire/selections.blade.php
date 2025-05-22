@@ -1,6 +1,5 @@
 <div>
     <div class="flex flex-col gap-4 items-center">
-        <h1 class="font-bold text-3xl">Ploegopstelling beheren</h1>
         <div class="text-1xl">
             {{-- toont huidige datum in dag, maand --}}
             <p>Vandaag is het {{ \Carbon\Carbon::now()->locale('nl')->translatedFormat('j F') }}.</p>

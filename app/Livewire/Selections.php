@@ -8,7 +8,7 @@ use Livewire\Attributes\Layout;
 use Livewire\Component;
 use App\Livewire\Forms\SelectionsForm;
 
-#[Layout('layouts.ttc-westel-layout', ['developer' => 'naam - Rxxxxx','title' => 'Inschrijvingen keuren'])]
+#[Layout('layouts.ttc-westel-layout', ['developer' => 'Brent Paessens - R0888481','title' => 'Ploegopstelling beheren'])]
 class Selections extends Component
 {
     use sweetAlertTrait;

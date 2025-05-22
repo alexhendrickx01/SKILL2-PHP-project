@@ -2,7 +2,6 @@
 <div class="flex items-start">
     <div class="w-4/5 p-4">
         <div>
-            <p class="font-bold text-xl">Tegenstanders</p>
             <p class="text-lg font-medium">Datum competitie</p>
         </div>
         <div class="flex gap-4 pb-4">
