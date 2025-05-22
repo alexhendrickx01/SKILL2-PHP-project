@@ -90,9 +90,9 @@ class SeasonRegistrationSeeder extends Seeder
                 'user_id' => $userId,
                 'season_id' => $activeSeasonId, // Use the dynamically retrieved active season ID
                 'description' => 'current members of TTC Westel',
-                'payment_date' => now()->toDateString(),
+                'payment_date' => null,
                 'registration_date' => now()->toDateString(),
-                'approval_date' => null,
+                'approval_date' => now()->toDateString(),
                 'ranking_id' => $rankingId,
                 'season_type_id' => 3, // competitive
             ];
