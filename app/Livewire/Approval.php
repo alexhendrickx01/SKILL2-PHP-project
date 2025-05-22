@@ -18,10 +18,14 @@ class Approval extends Component
     // Youssouf Nait Salah - r1011105
     use SweetAlertTrait;
     use WithPagination;
-    public $registrations;
 
+    public $registrations;
     public $changes = [];
     public $showModal = false;
+
+    // Pagination properties per season type
+    public $currentPage = [];
+    public $perPage = 5;
 
     public function submitChanges()
     {
@@ -104,7 +108,20 @@ class Approval extends Component
         }
     }
 
+    public function loadMore($seasonTypeId)
+    {
+        if (!isset($this->currentPage[$seasonTypeId])) {
+            $this->currentPage[$seasonTypeId] = 1;
+        }
+        $this->currentPage[$seasonTypeId]++;
+    }
 
+    public function loadPrevious($seasonTypeId)
+    {
+        if (isset($this->currentPage[$seasonTypeId]) && $this->currentPage[$seasonTypeId] > 1) {
+            $this->currentPage[$seasonTypeId]--;
+        }
+    }
 
     #[Layout("layouts.ttc-westel-layout")]
     public function render()
@@ -114,15 +131,39 @@ class Approval extends Component
         $activeSeasonId = $activeSeason ? $activeSeason->id : null;
         $prices = Price::where('seasonId', $activeSeasonId)->get()->keyBy('season_type_id');
 
-        $approval = SeasonRegistration::where("season_id", $activeSeasonId)
-            ->paginate(10);
+        // Get all registrations for the active season
+        $allRegistrations = SeasonRegistration::where("season_id", $activeSeasonId)
+            ->with(['user', 'season'])
+            ->get()
+            ->groupBy('season_type_id');
+
+        // Prepare paginated data per season type
+        $paginatedRegistrations = [];
+        foreach ($seasonTypes as $seasonType) {
+            $registrationsForType = $allRegistrations->get($seasonType->id, collect());
+
+            // Initialize current page if not set
+            if (!isset($this->currentPage[$seasonType->id])) {
+                $this->currentPage[$seasonType->id] = 1;
+            }
+
+            $currentPage = $this->currentPage[$seasonType->id];
+            $offset = ($currentPage - 1) * $this->perPage;
+
+            $paginatedRegistrations[$seasonType->id] = [
+                'data' => $registrationsForType->slice($offset, $this->perPage),
+                'currentPage' => $currentPage,
+                'totalPages' => ceil($registrationsForType->count() / $this->perPage),
+                'total' => $registrationsForType->count(),
+                'hasMore' => $registrationsForType->count() > ($currentPage * $this->perPage),
+                'hasPrevious' => $currentPage > 1
+            ];
+        }
 
         return view('livewire.approval', [
             'seasonTypes' => $seasonTypes,
             'prices' => $prices,
-            'userRegistrations' => $approval,
+            'paginatedRegistrations' => $paginatedRegistrations,
         ]);
     }
-
 }
-

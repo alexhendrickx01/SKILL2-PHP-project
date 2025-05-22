@@ -3,7 +3,7 @@
     @php
         $showModal = $showModal ?? false;
     @endphp
-    <!-- Header Section -->
+        <!-- Header Section -->
     <div class="bg-white">
         <div class="text-left p-6 bg-gray-100">
             <h1 class="text-3xl font-bold text-gray-800">Inschrijvingen Keuren</h1>
@@ -11,9 +11,9 @@
                 Gebruik deze pagina om inschrijvingen en betalingen goed te keuren voor het huidige seizoen.
             </p>
             <x-ttcw.form.button
-                                class="mt-8 bg-red-600 hover:bg-red-800 text-white px-6 py-3 rounded-md shadow-md text-lg"
-                                wire:click="$set('showModal', true)"
-                                :disabled="empty($changes)">
+                class="mt-8 bg-red-600 hover:bg-red-800 text-white px-6 py-3 rounded-md shadow-md text-lg"
+                wire:click="$set('showModal', true)"
+                :disabled="empty($changes)">
                 Veranderingen Toepassen
             </x-ttcw.form.button>
 
@@ -31,7 +31,7 @@
                                         <p class="text-sm text-gray-600">{{ $change['payment']['season'] }}</p>
                                         <div class="flex items-center justify-between mt-2">
                                             <span>Betaald:</span>
-                                            <x-ttcw.form.toggle-switch :checked="$change['payment']['new']" disabled />
+                                            <x-ttcw.form.toggle-switch color="custom" :checked="$change['payment']['new']" disabled />
                                         </div>
                                     </div>
                                 @endif
@@ -42,7 +42,7 @@
                                         <p class="text-sm text-gray-600">{{ $change['approval']['season'] }}</p>
                                         <div class="flex items-center justify-between mt-2">
                                             <span>Goedgekeurd:</span>
-                                            <x-ttcw.form.toggle-switch :checked="$change['approval']['new']" disabled />
+                                            <x-ttcw.form.toggle-switch color="custom" :checked="$change['approval']['new']" disabled />
                                         </div>
                                     </div>
                                 @endif
@@ -69,15 +69,22 @@
                 <h3 class="text-xl font-semibold text-gray-700 mb-4">{{ $seasonType->name ?? 'Unknown Season Type' }}</h3>
 
                 @php
-                    $registrationsForType = $userRegistrations->where('season_type_id', $seasonType->id);
+                    $registrationData = $paginatedRegistrations[$seasonType->id] ?? ['data' => collect(), 'total' => 0];
+                    $registrationsForType = $registrationData['data'];
+                    $totalRegistrations = $registrationData['total'];
+                    $currentPage = $registrationData['currentPage'] ?? 1;
+                    $totalPages = $registrationData['totalPages'] ?? 1;
+                    $hasMore = $registrationData['hasMore'] ?? false;
+                    $hasPrevious = $registrationData['hasPrevious'] ?? false;
                 @endphp
-                @if ($registrationsForType->isEmpty())
+
+                @if ($totalRegistrations == 0)
                     <div class="flex items-center space-x-3 bg-gray-100 border border-gray-300 rounded-lg p-4 text-gray-700 shadow-sm">
                         <x-heroicon-o-information-circle class="w-6 h-6 text-blue-500" />
                         <span class="text-base">Er zijn geen leden voor dit seizoens type.</span>
                     </div>
                 @else
-
+                    <!-- Display current registrations -->
                     @foreach ($registrationsForType as $registration)
                         <div class="bg-white shadow-lg rounded-lg p-6 border border-gray-200 mb-6 flex items-center justify-between hover:shadow-xl transition-all">
                             <!-- User Info -->
@@ -97,7 +104,7 @@
                                 <div class="flex items-center space-x-2">
                                     <p class="text-gray-600">Betaald:</p>
                                     <x-ttcw.form.toggle-switch color="custom" :checked="!is_null($registration->payment_date)"
-                                                               wire:model="togglePayment({{ $registration->user_id }})" />
+                                                               wire:click="togglePayment({{ $registration->user_id }})" />
                                 </div>
                                 <div class="flex items-center space-x-2">
                                     <p class="text-gray-600">Goedgekeurd:</p>
@@ -107,11 +114,48 @@
                             </div>
                         </div>
                     @endforeach
+
+                    <!-- Pagination for this season type -->
+                    <!-- Pagination for this season type -->
+                    @if ($totalPages > 1)
+                        <div class="flex justify-between items-center mt-6 p-5 bg-white border border-gray-200 rounded-lg shadow-sm">
+                            <div class="flex items-center space-x-2">
+                                <span class="text-sm font-medium text-gray-700">
+                                    Pagina {{ $currentPage }} van {{ $totalPages }}
+                                </span>
+                                                    <span class="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded-full">
+                                    {{ $totalRegistrations }} totaal
+                                </span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                @if ($hasPrevious)
+                                    <x-ttcw.form.button
+                                        color="secondary"
+                                        class="flex items-center space-x-2 px-4 py-2 text-sm font-medium"
+                                        wire:click="loadPrevious({{ $seasonType->id }})">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                                        </svg>
+                                        <span>Vorige</span>
+                                    </x-ttcw.form.button>
+                                @endif
+
+                                @if ($hasMore)
+                                    <x-ttcw.form.button
+                                        color="primary_filled"
+                                        class="flex items-center space-x-2 px-4 py-2 text-sm font-medium"
+                                        wire:click="loadMore({{ $seasonType->id }})">
+                                        <span>Volgende</span>
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                        </svg>
+                                    </x-ttcw.form.button>
+                                @endif
+                            </div>
+                        </div>
+                    @endif
                 @endif
             </div>
         @endforeach
-        <div class="mt-8">
-            {{ $userRegistrations->links() }}
-        </div>
     </div>
 </div>
