@@ -193,10 +193,23 @@ class TeamArrangement extends Component
     }
     public function saveTeams(): void
     {
+        // Check if all teams are empty
+        $allTeamsEmpty = collect($this->teamPlayers)->every(fn($players) => count($players) === 0);
+
+        if ($allTeamsEmpty) {
+            $this->swalToast("Er zijn geen wijzigingen aangebracht.", 'info', ['icon' => 'info']);
+            return; // Stop the save operation
+        }
+
         foreach ($this->teamPlayers as $teamId => $players) {
+            // Skip validation for teams with 0 players
+            if (count($players) === 0) {
+                continue; // Skip this team
+            }
             // Check if the team has fewer than 4 players
             if (count($players) < 4) {
-                $this->swalToast("Ploeg $teamId moet minstens 4 spelers hebben om op te slaan.", 'error', ['icon' => 'error']);
+                $teamLetter = Team::find($teamId)?->name[-1] ?? $teamId;
+                $this->swalToast("Ploeg $teamLetter moet minstens 4 spelers hebben om op te slaan.", 'error', ['icon' => 'error']);
                 return; // Stop the save operation
             }
         }
