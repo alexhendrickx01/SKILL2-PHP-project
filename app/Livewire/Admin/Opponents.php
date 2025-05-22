@@ -67,7 +67,7 @@ class Opponents extends Component
         }
 
         $this->showModal = false;
-        $this->swalToast("The record <b><i>{$this->form->opponent_id}</i></b> has been added", 'success', [
+        $this->swalToast("De tegenstander <b><i>{$this->form->opponent_id}</i></b> is toegevoegd", 'success', [
             'icon' => 'success'
         ]);
     }
