@@ -8,7 +8,7 @@
                 <!-- Datum -->
                 <div class="w-1/3">
 
-                    <label for="date" class="block text-sm font-medium text-gray-700">Datum*</label>
+                    <label for="date" class="block text-gray-700">Datum*</label>
                     <input wire:model="form.date" id="date" type="date" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
                 </div>
 
