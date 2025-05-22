@@ -45,23 +45,29 @@ class Livescore extends Component
     }
 
     // Modal
-    public function openModal($matchId)
+    public function openModal($playWeekId, $teamId)
     {
-        $this->selectedMatch = PlayWeekTeam::with('team', 'opponent')->find($matchId);
-        $this->opponentPlayers = $this->selectedMatch->opponent->opponent_people()->get();
+        $this->selectedMatch = PlayWeekTeam::with(['team', 'opponent'])
+            ->where('play_week_id', $playWeekId)
+            ->where('team_id', $teamId)
+            ->first();
+
         if ($this->selectedMatch) {
-            $this->selectedPlayers = Selection::with(['user.seasonRegistration.ranking'])
+            $this->selectedPlayers = Selection::with('user')
                 ->where('team_id', $this->selectedMatch->team_id)
                 ->where('play_week_id', $this->selectedMatch->play_week_id)
                 ->get();
+
+            $this->opponentPlayers = $this->selectedMatch->opponent?->opponent_people()->get() ?? collect();
+
+            $this->loadExistingScores();
+            $this->showModal = true;
+            $this->modalView = 'info';
         } else {
             $this->selectedPlayers = collect();
+            $this->opponentPlayers = collect();
+            $this->showModal = false;
         }
-
-        $this->loadExistingScores();
-        $this->showModal = true;
-        $this->modalView = 'info';
-
     }
 
     public function closeModal()
@@ -97,27 +103,13 @@ class Livescore extends Component
     {
         $this->selectedDate = $date;
 
-        // Haal de wedstrijden op voor de geselecteerde dag
         $this->nextMatch = PlayWeekTeam::with('opponent', 'team')
-            ->whereDate('play_day', $date)
+            ->whereDate('play_day', '>=', $date)
+            ->orderBy('play_day')
             ->orderBy('play_hour')
-            ->get();
-
-        // Als er geen wedstrijden zijn op de geselecteerde dag, kijk naar de eerstvolgende dag
-        if ($this->nextMatch->isEmpty()) {
-            $nextMatchDay = PlayWeekTeam::with('opponent', 'team')
-                ->whereDate('play_day', '>', $date)
-                ->orderBy('play_day')
-                ->orderBy('play_hour')
-                ->first();
-
-            if ($nextMatchDay) {
-                $this->nextMatch = PlayWeekTeam::with('opponent', 'team')
-                    ->whereDate('play_day', $nextMatchDay->play_day)
-                    ->orderBy('play_hour')
-                    ->get();
-            }
-        }
+            ->get()
+            ->groupBy('play_day')
+            ->first();
     }
 
     private function generateCalendarDays()
@@ -184,26 +176,27 @@ class Livescore extends Component
                 }
             }
         }
-
-        session()->flash('success', 'Games zijn opgeslagen!');
         $this->modalView = 'info';
     }
 
-    public function openScoreView($matchId)
+    public function openScoreView($playWeekId, $teamId)
     {
-        $this->selectedMatch = PlayWeekTeam::with('team', 'opponent')->find($matchId);
+        $this->selectedMatch = PlayWeekTeam::with(['team', 'opponent'])
+            ->where('play_week_id', $playWeekId)
+            ->where('team_id', $teamId)
+            ->first();
 
         if ($this->selectedMatch) {
-            $this->selectedPlayers = Selection::with(['user.seasonRegistration.ranking'])
+            $this->selectedPlayers = Selection::with('user.seasonRegistration.ranking')
                 ->where('team_id', $this->selectedMatch->team_id)
                 ->where('play_week_id', $this->selectedMatch->play_week_id)
                 ->get();
+
+            $this->loadExistingScores();
+            $this->modalView = 'view';
         } else {
             $this->selectedPlayers = collect();
         }
-
-        $this->loadExistingScores();
-        $this->modalView = 'view';
     }
 
     public function loadExistingScores()
@@ -221,12 +214,7 @@ class Livescore extends Component
                     'away' => $game->away_score,
                     'opponent' => $game->opponent_person_id,
                 ];
-                $this->opponentMap[$selection->id] = $game->opponent_person_id;  // <-- hier toevoegen
-            } else {
-                // Optioneel: als er geen game is, vul je opponentMap met een default tegenstander
-                if ($this->opponentPlayers->isNotEmpty()) {
-                    $this->opponentMap[$selection->id] = $this->opponentPlayers->first()->id;
-                }
+                $this->opponentMap[$selection->id] = $game->opponent_person_id;
             }
         }
     }

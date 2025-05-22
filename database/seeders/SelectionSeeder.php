@@ -221,9 +221,7 @@ class SelectionSeeder extends Seeder
                 'user_id' => 34,
                 'team_id' => 4,
                 'play_week_id' => 13,
-            ],
-
-            [
+            ],[
                 'user_id' => 8,
                 'team_id' => 1,
                 'play_week_id' => 14,
@@ -306,34 +304,19 @@ class SelectionSeeder extends Seeder
             ],
             [
                 'user_id' => 25,
-                'team_id' => 4,
+                'team_id' => 5,
                 'play_week_id' => 14,
             ],
             [
                 'user_id' => 29,
-                'team_id' => 4,
+                'team_id' => 5,
                 'play_week_id' => 14,
             ],
             [
                 'user_id' => 30,
-                'team_id' => 4,
+                'team_id' => 5,
                 'play_week_id' => 14,
-            ],
-            [
-                'user_id' => 32,
-                'team_id' => 4,
-                'play_week_id' => 14,
-            ],
-            [
-                'user_id' => 33,
-                'team_id' => 4,
-                'play_week_id' => 14,
-            ],
-            [
-                'user_id' => 34,
-                'team_id' => 4,
-                'play_week_id' => 14,
-            ],
+            ]
         ]);
     }
 }
