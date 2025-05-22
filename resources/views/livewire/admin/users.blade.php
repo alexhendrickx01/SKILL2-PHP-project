@@ -1,5 +1,5 @@
 <div class="flex items-start">
-    <div class="w-4/5 p-4">
+    <div class="w-4/5 px-4">
             <div>
                 <p class="font-bold text-xl pb-2">Leden</p>
                 <p class="text-xl font-medium mb-2">Filters</p>

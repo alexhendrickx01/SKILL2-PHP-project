@@ -6,8 +6,7 @@
     <!-- Header Section -->
     <div class="bg-white">
         <div class="text-left p-6 bg-gray-100">
-            <h1 class="text-3xl font-bold text-gray-800">Inschrijvingen Keuren</h1>
-            <p class="text-gray-600 mt-2 mb-5">
+            <p class="text-gray-600 mb-5 text-center">
                 Gebruik deze pagina om inschrijvingen en betalingen goed te keuren voor het huidige seizoen.
             </p>
             <x-ttcw.form.button

@@ -8,7 +8,7 @@ use Carbon\Carbon;
 use Livewire\Component;
 use Livewire\Attributes\Layout;
 
-#[Layout('layouts.ttc-westel-layout', ['developer' => 'Asan Yousoupov - R0915550','title' => 'Livescores ingeven'])]
+#[Layout('layouts.ttc-westel-layout', ['developer' => 'Asan Yousoupov - R0915550','title' => 'Thuis Matches Livescores ingeven'])]
 class Livescore extends Component
 {
     // random

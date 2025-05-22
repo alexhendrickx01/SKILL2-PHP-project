@@ -134,7 +134,7 @@
         @endforeach
         </tbody>
     </table>
-    <h1 class="text-center font-bold my-5 text-3xl">Gekochte Aankopen</h1>
+    <h1 class="text-center font-semibold my-5 text-2xl">Gekochte Aankopen</h1>
     <div class="flex w-full flex-col gap-4 bg-gray-100 rounded-2xl p-3 overflow-hidden max-h-[500px] overflow-y-auto">
         <div class="overflow-hidden rounded-lg max-h-[500px] overflow-y-auto">
             @foreach($groupedPurchases as $group)
