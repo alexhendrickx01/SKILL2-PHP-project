@@ -11,9 +11,9 @@ use Livewire\Attributes\Layout;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
 
-#[Layout('layouts.ttc-westel-layout', ['developer' => 'Ömer Ünlü - R0983508','title' => 'Materiaal beheren'])]
 class GroupPurchase extends Component
 {
+//Ömer Ünlü
     use SweetAlertTrait;
 
     public $sortColumn = 'name';
@@ -96,34 +96,31 @@ class GroupPurchase extends Component
         $this->sortColumn = $column;
     }
 
+    #[Layout('layouts.ttc-westel-layout', ['title' => 'Materiaal aankopen'])]
     public function render()
     {
-        $groupPurchases = PersonGroupPurchase::query()
-            ->join('materials', 'person_group_purchases.material_id', '=', 'materials.id')
-            ->join('users', 'person_group_purchases.user_id', '=', 'users.id')
-            ->join('group_purchases', 'person_group_purchases.group_purchase_id', '=', 'group_purchases.id')
-            ->select(
-                'person_group_purchases.*',
-                'materials.description as material_description',
-                'users.first_name',
-                'users.last_name',
-                'group_purchases.deadline'
-            )
-            ->orderBy($this->sortColumn, $this->sortOrder)
-            ->get();
+        $allPurchases = PersonGroupPurchase::query()
+            ->with(['user', 'material', 'groupPurchase'])
+            ->get()
+            ->map(function ($purchase) {
+                $purchase->unique_id = $purchase->group_purchase_id . '_' . $purchase->material_id;
+                return $purchase;
+            });
 
-        $validPurchases = $groupPurchases
-            ->groupBy('groupPurchase.id')
+        $groupPurchases = $allPurchases->sortBy([
+            [$this->sortColumn, $this->sortOrder === 'asc' ? SORT_ASC : SORT_DESC],
+        ])->values();
+
+        $validPurchases = $allPurchases
+            ->groupBy(fn($p) => $p->groupPurchase->id)
             ->filter(function ($group) {
                 $first = $group->first();
                 return Carbon::today()->lt(Carbon::parse($first->groupPurchase->deadline));
             })
             ->map(fn($group) => $group->first());
 
-        $groupedPurchases = PersonGroupPurchase::query()
-            ->with(['user', 'material', 'groupPurchase'])
-            ->get()
-            ->groupBy('groupPurchase.id')
+        $groupedPurchases = $allPurchases
+            ->groupBy(fn($p) => $p->groupPurchase->id)
             ->map(function ($group) {
                 $first = $group->first();
                 if ($first->price !== null) {
@@ -136,10 +133,13 @@ class GroupPurchase extends Component
             })
             ->filter();
 
-
         $total = PersonGroupPurchase::query()->TotalPriceForGroup($this->groupPurchaseId);
 
-
-        return view('livewire.admin.group-purchase', compact('groupPurchases', 'total', 'validPurchases', 'groupedPurchases'));
+        return view('livewire.admin.group-purchase', compact(
+            'groupPurchases',
+            'validPurchases',
+            'groupedPurchases',
+            'total'
+        ));
     }
 }

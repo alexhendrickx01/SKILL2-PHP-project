@@ -108,7 +108,7 @@
                             [
                                 'title' => 'Tegenstanderdata Beheren',
                                 'image' => 'competitie.png',
-                                'link' => '/competitie',
+                                'link' => '/tegenstander',
                                 'visible' => '3'
                             ],
                         ];
