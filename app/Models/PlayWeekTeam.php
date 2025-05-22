@@ -25,7 +25,7 @@ class PlayWeekTeam extends Model
         return $this->belongsTo(Team::class, 'team_id');
     }
 
-    public function playweek()
+    public function playWeek()
     {
         return $this->belongsTo(Playweek::class, 'play_week_id');
     }
