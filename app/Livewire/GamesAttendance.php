@@ -56,7 +56,7 @@ class GamesAttendance extends Component
         unset($this->remark[$key]);
     }
 
-    public function getUserRemark($playweekTeam,  $attendance)
+    public function getUserRemark($playweekTeam, $attendance)
     {
         return $playweekTeam->play_week_id == $attendance->play_week_id
             && $playweekTeam->team_id == $attendance->team_id
