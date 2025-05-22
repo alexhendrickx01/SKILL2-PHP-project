@@ -22,7 +22,7 @@ class UserSeeder extends Seeder
                     'email' => 'gebruiker@test.com',
                     'telephone_number' => '+32411111111',
                     'password' => Hash::make('1234'),
-                    'type_id' => 1,
+                    'type_id' => 4,
                     'active' => True,
                     'created_at' => now(),
                 ],
