@@ -20,18 +20,13 @@
                         </button>
                     </div>
 
-                    <!-- Content -->
                     <div class="p-6">
                         @foreach($groupPurchases as $groupPurchase)
-                            @php
-                                $uniqueId = $groupPurchase->group_purchase_id . '_' . $groupPurchase->material_id;
-                            @endphp
-
                             @if($groupPurchase->groupPurchase->id == $groupPurchaseId && $groupPurchase->paid == 0)
-                                <div wire:key="modal-gp-{{ $loop->index }}-{{ $groupPurchase->user_id }}-{{ $uniqueId }}"
+                                <div wire:key="modal-gp-{{ $loop->index }}-{{ $groupPurchase->user_id }}-{{ $groupPurchase->unique_id }}"
                                      class="bg-white shadow-sm rounded-lg mb-2">
                                     <button
-                                        wire:click="$set('openedGroupPurchase', '{{ $uniqueId }}')"
+                                        wire:click="$set('openedGroupPurchase', '{{ $groupPurchase->unique_id }}')"
                                         class="w-full text-left p-4 flex justify-between items-center hover:bg-gray-50"
                                     >
                                         <div>
@@ -45,7 +40,7 @@
                                         </svg>
                                     </button>
 
-                                    @if($openedGroupPurchase === $uniqueId)
+                                    @if($openedGroupPurchase === $groupPurchase->unique_id)
                                         <div class="p-4 border-t bg-gray-50">
                                             <div class="mb-4">
                                                 <span class="font-medium">Beschrijving:</span>
@@ -60,7 +55,7 @@
                                                 <div class="flex-1">
                                                     <span class="font-medium">Prijs:</span>
                                                     <x-input
-                                                        wire:model.defer="groupPurchaseForm.prices.{{ $uniqueId }}"
+                                                        wire:model.defer="groupPurchaseForm.prices.{{ $groupPurchase->unique_id }}"
                                                         type="number"
                                                         min="0"
                                                         class="w-full mt-1"
@@ -74,6 +69,7 @@
                                 </div>
                             @endif
                         @endforeach
+
 
                         <p class="text-left font-bold mt-4">
                             Totale prijs: {{ $total }} &euro;
