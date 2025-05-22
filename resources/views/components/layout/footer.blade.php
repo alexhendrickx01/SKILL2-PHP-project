@@ -7,7 +7,19 @@
             </p>
             <p>
                 Ontwikkelaar: {{ $developer }}
+                @php
+                    $footerName = match($showName) {
+                        1 => 'Alex Hendrickx - R0892196',
+                        2 => 'Senne Fabri - R0987051',
+                        default => null,
+                    };
+                @endphp
+
+                @if ($footerName)
+                    {{ $footerName }}
+                @endif
             </p>
+
         </div>
 
         {{-- Midden: logo --}}

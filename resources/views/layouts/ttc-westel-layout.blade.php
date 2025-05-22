@@ -8,8 +8,7 @@
     <meta name="description" content="{{ $description ?? 'Welcome to TTC Westel' }}">
     <meta name="developer" content="{{ $developer ?? 'Asan Yousoupov' }}">
     <title>{{ $title ?? 'TTC Westel' }}</title>
-
-    {{--    <x-layout.favicons />--}}
+    <x-layout.favicons/>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
 </head>
@@ -21,13 +20,13 @@
     </header>
     <main class="container mx-auto flex-1 px-4">
         {{-- Title --}}
-        <h1 class="text-3xl mb-4">
+        <h1 class="text-4xl mb-4 font-bold text-center mt-5">
             {{ $subtitle ?? $title ?? "" }}
         </h1>
         {{-- Main content --}}
         {{ $slot }}
     </main>
-    <x-layout.footer :developer="(string)($developer ?? 'Onbekend')" />
+    <x-layout.footer :developer="(string)($developer ?? '')" :showName="$showName ?? 0"  />
 </div>
 @stack('script')
 @livewireScripts

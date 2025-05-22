@@ -1,5 +1,5 @@
 {{--Senne Fabri - R0987051--}}
-<x-t-t-c-westel-layout>
+<x-t-t-c-westel-layout :showName="2">
     <x-slot name="description">Welkom bij Tafeltennisclub Westel! Of je nu een beginner bent of een ervaren speler, bij ons kun je je vaardigheden ontwikkelen en genieten van een gezellige sfeer. Doe mee met onze trainingen en beleef de sport van tafeltennis!</x-slot>
     {{--    <x-slot name="title">Tafeltennisclub Westel - LK060</x-slot>--}}
 
@@ -108,8 +108,8 @@
                             [
                                 'title' => 'Tegenstanderdata Beheren',
                                 'image' => 'competitie.png',
-                                'link' => '/tegenstander',
-                                'visible' => '3'
+                                'link' => '/admin/tegenstander',
+                                'visible' => '4'
                             ],
                         ];
                     @endphp

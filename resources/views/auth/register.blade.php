@@ -1,5 +1,5 @@
 {{--Senne Fabri - R0987051--}}
-<x-t-t-c-westel-layout>
+<x-t-t-c-westel-layout showName="2">
     <div class="flex items-center justify-center min-h-screen bg-gray-100">
         <div class="w-full max-w-2xl bg-white p-8 rounded-lg shadow-md overflow-hidden">
             <div class="text-center mb-6">

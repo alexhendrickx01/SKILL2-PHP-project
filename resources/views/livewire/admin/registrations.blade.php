@@ -211,8 +211,7 @@
                                     <th class="text-center">
                                         <p class="flex justify-center">
                                             <x-phosphor-plus-circle @click="openAdd = true"
-                                                                    class="w-6 text-gray-500 hover:text-success"/>
-                                        </p>
+                                                                    class="w-6 text-gray-500 hover:text-success"/></p>
                                     </th>
                                 </tr>
 

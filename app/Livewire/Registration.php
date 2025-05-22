@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Mail\Mailables\Address;
 use App\Mail\RegisterMail;
 
-#[Layout('layouts.ttc-westel-layout', ['developer' => 'Youssouf Nait Salah - R1011105','title' => 'Inschrijven'])]
+#[Layout('layouts.ttc-westel-layout', ['developer' => 'Youssouf Nait Salah - R1011105'])]
 class Registration extends Component
 {
     // Youssouf Nait Salah - r1011105
