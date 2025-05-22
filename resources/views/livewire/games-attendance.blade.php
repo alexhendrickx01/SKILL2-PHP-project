@@ -14,7 +14,7 @@
                     <div class="flex w-full items-center justify-between gap-2 p-4 text-left cursor-pointer" x-on:click="isExpanded = !isExpanded" :class="isExpanded ? 'bg-gray-200' : ''">
                         <x-phosphor-caret-down class="size-6" x-show="!isExpanded"/>
                         <x-phosphor-caret-up class="size-6" x-show="isExpanded"/>
-                        <span class="flex-1 pl-5">Speeldag {{ $playDay }}</span>
+                        <span class="flex-1 pl-5">Speeldag {{ \Carbon\Carbon::parse($playDay)->locale('nl')->translatedFormat('l d F Y') }}</span>
                     </div>
                     <div x-cloak x-show="isExpanded" x-collapse class="p-3 bg-gray-100">
                         @foreach($teams as $playWeekTeam)
@@ -22,8 +22,7 @@
                                 <div class="flex w-full items-center justify-between gap-2 p-4 text-left cursor-pointer" x-on:click="isExpanded = !isExpanded" :class="isExpanded ? 'bg-gray-200' : ''">
                                     <x-phosphor-caret-down class="size-6" x-show="!isExpanded"/>
                                     <x-phosphor-caret-up class="size-6" x-show="isExpanded"/>
-                                    <span class="flex-1 pl-5">Wedstrijddag {{ $playWeekTeam->play_day }} | {{ $playWeekTeam->play_hour }}</span>
-                                </div>
+<span class="flex-1 pl-5">Wedstrijddag {{ \Carbon\Carbon::parse($playweekTeam->play_day)->locale('nl')->translatedFormat('l d F Y') }} | {{ $playweekTeam->play_hour }}</span>                                </div>
                                 <div x-cloak x-show="isExpanded" x-collapse class="p-3 bg-gray-100">
                                     @foreach($attendances as $attendance)
                                         @if($playWeekTeam->play_week_id == $attendance->play_week_id && $playWeekTeam->team_id == $attendance->team_id)
