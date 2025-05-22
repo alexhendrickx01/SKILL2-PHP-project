@@ -14,7 +14,6 @@
                     <div class="flex w-full items-center justify-between gap-2 p-4 text-left cursor-pointer" x-on:click="isExpanded = !isExpanded" :class="isExpanded ? 'bg-gray-200' : ''">
                         <x-phosphor-caret-down class="size-6" x-show="!isExpanded"/>
                         <x-phosphor-caret-up class="size-6" x-show="isExpanded"/>
-                        {{--                        speeldag dag van de week en datum--}}
                         <span class="flex-1 pl-5">Speeldag {{ $playDay }}</span>
                     </div>
                     <div x-cloak x-show="isExpanded" x-collapse class="p-3 bg-gray-100">
@@ -23,7 +22,7 @@
                                 <div class="flex w-full items-center justify-between gap-2 p-4 text-left cursor-pointer" x-on:click="isExpanded = !isExpanded" :class="isExpanded ? 'bg-gray-200' : ''">
                                     <x-phosphor-caret-down class="size-6" x-show="!isExpanded"/>
                                     <x-phosphor-caret-up class="size-6" x-show="isExpanded"/>
-                                    <span class="flex-1 pl-5">Wedstrijddag {{$playweekTeam->playDay }} | {{ $playweekTeam->play_hour }}</span>
+                                    <span class="flex-1 pl-5">Wedstrijddag {{ $playweekTeam->play_day }} | {{ $playweekTeam->play_hour }}</span>
                                 </div>
                                 <div x-cloak x-show="isExpanded" x-collapse class="p-3 bg-gray-100">
                                     @foreach($attendances as $attendance)
@@ -82,7 +81,6 @@
                     <div class="flex items-center gap-2">
                         <label class="text-black font-semibold mb-0">Aanwezig:</label>
                         <x-ttcw.form.toggle-switch color="custom"
-                                                   class="z-10"
                                                    :checked="$attendances->contains(function ($attendance) use ($playweekTeam) {
                                 return $attendance->play_week_id == $playweekTeam->play_week_id
                                     && $attendance->team_id == $playweekTeam->team_id

@@ -191,7 +191,6 @@
                                         <p class="text-gray-700">Terugbetaald:</p>
                                        <x-ttcw.form.toggle-switch
                                             color="custom"
-                                            class="z-10"
                                             :checked="$purchase->paid == 1"
                                             wire:click="paid({{ $purchase->user_id }}, {{ $purchase->group_purchase_id }}, {{ $purchase->material_id }})"/>
                                     </div>

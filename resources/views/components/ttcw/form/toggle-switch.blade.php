@@ -30,7 +30,7 @@
     $isChecked = filter_var($checked, FILTER_VALIDATE_BOOLEAN);
 @endphp
 
-<label class="{{$userClass}} inline-flex items-center shadow-sm -z-10"
+<label class="{{$userClass}} inline-flex items-center shadow-sm"
        @if($model)
            x-data="{ value: @entangle($model) }"
     @endif
