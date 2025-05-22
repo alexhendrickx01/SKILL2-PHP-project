@@ -117,8 +117,8 @@ class Opponents extends Component
         );
     }
 
-    // the Opponent has been fully deleted
-    // this method is called by the swalConfirm event
+    // De tegenstander is verwijderd
+    // Deze methode word aangeroepen door de swalConfirm
     #[On('delete-brand')]
     public function deleteConfirmed(int $id)
     {
@@ -126,7 +126,7 @@ class Opponents extends Component
 
         $playWeekTeam->delete();
 
-        $this->swalToast("The opponent <b><i>{$playWeekTeam->team->name}</i></b> has been deleted", 'info', [
+        $this->swalToast("De tegenstander <b><i>{$playWeekTeam->team->name}</i></b> is verwijderd", 'info', [
             'icon' => 'info'
         ]);
     }
@@ -149,16 +149,13 @@ class Opponents extends Component
         $uniqueOpponents = $opponents
             ->unique(fn($item) => $item->opponent_id)
             ->sortBy(fn($item) => $item->opponent->name)
-            ->values(); // reset de keys voor nette iteratie in Blade
+            ->values();
 
         $uniqueTeams = $opponents
             ->unique(fn($item) => $item->team_id)
             ->sortBy(fn($item) => $item->team->name)
-            ->values(); // reset de keys voor nette iteratie in Blade
+            ->values();
 
-
-
-        // Voeg attendances toe aan elke opponent
 
 
 
