@@ -155,7 +155,7 @@
                                     <span class="text-lg">{{ $player['name'] }}</span>
                                     <span class="text-lg">{{ $player['ranking'] }}</span>
                                 </div>
-                                <input type="checkbox" wire:click="addPlayer({{ $player['id'] }})" class="h-5 w-5">
+                                <input type="checkbox" wire:click="addPlayer({{ $player['id'] }})" class="h-5 w-5 cursor-pointer">
                             </div>
                         @empty
                             <p class="text-gray-500 text-center py-4">Geen beschikbare spelers gevonden</p>
