@@ -7,7 +7,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="{{ $description ?? 'Welcome to TTC Westel' }}">
     <title>{{ $title ?? 'TTC Westel' }}</title>
-
+    <!-- Add this in your <head> section -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
     {{--    <x-layout.favicons />--}}
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
