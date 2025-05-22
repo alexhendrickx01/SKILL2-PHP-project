@@ -9,7 +9,7 @@
     <!-- Overzicht van wedstrijden -->
     <div x-show="!showForm" class="bg-gray-400 rounded-2xl p-3 overflow-hidden max-h-[430px] overflow-y-auto transition-all duration-300">
         <div class="space-y-4">
-            @foreach($playweekTeams->groupBy('play_day') as $playDay => $teams)
+            @foreach($playWeekTeams->groupBy('play_day') as $playDay => $teams)
                 <div x-data="{ isExpanded: false }" class="mb-4 bg-white shadow-sm rounded-lg transition-all duration-300">
                     <div class="flex w-full items-center justify-between gap-2 p-4 text-left cursor-pointer" x-on:click="isExpanded = !isExpanded" :class="isExpanded ? 'bg-gray-200' : ''">
                         <x-phosphor-caret-down class="size-6" x-show="!isExpanded"/>
@@ -17,15 +17,15 @@
                         <span class="flex-1 pl-5">Speeldag {{ \Carbon\Carbon::parse($playDay)->locale('nl')->translatedFormat('l d F Y') }}</span>
                     </div>
                     <div x-cloak x-show="isExpanded" x-collapse class="p-3 bg-gray-100">
-                        @foreach($teams as $playweekTeam)
+                        @foreach($teams as $playWeekTeam)
                             <div x-data="{ isExpanded: false }" class="mb-4 bg-white shadow-sm rounded-lg transition-all duration-300">
                                 <div class="flex w-full items-center justify-between gap-2 p-4 text-left cursor-pointer" x-on:click="isExpanded = !isExpanded" :class="isExpanded ? 'bg-gray-200' : ''">
                                     <x-phosphor-caret-down class="size-6" x-show="!isExpanded"/>
                                     <x-phosphor-caret-up class="size-6" x-show="isExpanded"/>
-                                    <span class="flex-1 pl-5">Wedstrijddag {{ \Carbon\Carbon::parse($playweekTeam->play_day)->locale('nl')->translatedFormat('l d F Y') }} | {{ $playweekTeam->play_hour }}</span>                                </div>
+<span class="flex-1 pl-5">Wedstrijddag {{ \Carbon\Carbon::parse($playweekTeam->play_day)->locale('nl')->translatedFormat('l d F Y') }} | {{ $playweekTeam->play_hour }}</span>                                </div>
                                 <div x-cloak x-show="isExpanded" x-collapse class="p-3 bg-gray-100">
                                     @foreach($attendances as $attendance)
-                                        @if($playweekTeam->play_week_id == $attendance->play_week_id && $playweekTeam->team_id == $attendance->team_id)
+                                        @if($playWeekTeam->play_week_id == $attendance->play_week_id && $playWeekTeam->team_id == $attendance->team_id)
                                             <div x-data="{open : false}" class="mb-4 shadow-sm rounded-lg">
                                                 <div class="flex items-center justify-between gap-2 bg-white p-4 cursor-pointer border border-gray-400" x-on:click="open = !open" :class="open ? 'bg-gray-200' : ''">
                                                     <x-phosphor-caret-down class="size-6" x-show="!open"/>
@@ -56,12 +56,12 @@
     <!-- Formulier voor aanwezigheid en opmerking -->
     <div x-show="showForm" class="bg-gray-400 rounded-2xl p-3 overflow-hidden  transition-all duration-300 overflow-y-auto max-h-[410px]">
         <div class="space-y-4 ">
-            @foreach($playweekTeams as $playweekTeam)
+            @foreach($playWeekTeams as $playWeekTeam)
                 <div class="bg-white shadow-md rounded-lg p-4 border border-gray-300">
                     <div class="flex justify-between items-start border-b pb-2 mb-2">
                         <div>
                             <p class="text-red-600 font-bold">
-                                Wedstrijddag {{ $playweekTeam->playDay}} {{ $playweekTeam->play_hour }}
+                                Wedstrijddag {{ $playWeekTeam->playDay}} {{ $playWeekTeam->play_hour }}
                             </p>
                             <table class="text-left">
                                 <tr>
@@ -70,9 +70,9 @@
                                     <td class="pl-5">Bezoekers</td>
                                 </tr>
                                 <tr class="text-gray-700">
-                                    <td>Westel {{ $playweekTeam->team->name }}</td>
+                                    <td>Westel {{ $playWeekTeam->team->name }}</td>
                                     <td class="pl-2">-</td>
-                                    <td class="pl-5">{{ $playweekTeam->opponent->name }}</td>
+                                    <td class="pl-5">{{ $playWeekTeam->opponent->name }}</td>
                                 </tr>
                             </table>
                         </div>
@@ -80,22 +80,22 @@
                     <div class="flex items-center gap-2">
                         <label class="text-black font-semibold mb-0">Aanwezig:</label>
                         <x-ttcw.form.toggle-switch color="custom"
-                                                   :checked="$attendances->contains(function ($attendance) use ($playweekTeam) {
-                                return $attendance->play_week_id == $playweekTeam->play_week_id
-                                    && $attendance->team_id == $playweekTeam->team_id
+                                                   :checked="$attendances->contains(function ($attendance) use ($playWeekTeam) {
+                                return $attendance->play_week_id == $playWeekTeam->play_week_id
+                                    && $attendance->team_id == $playWeekTeam->team_id
                                     && $attendance->user_id == auth()->id();
                             })"
-                                                   wire:click="toggleAttendance({{ $playweekTeam->team_id }}, {{ auth()->id() }}, {{ $playweekTeam->play_week_id }})"/>
+                                                   wire:click="toggleAttendance({{ $playWeekTeam->team_id }}, {{ auth()->id() }}, {{ $playWeekTeam->play_week_id }})"/>
                     </div>
                     <div class="mt-2">
-                        <label for="remark-{{ $playweekTeam->team_id }}_{{ $playweekTeam->play_week_id }}" class="block font-semibold text-gray-700">Opmerking</label>
+                        <label for="remark-{{ $playWeekTeam->team_id }}_{{ $playWeekTeam->play_week_id }}" class="block font-semibold text-gray-700">Opmerking</label>
                         <textarea
-                            id="remark-{{ $playweekTeam->team_id }}_{{ $playweekTeam->play_week_id }}"
-                            wire:model="remark.{{ $playweekTeam->team_id }}_{{ $playweekTeam->play_week_id }}"
-                                  wire:keydown.enter="saveRemark({{ $playweekTeam->team_id }}, {{ $playweekTeam->play_week_id }})"
+                            id="remark-{{ $playWeekTeam->team_id }}_{{ $playWeekTeam->play_week_id }}"
+                            wire:model="remark.{{ $playWeekTeam->team_id }}_{{ $playWeekTeam->play_week_id }}"
+                                  wire:keydown.enter="saveRemark({{ $playWeekTeam->team_id }}, {{ $playWeekTeam->play_week_id }})"
                                   class="w-full h-16 border rounded-md p-2"></textarea>
                         @foreach($attendances as $attendance)
-                            @if($this->getUserRemark($playweekTeam, $attendance))
+                            @if($this->getUserRemark($playWeekTeam, $attendance))
                                 @if($attendance->remark)
                                     <p class="font-bold pb-2">Jouw opmerking:</p>
                                     <span class="ml-2">{{ $attendance->remark }}</span>

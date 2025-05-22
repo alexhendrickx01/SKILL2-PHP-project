@@ -7,7 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class OpponentPerson extends Model
 {
-    protected $guarded = ['id', 'first_name', 'last_name'];
+    protected $fillable = ['first_name', 'last_name', 'opponent_id'];
+
     public function games()
     {
         return $this->hasMany(Game::class);

@@ -1,5 +1,5 @@
 <footer class="w-full mx-auto p-4 text-sm border-t bg-white">
-    <div class="flex items-center max-w-6xl mx-auto">
+    <div class="flex flex-col md:flex-row items-center max-w-6xl mx-auto text-center gap-4">
         {{-- Links: projectinfo --}}
         <div class="flex-1 text-left text-gray-600 text-xs">
             <p class="mb-1">

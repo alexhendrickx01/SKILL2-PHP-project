@@ -53,7 +53,7 @@
                     </div>
                     @if($match->home == 1)
                         <x-button wire:click="openModal({{ $match->play_week_id }}, {{ $match->team_id }})"
-                                class="mt-3 px-3 py-1 !bg-error">Bekijk
+                                  class="mt-3 px-3 py-1 !bg-error">Bekijk
                         </x-button>
                     @endif
                 </div>
@@ -81,7 +81,7 @@
                         </div>
                         <p class="text-start"><strong>Tegenstander:</strong> {{ $selectedMatch->opponent?->name }}</p>
                         <hr class="border-t border-gray-300 my-4"/>
-                        <div>
+                        <div class="mb-4">
                             <table>
                                 <colgroup>
                                     <col class="w-1/4">
@@ -111,16 +111,9 @@
                                 </tbody>
                             </table>
                         </div>
-                        <hr class="border-t border-gray-300 my-4"/>
-                        <div class="pb-3">
-                            <p class="font-bold m-1">Tegenstander spelers:</p>
-                            @foreach($opponentPlayers as $player)
-                                <p>{{ $player->first_name }} {{ $player->last_name }}</p>
-                            @endforeach
-                        </div>
                     </div>
                     <x-button wire:click="$set('modalView', 'view')"
-                            class="mt-3 mx-1 px-3 py-1 !bg-error">Live score bekijken
+                              class="mt-3 mx-1 px-3 py-1 !bg-error">Live score bekijken
                     </x-button>
                     <x-button wire:click="$set('modalView', 'input')"
                               class="mt-3 mx-1 px-3 py-1 !bg-white !text-error !border-2 !border-error hover:!bg-error hover:!text-white">
@@ -144,12 +137,12 @@
                                 $user = $selection->user;
                                 $score = $scores[$selection->id] ?? null;
                                 $opponentId = $opponentMap[$selection->id] ?? null;
-                                $opponent = collect($opponentPlayers)->firstWhere('id', $opponentId);
+                                $opponent = collect($this->opponentPlayers)->firstWhere('id', $opponentId);
                                 $homeScore = $score['home'] ?? null;
                                 $awayScore = $score['away'] ?? null;
                             @endphp
                             <tr>
-                                <td class="py-3 px-3">
+                                <td class="py-3">
                                     {{ $user?->first_name }} {{ $user?->last_name }}
                                 </td>
                                 <td class="py-3 px-6 font-semibold @if($homeScore !== null && $awayScore !== null && $homeScore > $awayScore) text-error @endif">
@@ -158,7 +151,7 @@
                                 <td class="py-3 px-6 font-semibold @if($awayScore !== null && $homeScore !== null && $awayScore > $homeScore) text-error @endif">
                                     {{ $awayScore ?? '-' }}
                                 </td>
-                                <td class="py-3 px-3 text-right">
+                                <td class="py-3">
                                     {{ $opponent?->first_name }} {{ $opponent?->last_name }}
                                 </td>
                             </tr>
@@ -170,38 +163,59 @@
                 @endif
                 @if($modalView === 'input')
                     {{-- scores ingeven --}}
-                    <form wire:submit.prevent="saveScores">
-                        @foreach($selectedPlayers as $player)
-                            <div class="mb-4 border-b pb-2">
-                                <label class="block text-sm font-semibold mb-1">
-                                    {{ $player->user->first_name }} {{ $player->user->last_name }}
-                                </label>
-                                <select wire:model="opponentMap.{{ $player->id }}"
-                                        class="w-full mb-1 border rounded px-2 py-1">
-                                    <option value="">Selecteer tegenstander</option>
-                                    @foreach($opponentPlayers as $opponent)
-                                        <option value="{{ $opponent->id }}">
-                                            {{ $opponent->first_name }} {{ $opponent->last_name }}
-                                        </option>
-                                    @endforeach
-                                </select>
-                                <div class="flex gap-2">
-                                    <x-input type="number" min="0" placeholder="Thuis score"
-                                           wire:model="scores.{{ $player->id }}.home"
-                                           class="w-1/2 border rounded px-2 py-1"/>
-                                    <x-input type="number" min="0" placeholder="Uit score"
-                                           wire:model="scores.{{ $player->id }}.away"
-                                           class="w-1/2 border rounded px-2 py-1"/>
-                                </div>
+                    <div class="max-h-[70vh] overflow-y-auto space-y-4">
+                        <form wire:submit.prevent="saveScores">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                @foreach($selectedPlayers as $player)
+                                    <div class="border p-3 rounded shadow-sm">
+                                        <label class="block text-sm font-semibold mb-1">
+                                            {{ $player->user->first_name }} {{ $player->user->last_name }}
+                                        </label>
+
+                                        <div class="mb-1">
+                                            <p class="m-1 text-xs text-gray-500">Tegenstander (kies of typ)</p>
+                                            <select wire:model="opponentMap.{{ $player->id }}"
+                                                    class="w-full border rounded px-2 py-1 mb-1">
+                                                <option value="">Selecteer bestaande</option>
+                                                @foreach($opponentPlayers as $opponent)
+                                                    <option value="{{ $opponent->id }}">
+                                                        {{ $opponent->first_name }} {{ $opponent->last_name }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                            <div class="flex gap-2">
+                                                <x-input type="text"
+                                                         wire:model.defer="newOpponentsFirst.{{ $player->id }}"
+                                                         placeholder="Voornaam"
+                                                         class="w-1/2 border rounded px-2 py-1 text-sm"/>
+                                                <x-input type="text"
+                                                         wire:model.defer="newOpponentsLast.{{ $player->id }}"
+                                                         placeholder="Achternaam"
+                                                         class="w-1/2 border rounded px-2 py-1 text-sm"/>
+                                            </div>
+                                        </div>
+                                        <p class="m-1 text-xs text-gray-500">Score (Thuis - Uit)</p>
+                                        <div class="flex gap-2 mt-2">
+                                            <x-input type="number" min="0" placeholder="Thuis score"
+                                                     wire:model.defer="scores.{{ $player->id }}.home"
+                                                     class="w-1/2 border rounded px-2 py-1"/>
+                                            <x-input type="number" min="0" placeholder="Uit score"
+                                                     wire:model.defer="scores.{{ $player->id }}.away"
+                                                     class="w-1/2 border rounded px-2 py-1"/>
+                                        </div>
+                                    </div>
+                                @endforeach
                             </div>
-                        @endforeach
-                        <div class="flex justify-between mt-4">
-                            <x-button wire:click="$set('modalView', 'info')" class="">
-                                Annuleren
-                            </x-button>
-                            <x-button class="!bg-error">Opslaan</x-button>
-                        </div>
-                    </form>
+                        </form>
+                    </div>
+                    <div class="flex justify-between mt-4">
+                        <x-button wire:click="cancelSave" class="">
+                            Terug
+                        </x-button>
+                        <x-button wire:click="saveScores" class="!bg-error">
+                            Opslaan
+                        </x-button>
+                    </div>
                 @endif
             </div>
         </div>
