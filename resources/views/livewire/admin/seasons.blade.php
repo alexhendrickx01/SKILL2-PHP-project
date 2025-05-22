@@ -47,7 +47,7 @@
                                 </th>
                             </tr>
                             </thead>
-                            <tbody class="-z-10">
+                            <tbody>
                             <!-- Add Form -->
                             <tr x-show="openAdd" @click.away="openAdd = false" class="bg-gray-100">
                                 <td class="text-left p-2">
@@ -141,9 +141,9 @@
                                 <col class="w-max">
                                 <col class="w-16">
                             </colgroup>
-                            <thead class="sticky top-0 z-10">
+                            <thead class="sticky top-0">
                             <tr class="bg-gray-200 [&>th]:p-2">
-                                <th>Naam</th>
+                                <th class="text-left">Naam</th>
                                 <th class="text-center">
                                     <x-phosphor-plus-circle @click="openTypeAdd = true" wire:click="newType"
                                                             class="w-6 text-gray-500 hover:text-success cursor-pointer"/>

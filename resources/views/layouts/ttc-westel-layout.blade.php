@@ -8,7 +8,7 @@
     <meta name="description" content="{{ $description ?? 'Welcome to TTC Westel' }}">
     <meta name="developer" content="{{ $developer ?? 'Asan Yousoupov' }}">
     <title>{{ $title ?? 'TTC Westel' }}</title>
-
+    <!-- Add this in your <head> section -->
     {{--    <x-layout.favicons />--}}
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
@@ -21,7 +21,7 @@
     </header>
     <main class="container mx-auto flex-1 px-4">
         {{-- Title --}}
-        <h1 class="text-3xl mb-4">
+        <h1 class="text-4xl mb-4 font-bold text-center mt-5">
             {{ $subtitle ?? $title ?? "" }}
         </h1>
         {{-- Main content --}}

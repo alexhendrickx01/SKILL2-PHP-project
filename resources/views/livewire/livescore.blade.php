@@ -1,6 +1,5 @@
 {{--Asan Yousoupov r0915550--}}
 <div class="text-center py-5 my-5">
-    <h1 class="text-4xl font-bold">Thuis Matches Livescores ingeven</h1>
     <h2 class="mb-3 text-xl text-gray-700">
         Vandaag is het&nbsp;
         <span class="font-bold text-error text-2xl">{{ $today }}</span>
@@ -53,9 +52,9 @@
                         </p>
                     </div>
                     @if($match->home == 1)
-                        <button wire:click="openModal({{ $match->play_week_id }}, {{ $match->team_id }})"
-                                class="mt-3 px-3 py-1 bg-error rounded-md text-white">Bekijk
-                        </button>
+                        <x-button wire:click="openModal({{ $match->play_week_id }}, {{ $match->team_id }})"
+                                class="mt-3 px-3 py-1 !bg-error">Bekijk
+                        </x-button>
                     @endif
                 </div>
             @endforeach
@@ -120,23 +119,23 @@
                             @endforeach
                         </div>
                     </div>
-                    <button wire:click="$set('modalView', 'view')"
-                            class="mt-3 mx-1 px-3 py-1 bg-error rounded-md text-white border-error">Live score bekijken
-                    </button>
-                    <button wire:click="$set('modalView', 'input')"
-                            class="mt-3 mx-1 px-3 py-1 bg-white rounded-md text-error border-2 border-error">
+                    <x-button wire:click="$set('modalView', 'view')"
+                            class="mt-3 mx-1 px-3 py-1 !bg-error">Live score bekijken
+                    </x-button>
+                    <x-button wire:click="$set('modalView', 'input')"
+                              class="mt-3 mx-1 px-3 py-1 !bg-white !text-error !border-2 !border-error hover:!bg-error hover:!text-white">
                         Live score ingeven
-                    </button>
+                    </x-button>
                 @endif
                 {{--scores bekijken--}}
                 @if($modalView === 'view')
                     <table>
                         <thead>
                         <tr class="text-gray-700 uppercase text-sm">
-                            <th></th>
-                            <th class="py-3 text-center">Thuis</th>
-                            <th class="py-3 text-center">Uit</th>
-                            <th></th>
+                            <th class="w-1/3"></th>
+                            <th class="py-3 text-center w-1/6">Thuis</th>
+                            <th class="py-3 text-center w-1/6">Uit</th>
+                            <th class="w-1/3"></th>
                         </tr>
                         </thead>
                         <tbody>
@@ -166,8 +165,8 @@
                         @endforeach
                         </tbody>
                     </table>
-                    <button wire:click="$set('modalView', 'info')" class="m-3 px-3 py-1 bg-gray-200 rounded">Terug
-                    </button>
+                    <x-button wire:click="$set('modalView', 'info')" class="m-3 px-3 py-1 bg-gray-200 rounded">Terug
+                    </x-button>
                 @endif
                 @if($modalView === 'input')
                     {{-- scores ingeven --}}
@@ -187,20 +186,20 @@
                                     @endforeach
                                 </select>
                                 <div class="flex gap-2">
-                                    <input type="number" min="0" placeholder="Thuis score"
+                                    <x-input type="number" min="0" placeholder="Thuis score"
                                            wire:model="scores.{{ $player->id }}.home"
                                            class="w-1/2 border rounded px-2 py-1"/>
-                                    <input type="number" min="0" placeholder="Uit score"
+                                    <x-input type="number" min="0" placeholder="Uit score"
                                            wire:model="scores.{{ $player->id }}.away"
                                            class="w-1/2 border rounded px-2 py-1"/>
                                 </div>
                             </div>
                         @endforeach
                         <div class="flex justify-between mt-4">
-                            <button wire:click="$set('modalView', 'info')" class="px-3 py-1 bg-gray-200 rounded">
+                            <x-button wire:click="$set('modalView', 'info')" class="">
                                 Annuleren
-                            </button>
-                            <button class="px-3 py-1 bg-error text-white rounded">Opslaan</button>
+                            </x-button>
+                            <x-button class="!bg-error">Opslaan</x-button>
                         </div>
                     </form>
                 @endif
