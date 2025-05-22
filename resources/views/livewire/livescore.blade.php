@@ -1,6 +1,6 @@
 {{--Asan Yousoupov r0915550--}}
 <div class="text-center">
-    <h1 class="text-4xl font-bold mb-5">Thuis Matches Livescores ingeven</h1>
+    <h1 class="text-4xl font-bold pt-5 my-5">Thuis Matches Livescores ingeven</h1>
     <h2 class="mb-3 text-xl text-gray-700">
         Vandaag is het&nbsp;
         <span class="font-bold text-error text-2xl">{{ $today }}</span>
@@ -169,7 +169,7 @@
                                 <label class="block text-sm font-semibold mb-1">
                                     {{ $player->user->first_name }} {{ $player->user->last_name }}
                                 </label>
-                                <select wire:model.defer="opponentMap.{{ $player->id }}" class="w-full mb-1 border rounded px-2 py-1">
+                                <select wire:model="opponentMap.{{ $player->id }}" class="w-full mb-1 border rounded px-2 py-1">
                                     <option value="">Selecteer tegenstander</option>
                                     @foreach($opponentPlayers as $opponent)
                                         <option value="{{ $opponent->id }}">
