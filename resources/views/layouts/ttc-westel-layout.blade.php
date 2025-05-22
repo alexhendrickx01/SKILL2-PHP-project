@@ -27,7 +27,7 @@
         {{-- Main content --}}
         {{ $slot }}
     </main>
-    <x-layout.footer :developer="(string)($developer ?? 'Onbekend')" />
+    <x-layout.footer :developer="(string)($developer ?? '')" :showName="$showName ?? 0"  />
 </div>
 @stack('script')
 @livewireScripts
