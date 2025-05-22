@@ -1,5 +1,5 @@
 {{--Ömer Ünlü--}}
-<div x-data="{ showForm: false }" class="flex flex-col gap-4 w-full max-w-4xl mx-auto">
+<div x-data="{ showForm: false }" class="flex flex-col gap-4 w-full mx-auto">
     <!-- Knoppen om te wisselen -->
     <div class="flex justify-between">
         <x-button class="bg-primary mb-3" x-show="!showForm" x-on:click="showForm = true">Aanwezigheid indienen</x-button>
@@ -7,7 +7,7 @@
     </div>
 
     <!-- Overzicht van wedstrijden -->
-    <div x-show="!showForm" class="bg-gray-400 rounded-2xl p-3 overflow-hidden max-h-[500px] overflow-y-auto transition-all duration-300">
+    <div x-show="!showForm" class="bg-gray-400 rounded-2xl p-3 overflow-hidden max-h-[430px] overflow-y-auto transition-all duration-300">
         <div class="space-y-4">
             @foreach($playweekTeams->groupBy('play_day') as $playDay => $teams)
                 <div x-data="{ isExpanded: false }" class="mb-4 bg-white shadow-sm rounded-lg transition-all duration-300">
@@ -15,7 +15,7 @@
                         <x-phosphor-caret-down class="size-6" x-show="!isExpanded"/>
                         <x-phosphor-caret-up class="size-6" x-show="isExpanded"/>
                         {{--                        speeldag dag van de week en datum--}}
-                        <span class="flex-1 pl-5">Speeldag {{ Carbon\Carbon::parse($playDay)->locale('nl')->translatedFormat('l d-m-Y') }}</span>
+                        <span class="flex-1 pl-5">Speeldag {{ $playDay }}</span>
                     </div>
                     <div x-cloak x-show="isExpanded" x-collapse class="p-3 bg-gray-100">
                         @foreach($teams as $playweekTeam)
@@ -23,7 +23,7 @@
                                 <div class="flex w-full items-center justify-between gap-2 p-4 text-left cursor-pointer" x-on:click="isExpanded = !isExpanded" :class="isExpanded ? 'bg-gray-200' : ''">
                                     <x-phosphor-caret-down class="size-6" x-show="!isExpanded"/>
                                     <x-phosphor-caret-up class="size-6" x-show="isExpanded"/>
-                                    <span class="flex-1 pl-5">Wedstrijddag {{ $playweekTeam->play_day}} | {{ $playweekTeam->play_hour }}</span>
+                                    <span class="flex-1 pl-5">Wedstrijddag {{$playweekTeam->playDay }} | {{ $playweekTeam->play_hour }}</span>
                                 </div>
                                 <div x-cloak x-show="isExpanded" x-collapse class="p-3 bg-gray-100">
                                     @foreach($attendances as $attendance)
@@ -56,14 +56,14 @@
     </div>
 
     <!-- Formulier voor aanwezigheid en opmerking -->
-    <div x-show="showForm" class="bg-gray-400 rounded-2xl p-3 overflow-hidden max-h-[600px] overflow-y-auto transition-all duration-300">
-        <div class="space-y-4 overflow-y-auto max-h-[500px]">
+    <div x-show="showForm" class="bg-gray-400 rounded-2xl p-3 overflow-hidden  transition-all duration-300 overflow-y-auto max-h-[410px]">
+        <div class="space-y-4 ">
             @foreach($playweekTeams as $playweekTeam)
                 <div class="bg-white shadow-md rounded-lg p-4 border border-gray-300">
                     <div class="flex justify-between items-start border-b pb-2 mb-2">
                         <div>
                             <p class="text-red-600 font-bold">
-                                Wedstrijddag {{ $playweekTeam->play_day }} {{ $playweekTeam->play_hour }}
+                                Wedstrijddag {{ $playweekTeam->playDay}} {{ $playweekTeam->play_hour }}
                             </p>
                             <table class="text-left">
                                 <tr>
@@ -93,6 +93,7 @@
                     <div class="mt-2">
                         <label for="remark-{{ $playweekTeam->team_id }}_{{ $playweekTeam->play_week_id }}" class="block font-semibold text-gray-700">Opmerking</label>
                         <textarea
+                            id="remark-{{ $playweekTeam->team_id }}_{{ $playweekTeam->play_week_id }}"
                             wire:model="remark.{{ $playweekTeam->team_id }}_{{ $playweekTeam->play_week_id }}"
                                   wire:keydown.enter="saveRemark({{ $playweekTeam->team_id }}, {{ $playweekTeam->play_week_id }})"
                                   class="w-full h-16 border rounded-md p-2"></textarea>
