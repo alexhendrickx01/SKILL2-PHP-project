@@ -17,5 +17,16 @@
 | Member        | Asan Yousoupov      | r0915550@student.thomasmore.be | Asyche          |
 | Member        | Ömer Ziya Ünlü      | r0983508@student.thomasmore.be | OmerUnlu2005    |
 
+## Login Credentials:
+
+| Type gebruiker    | Gebruikersnaam         | Wachtwoord |
+|-------------------|------------------------|------------|
+| Gebruiker         | gebruiker@test.com     | 1234       |
+| Lid               | jan@test.com           | 1234       |
+| Trainer           | trainer@test.com       | 1234       |
+| Interclubleider   | leider@test.com        | 1234       |
+| Bestuurslid       | bestuurslid@test.com   | 1234       |
+| Voorzitter        | voorzitter@test.com    | 1234       |
+
 ## Hosting: 
 - [https://app.ttcwestel.be/](https://app.ttcwestel.be/)
