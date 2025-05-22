@@ -13,7 +13,7 @@ use Livewire\Attributes\Layout;
 use Livewire\Component;
 use Livewire\WithPagination;
 
-#[Layout('layouts.ttc-westel-layout', ['developer' => 'Youssouf Nait Salah - R1011105','title' => 'Inschrijvingen keuren'])]
+#[Layout('layouts.ttc-westel-layout', ['developer' => 'Youssouf Nait Salah - R1011105'])]
 class Approval extends Component
 {
     use SweetAlertTrait;
