@@ -28,7 +28,7 @@
         @auth
             {{-- Desktop navigatie - alleen zichtbaar op grote schermen --}}
             <div class="hidden md:flex md:space-x-4">
-                <x-nav-link href="{{  route('home')}}" class="block py-2 md:py-0 border-b md:border-b-0 border-gray-200">Home</x-nav-link>
+                <x-nav-link href="{{  route('home')}}" :active="request()->routeIs('home')" class="block py-2 md:py-0 border-b md:border-b-0 border-gray-200">Home</x-nav-link>
 
                 {{-- Kandidaat leden --}}
                 @if(auth()->user()->type_id >= 3)
@@ -43,11 +43,11 @@
                         </x-nav-link>
                         <div x-show="dropdownOpen" x-cloak
                              class="md:absolute static mt-2 flex flex-col space-y-2 bg-white md:shadow-lg p-2 w-full md:w-max md:min-w-full left-0 pl-4 md:pl-2">
-                            <x-nav-link href="{{ route('trainings') }}">Trainingen</x-nav-link>
-                            <x-nav-link href="{{ route('matches') }}">Wedstrijden</x-nav-link>
+                            <x-nav-link href="{{ route('trainings') }}" :active="request()->routeIs('trainings')">Trainingen</x-nav-link>
+                            <x-nav-link href="{{ route('matches') }}" :active="request()->routeIs('matches')">Wedstrijden</x-nav-link>
                         </div>
                     </div>
-                    <x-nav-link href="{{ route('groepsaankoop') }}" class="block py-2 md:py-0 border-b md:border-b-0 border-gray-200">Materiaal</x-nav-link>
+                    <x-nav-link href="{{ route('groepsaankoop') }}" :active="request()->routeIs('groepsaankoop')" class="block py-2 md:py-0 border-b md:border-b-0 border-gray-200">Materiaal</x-nav-link>
                 @endif
                 @if(auth()->user()->type_id >= 2)
                     <x-nav-link href=" {{ route('registration') }}" :active="request()->routeIs('registration')" class="block py-2 md:py-0 border-b md:border-b-0 border-gray-200">Inschrijven</x-nav-link>
@@ -59,11 +59,11 @@
                 {{-- Avatar + Account link --}}
                 <div class="flex items-center space-x-2 py-2 border-b border-gray-200">
                     @livewire('partials.avatar')
-                    <x-nav-link href="{{ route('profile.show') }}">Account</x-nav-link>
+                    <x-nav-link href="{{ route('profile.show') }}" :active="request()->routeIs('profile.show')">Account</x-nav-link>
                 </div>
 
                 {{-- Home --}}
-                <x-nav-link href="{{ route('home') }}" class="block py-2 border-b border-gray-200">Home</x-nav-link>
+                <x-nav-link href="{{ route('home') }}" :active="request()->routeIs('home')" class="block py-2 border-b border-gray-200">Home</x-nav-link>
 
                 {{-- Kandidaat lid sectie --}}
                 @if(auth()->user()->type_id == 2)
@@ -76,9 +76,9 @@
                 {{-- Leden sectie --}}
                 @if(auth()->user()->type_id >= 3)
                     <div class="block py-2 text-xs text-gray-400 font-medium">Leden</div>
-                    <x-nav-link href="{{ route('trainings') }}" class="block py-2 pl-4 border-b border-gray-200">Aanwezigheid Training</x-nav-link>
-                    <x-nav-link href="{{ route('matches') }}" class="block py-2 pl-4 border-b border-gray-200">Aanwezigheid Wedstrijd</x-nav-link>
-                    <x-nav-link href="{{ route('groepsaankoop') }}" class="block py-2 pl-4 border-b border-gray-200">Materiaal</x-nav-link>
+                    <x-nav-link href="{{ route('trainings') }}" :active="request()->routeIs('trainings')" class="block py-2 pl-4 border-b border-gray-200">Aanwezigheid Training</x-nav-link>
+                    <x-nav-link href="{{ route('matches') }}" :active="request()->routeIs('matches')" class="block py-2 pl-4 border-b border-gray-200">Aanwezigheid Wedstrijd</x-nav-link>
+                    <x-nav-link href="{{ route('groepsaankoop') }}" :active="request()->routeIs('groepsaankoop')" class="block py-2 pl-4 border-b border-gray-200">Materiaal</x-nav-link>
                     @if(auth()->user()->type_id >= 2)
                         <x-nav-link href="{{ route('registration') }}" :active="request()->routeIs('registration')" class="block py-2 pl-4 border-b border-gray-200">Inschrijven</x-nav-link>
                     @endif
@@ -87,30 +87,30 @@
                 {{-- Trainer sectie --}}
                 @if(auth()->user()->type_id >= 4)
                     <div class="block py-2 text-xs text-gray-400 font-medium">Trainer</div>
-                    <x-nav-link href="{{ route('trainer.training-inplannen') }}" class="block py-2 pl-4 border-b border-gray-200">Trainingen inplannen</x-nav-link>
-                    <x-nav-link href="{{ route('trainer.selectie') }}" class="block py-2 pl-4 border-b border-gray-200">Ploeg opstelling genereren</x-nav-link>
+                    <x-nav-link href="{{ route('trainer.training-inplannen') }}" :active="request()->routeIs('trainer.training-inplannen')" class="block py-2 pl-4 border-b border-gray-200">Trainingen inplannen</x-nav-link>
+                    <x-nav-link href="{{ route('trainer.selectie') }}" :active="request()->routeIs('trainer.selectie')" class="block py-2 pl-4 border-b border-gray-200">Ploeg opstelling genereren</x-nav-link>
                 @endif
 
                 {{-- Interclubleiders sectie --}}
                 @if(auth()->user()->type_id >= 5)
                     <div class="block py-2 text-xs text-gray-400 font-medium">Interclubleiders</div>
-                    <x-nav-link href="{{ route('admin.livescore') }}" class="block py-2 pl-4 border-b border-gray-200">Live scores ingeven</x-nav-link>
+                    <x-nav-link href="{{ route('admin.livescore') }}" :active="request()->routeIs('admin.livescore')" class="block py-2 pl-4 border-b border-gray-200">Live scores ingeven</x-nav-link>
                 @endif
 
                 {{-- Bestuursleden sectie --}}
                 @if(auth()->user()->type_id >= 6)
                     <div class="block py-2 text-xs text-gray-400 font-medium">Bestuursleden</div>
-                    <x-nav-link href="{{ route('admin.groepsaankoop') }}" class="block py-2 pl-4 border-b border-gray-200">Materiaal beheren</x-nav-link>
+                    <x-nav-link href="{{ route('admin.groepsaankoop') }}" :active="request()->routeIs('admin.groepsaankoop')" class="block py-2 pl-4 border-b border-gray-200">Materiaal beheren</x-nav-link>
                 @endif
 
                 {{-- Voorzitter sectie --}}
                 @if(auth()->user()->type_id == 7)
                     <div class="block py-2 text-xs text-gray-400 font-medium">Voorzitter</div>
-                    <x-nav-link href="{{ route('admin.users') }}" class="block py-2 pl-4 border-b border-gray-200">Leden beheren</x-nav-link>
-                    <x-nav-link href="{{ route('admin.mails') }}" class="block py-2 pl-4 border-b border-gray-200">Mails beheren</x-nav-link>
-                    <x-nav-link href="{{ route('admin.seasons') }}" class="block py-2 pl-4 border-b border-gray-200">Seizoen beheren</x-nav-link>
-                    <x-nav-link href="{{ route('admin.approval') }}" class="block py-2 pl-4 border-b border-gray-200">Inschrijvingen keuren</x-nav-link>
-                    <x-nav-link href="{{ route('admin.registrations') }}" class="block py-2 pl-4 border-b border-gray-200">Inschrijvingen en klassementen beheren</x-nav-link>
+                    <x-nav-link href="{{ route('admin.users') }}" :active="request()->routeIs('admin.users')" class="block py-2 pl-4 border-b border-gray-200">Leden beheren</x-nav-link>
+                    <x-nav-link href="{{ route('admin.mails') }}" :active="request()->routeIs('admin.mails')" class="block py-2 pl-4 border-b border-gray-200">Mails beheren</x-nav-link>
+                    <x-nav-link href="{{ route('admin.seasons') }}" :active="request()->routeIs('admin.seasons')" class="block py-2 pl-4 border-b border-gray-200">Seizoen beheren</x-nav-link>
+                    <x-nav-link href="{{ route('admin.approval') }}" :active="request()->routeIs('admin.approval')" class="block py-2 pl-4 border-b border-gray-200">Inschrijvingen keuren</x-nav-link>
+                    <x-nav-link href="{{ route('admin.registrations') }}" :active="request()->routeIs('admin.registrations')" class="block py-2 pl-4 border-b border-gray-200">Inschrijvingen en klassementen beheren</x-nav-link>
                 @endif
 
                 {{-- Logout --}}
