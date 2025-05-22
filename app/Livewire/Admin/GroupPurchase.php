@@ -96,7 +96,7 @@ class GroupPurchase extends Component
         $this->sortColumn = $column;
     }
 
-    #[Layout('layouts.ttc-westel-layout', ['title' => 'Materiaal aankopen'])]
+    #[Layout('layouts.ttc-westel-layout', ['developer' => 'Ömer Ünlü - R0983508','title' => 'Materiaal beheren'])]
     public function render()
     {
         $allPurchases = PersonGroupPurchase::query()
