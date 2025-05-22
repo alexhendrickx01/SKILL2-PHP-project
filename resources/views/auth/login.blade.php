@@ -1,6 +1,6 @@
 {{-- Alex Hendrickx --}}
 
-<x-t-t-c-westel-layout>
+<x-t-t-c-westel-layout :showName="1">
 
     <x-authentication-card>
 
