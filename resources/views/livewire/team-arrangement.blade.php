@@ -30,9 +30,11 @@
     <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-8">
         {{-- maakt een table voor elke Team --}}
         @foreach($teams as $team)
-            <div class="bg-gray-100 rounded-lg shadow-sm border border-gray-200">
+            <div class="bg-white rounded-lg shadow-sm border border-gray-300">
+                {{-- show Team Name --}}
                 <table class="w-full">
-                    <thead>
+                    <thead class="bg-gray-200">
+                    {{-- show Team Name --}}
                     <tr class="border-b border-gray-300">
                         <th class="text-left p-4 font-bold text-xl">Ploeg {{ $team->name }}</th>
                         <th class="text-center p-4 text-gray-700">TTC Westel</th>
@@ -52,7 +54,7 @@
                             @endif
                         </th>
                     </tr>
-                    <tr class="bg-gray-100">
+                    <tr>
                         <th class="text-left p-4 font-semibold">Index</th>
                         <th class="text-left p-4 font-semibold">Naam speler</th>
                         <th class="text-right p-4 font-semibold">Klassement</th>
@@ -84,7 +86,7 @@
                         @endforelse
                         {{-- Add button if in manual edit mode --}}
                         @if(!$isViewingSavedSelection && count($teamPlayers[$team->id] ?? []) < 4)
-                            <tr class="border-t border-gray-200 hover:bg-gray-50">
+                            <tr class="border-t border-gray-200 hover:bg-gray-100">
                                 <td colspan="3" class="text-center p-4">
                                     <button class="text-gray-500" wire:click="openModal({{ $team->id }})">
                                         <x-bi-plus class="h-8 w-8" />
@@ -127,7 +129,7 @@
                          {{-- text input --}}
                         <tr>
                             <td colspan="3" class="text-center p-4 text-gray-500">
-                                Klik op "Genereer ploegopstellingen" om spelers te genereren of op
+                                Klik op "Genereer ploegopstellingen" om spelers automatisch te genereren, of op
                                 <x-bi-pencil class="h-4 w-4 inline"/>
                                 om manueel spelers toe te voegen.
                             </td>
