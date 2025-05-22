@@ -20,9 +20,9 @@
     </button>
 
     {{-- Menu items - Desktop en Mobiel --}}
-    <div x-show="mobileMenuOpen || window.innerWidth >= 768"
+    <div x-show="mobileMenuOpen"
          x-cloak
-         class="w-full md:flex md:w-auto md:order-1 flex-col md:flex-row mt-4 md:mt-0 md:space-x-4"
+         class="w-full md:flex md:w-auto md:order-1 flex-col md:flex-row mt-4 md:mt-0 md:space-x-4 md:!block"
          @click.away="mobileMenuOpen = false">
 
         @auth
