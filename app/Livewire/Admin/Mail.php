@@ -9,9 +9,9 @@ use Livewire\Attributes\Layout;
 use Livewire\Component;
 use Livewire\WithPagination;
 
+#[Layout('layouts.ttc-westel-layout', ['developer' => 'Youssouf Nait Salah - R1011105','title' => 'Mails beheren'])]
 class Mail extends Component
 {
-    // Youssouf Nait Salah - r1011105
     use WithPagination;
     use SweetAlertTrait;
 
@@ -70,7 +70,6 @@ class Mail extends Component
             ]);
     }
 
-    #[Layout("layouts.ttc-westel-layout")]
     public function render()
     {
         $mails = MailModel::paginate(10);

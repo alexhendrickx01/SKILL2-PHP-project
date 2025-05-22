@@ -117,7 +117,7 @@
                             <x-dropdown-link href="{{ route('admin.mails') }}">Mails beheren</x-dropdown-link>
                             <x-dropdown-link href="{{ route('admin.seasons') }}">Seizoen beheren</x-dropdown-link>
                             <x-dropdown-link href="{{ route('admin.approval') }}">Inschrijvingen keuren</x-dropdown-link>
-                            <x-dropdown-link href="{{ route('admin.registrations') }}">Inschrijvingen en klassementen beheren</x-dropdown-link>
+                            <x-dropdown-link href="{{ route('admin.registrations') }}">Inschrijvingen beheren</x-dropdown-link>
                         @endif
 
 

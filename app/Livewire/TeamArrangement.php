@@ -12,7 +12,7 @@ use Carbon\Carbon;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 
-
+#[Layout('layouts.ttc-westel-layout', ['developer' => 'Brent Paessens - R0888481','title' => 'Ploegopstellingen beheren'])]
 class TeamArrangement extends Component
 {
     use sweetAlertTrait;
@@ -347,7 +347,6 @@ class TeamArrangement extends Component
         $this->showTeamData = true; // Make sure this is also set to true
     }
 
-    #[Layout('layouts.ttc-westel-layout')]
     public function render()
     {
         // Fetch all teams from the database

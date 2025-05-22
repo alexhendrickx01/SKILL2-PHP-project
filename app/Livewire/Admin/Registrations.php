@@ -13,6 +13,7 @@ use Livewire\Attributes\Validate;
 use Livewire\Component;
 use Livewire\WithPagination;
 
+#[Layout('layouts.ttc-westel-layout', ['developer' => 'Asan Yousoupov - R0915550','title' => 'Inschrijvingen beheren'])]
 class Registrations extends Component
 {
     // public properties
@@ -92,7 +93,6 @@ class Registrations extends Component
         session()->flash('message', 'Klassement succesvol verwijderd.');
     }
 
-    #[Layout('layouts.ttc-westel-layout')]
     public function render()
     {
         // get the seasons, seasontypes and rankings for the dropdown in the modal
@@ -101,11 +101,11 @@ class Registrations extends Component
         $rankings = Ranking::orderBy('name')->get();
         $registrations = SeasonRegistration::query()
             ->with(['user', 'season', 'season_type', 'ranking']) // eager load all needed
-            ->when($this->filter, fn($query) =>
-            $query->whereHas('user', fn($q) =>
-            $q->where('email', 'like', "%{$this->filter}%")))
-            ->orderBy($this->sortColumn, $this->sortOrder)
-            ->get();
+            ->when($this->filter, fn($query) => //filters
+            $query->whereHas('user', fn($q) => //filters
+            $q->where('email', 'like', "%{$this->filter}%"))) //filters
+            ->orderBy($this->sortColumn, $this->sortOrder) //filters
+            ->get(); //filters
         return view('livewire.admin.registrations', compact('rankings', 'registrations','seasons','season_types'));
     }
 }
