@@ -9,7 +9,18 @@ class PlayWeekTeam extends Model
 {
     use HasFactory;
 
-    protected $guarded = ['play_date', 'play_hour', 'home'];
+
+//    protected $guarded = ['play_day', 'play_hour', 'home'];
+    protected $fillable = [
+        'team_id',
+        'play_week_id',
+        'play_day',
+        'play_hour',
+        'home',
+        'opponent_id'
+    ];
+
+
 
     public function team()
     {

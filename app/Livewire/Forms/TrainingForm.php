@@ -36,6 +36,7 @@ class TrainingForm extends Form
     #[Validate('required|date_format:d-m-Y')]
     public $date = null;
 
+
     // Optimalisatie nodig
     public function create(): bool
     {

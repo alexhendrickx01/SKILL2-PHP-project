@@ -9,14 +9,18 @@ use App\Models\Opponent;
 use App\Models\PlayWeek;
 use App\Models\PlayWeekTeam;
 use App\Models\Season;
+use App\Models\Team;
 use App\Traits\SweetAlertTrait;
+use Carbon\Carbon;
 use Livewire\Attributes\Layout;
+use Livewire\Attributes\On;
 use Livewire\Component;
 
 class Opponents extends Component
 {
     use SweetAlertTrait;
 
+    public $search;
     public $showModal = false;
 
     public PlayWeekTeamForm $form;
@@ -37,49 +41,126 @@ class Opponents extends Component
         $this->resetErrorBag();
     }
 
+
+
+
+    public function newOpponent()
+    {
+        $this->form->reset();
+        $this->resetErrorBag();
+        $this->form->play_day = now()->format('Y-m-d');
+        $this->form->play_hour = now()->format('H:i');
+        $this->form->home = false;
+
+        $this->showModal = true;
+    }
+
+    public function createOpponent()
+    {
+        $success = $this->form->create();
+
+        if (!$success) {
+            $this->swalToast("Geen geldige speeldag gevonden voor deze datum.", 'error', [
+                'icon' => 'error'
+            ]);
+            return; // niets toevoegen, modal blijft open
+        }
+
+        $this->showModal = false;
+        $this->swalToast("De tegenstander <b><i>{$this->form->opponent_id}</i></b> is toegevoegd", 'success', [
+            'icon' => 'success'
+        ]);
+    }
+
+
+
+
+
     public function editPlayWeekTeam(PlayWeekTeam $playWeekTeam): void
     {
         $this->resetErrorBag();
-        $playWeekTeam->fill([
-            'id' => $playWeekTeam->id,
-            'team_id' => $playWeekTeam->team_id,
-            'play_hour' => $playWeekTeam->play_hour,
-            'play_day' => $playWeekTeam->play_day,
-        ]);
+        $this->form->fill($playWeekTeam);
+
         $this->showModal = true;
     }
-    public function updateUser(PlayWeekTeam $playWeekTeam): void
+    public function updatePlayWeekTeam(PlayWeekTeam $playWeekTeam): void
     {
         $this->form->update($playWeekTeam);
         $this->showModal = false;
-        $this->swalToast("The playweek team <b><i>{$this->form->first_name}</i></b>  has been updated",
+        $tegenstanderNaam = Opponent::find($this->form->opponent_id)?->name;
+
+        $this->swalToast("De tegenstander <b><i>{$tegenstanderNaam}</i></b>  is aangepast",
             'info', [
                 'icon' => 'success'
             ]);
     }
 
-    public function deleteOpponent(PlayWeekTeam $playWeekTeam)
+
+
+
+
+
+
+    public function deleteOpponent(int $id)
     {
-        $playWeekTeam->delete();
-        $this->swalToast("The opponent <b><i>{$playWeekTeam->name}</i></b> has been deleted",
-            'info', [
-                'icon' => 'info'
-            ]);
+        $brand = PlayWeekTeam::findOrFail($id);
+
+        // Format datum zoals je dat normaal in Blade doet
+        $formattedDate = Carbon::parse($brand->play_day)->format('d/m/Y');
+
+        $this->swalConfirm(
+            "Ben je zeker dat je de tegenstander wilt verwijderen?",
+            "<b>Tegenstander:</b> <i>{$brand->opponent->name}</i> <br/> <b>Dag:</b> <i>{$formattedDate}</i> <br/> <b>Uur:</b> <i>{$brand->play_hour}</i>",
+            'info',
+            'delete-brand',
+            $brand->id
+        );
     }
+
+    // De tegenstander is verwijderd
+    // Deze methode word aangeroepen door de swalConfirm
+    #[On('delete-brand')]
+    public function deleteConfirmed(int $id)
+    {
+        $playWeekTeam = PlayWeekTeam::findOrFail($id);
+
+        $playWeekTeam->delete();
+
+        $this->swalToast("De tegenstander <b><i>{$playWeekTeam->team->name}</i></b> is verwijderd", 'info', [
+            'icon' => 'info'
+        ]);
+    }
+
+
+
+
 
     #[Layout('layouts.ttc-westel-layout')]
 
     public function render()
     {
-// Haal de opponents op
-        $opponents = PlayWeekTeam::orderBy('team_id')->get();
+        // Haal de opponents op
+        $opponents = PlayWeekTeam::orderBy('play_day', 'desc')
+            ->whereHas('opponent', function ($query) {
+                $query->where('name', 'like', "%{$this->search}%");
+            })
+            ->get();
 
-        // Voeg attendances toe aan elke opponent
+        $uniqueOpponents = $opponents
+            ->unique(fn($item) => $item->opponent_id)
+            ->sortBy(fn($item) => $item->opponent->name)
+            ->values();
+
+        $uniqueTeams = $opponents
+            ->unique(fn($item) => $item->team_id)
+            ->sortBy(fn($item) => $item->team->name)
+            ->values();
+
 
 
 
         // Pass de opponents met attendances naar de view
-        return view('livewire.admin.opponents', compact('opponents'));
+        return view('livewire.admin.opponents', compact('opponents', 'uniqueOpponents', 'uniqueTeams'));
 
     }
 }
