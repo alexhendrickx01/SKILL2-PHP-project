@@ -27,7 +27,7 @@ class PlayWeekTeam extends Model
 
     public function playweek()
     {
-        return $this->belongsTo(Playweek::class, 'play_week_id');
+        return $this->belongsTo(PlayWeek::class, 'play_week_id');
     }
 
     public function gameAttendances()
