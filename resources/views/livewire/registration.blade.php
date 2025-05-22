@@ -19,8 +19,7 @@
                 <div class="flex justify-between items-center {{ $bgClass }} p-6 cursor-pointer"
                      @click="open = !open">
                     <div class="flex items-center space-x-4">
-                        <div class="text-2xl">
-                            <i class="fa-solid fa-table-tennis-paddle-ball" style="color: #000000;"></i>
+                        <div>
                         </div>
                         <div class="font-bold text-lg">
                             Seizoen - {{ $season->year }}
@@ -70,29 +69,33 @@
                                 </div>
                             @else
                                 <div class="bg-green-100 p-4 rounded-lg shadow-md flex items-center space-x-4">
-                                    <i class="fa-solid fa-calendar-check text-green-600 text-2xl"></i>
+                                    <x-heroicon-o-calendar class="text-green-600 w-6 h-6" />
                                     <div class="text-gray-700">
                                         <p class="font-semibold">Je bent ingeschreven voor dit seizoen:</p>
-                                        <p class="text-sm">
-                                            <i class="fa-solid fa-calendar text-gray-500"></i> Seizoen: <span class="font-medium">{{ $season->year }}</span>
+                                        <p class="text-sm flex items-center gap-1">
+                                            <x-heroicon-o-calendar class="text-gray-500 w-4 h-4" />
+                                            Seizoen: <span class="font-medium">{{ $season->year }}</span>
                                         </p>
-                                        <p class="text-sm">
-                                            <i class="fa-solid fa-hourglass-start text-gray-500"></i> Startdatum: <span class="font-medium">{{ $season->startDate }}</span>
+                                        <p class="text-sm flex items-center gap-1">
+                                            <x-heroicon-o-clock class="text-gray-500 w-4 h-4" />
+                                            Startdatum: <span class="font-medium">{{ $season->startDate }}</span>
                                         </p>
-                                        <p class="text-sm">
-                                            <i class="fa-solid fa-hourglass-end text-gray-500"></i> Einddatum: <span class="font-medium">{{ $season->endDate }}</span>
+                                        <p class="text-sm flex items-center gap-1">
+                                            <x-heroicon-o-clock class="text-gray-500 w-4 h-4" />
+                                            Einddatum: <span class="font-medium">{{ $season->endDate }}</span>
                                         </p>
                                     </div>
                                 </div>
                             @endif
                         @else
                             <div class="bg-gray-200 p-4 rounded-lg shadow-md flex items-center space-x-4">
-                                <i class="fa-solid fa-lock text-gray-600 text-2xl"></i>
+                                <x-heroicon-o-lock-closed class="text-gray-600 w-6 h-6" />
                                 <div class="text-gray-700">
                                     <p class="font-semibold">Seizoen - {{ $season->year }}</p>
                                     <span class="bg-gray-500 text-white text-xs px-3 py-1 rounded-full">Verlopen</span>
-                                    <p class="text-sm text-gray-600 mt-2">
-                                        <i class="fa-solid fa-info-circle text-gray-500"></i> Dit seizoen is verlopen.
+                                    <p class="text-sm text-gray-600 mt-2 flex items-center gap-1">
+                                        <x-heroicon-o-information-circle class="text-gray-500 w-4 h-4" />
+                                        Dit seizoen is verlopen.
                                     </p>
                                 </div>
                             </div>
