@@ -16,6 +16,7 @@ use Livewire\Attributes\Layout;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
+#[Layout('layouts.ttc-westel-layout', ['developer' => 'Alex Hendrickx - R0892196','title' => 'Tegenstanders beheren'])]
 class Opponents extends Component
 {
     use SweetAlertTrait;

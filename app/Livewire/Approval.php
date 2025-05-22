@@ -13,9 +13,9 @@ use Livewire\Attributes\Layout;
 use Livewire\Component;
 use Livewire\WithPagination;
 
+#[Layout('layouts.ttc-westel-layout', ['developer' => 'Youssouf Nait Salah - R1011105','title' => 'Inschrijvingen keuren'])]
 class Approval extends Component
 {
-    // Youssouf Nait Salah - r1011105
     use SweetAlertTrait;
     use WithPagination;
     public $registrations;
@@ -106,7 +106,6 @@ class Approval extends Component
 
 
 
-    #[Layout("layouts.ttc-westel-layout")]
     public function render()
     {
         $seasonTypes = SeasonType::all();

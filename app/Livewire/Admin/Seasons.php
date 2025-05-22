@@ -12,6 +12,7 @@ use Livewire\Attributes\Layout;
 use Livewire\Component;
 use Livewire\WithPagination;
 
+#[Layout('layouts.ttc-westel-layout', ['developer' => 'Senne Fabri - R0987051','title' => 'Seizoenen beheren'])]
 class Seasons extends Component
 {
     use WithPagination;
@@ -341,7 +342,6 @@ class Seasons extends Component
         $this->prices = Price::with(['seasonType', 'season'])->orderBy($this->sortColumn, $this->sortOrder)->get();
     }
 
-    #[Layout("layouts.ttc-westel-layout")]
     public function render()
     {
         return view('livewire.admin.seasons');

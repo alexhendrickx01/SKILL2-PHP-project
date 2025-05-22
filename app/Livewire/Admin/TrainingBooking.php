@@ -13,6 +13,7 @@ use Carbon\Carbon;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 
+#[Layout('layouts.ttc-westel-layout', ['developer' => 'Alex Hendrickx - R0892196','title' => 'Training inplannen'])]
 class TrainingBooking extends Component
 {
     use SweetAlertTrait;

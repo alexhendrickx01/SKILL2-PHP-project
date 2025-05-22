@@ -11,9 +11,9 @@ use Livewire\Attributes\Layout;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
 
+#[Layout('layouts.ttc-westel-layout', ['developer' => 'Ömer Ünlü - R0983508','title' => 'Aanwezigheid wedstrijden'])]
 class GamesAttendance extends Component
 {
-    //Ömer Ünlü
     public $remark = [];
 
     public function toggleAttendance($teamId, $userId, $playweekId)
@@ -70,7 +70,6 @@ class GamesAttendance extends Component
         $this->resetErrorBag();
     }
 
-    #[Layout('layouts.ttc-westel-layout', ['title' => 'Overzicht aanwezigheid wedstrijden'])]
     public function render()
     {
         $playweekTeams = PlayWeekTeam::with('team', 'playweek', 'opponent')->get();

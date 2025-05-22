@@ -6,6 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="{{ $description ?? 'Welcome to TTC Westel' }}">
+    <meta name="developer" content="{{ $developer ?? 'Asan Yousoupov' }}">
     <title>{{ $title ?? 'TTC Westel' }}</title>
 
     {{--    <x-layout.favicons />--}}
@@ -26,7 +27,7 @@
         {{-- Main content --}}
         {{ $slot }}
     </main>
-    <x-layout.footer />
+    <x-layout.footer :developer="(string)($developer ?? 'Onbekend')" />
 </div>
 @stack('script')
 @livewireScripts

@@ -1,5 +1,4 @@
 <?php
-//Asan Yousoupov R0915550
 namespace App\Livewire;
 
 use App\Models\Game;
@@ -9,12 +8,12 @@ use Carbon\Carbon;
 use Livewire\Component;
 use Livewire\Attributes\Layout;
 
+#[Layout('layouts.ttc-westel-layout', ['developer' => 'Asan Yousoupov - R0915550','title' => 'Livescores ingeven'])]
 class Livescore extends Component
 {
     // random
     public $showModal = false;
     public $modalView = 'info';  // 'info', 'view', 'input'
-    public $selectedMatch;
     public $today;
 
     // Kalender
@@ -24,6 +23,7 @@ class Livescore extends Component
     public $daysInMonth = [];
     public $matchesByDate = [];
     public $nextMatch = [];
+    public $selectedMatch;
 
     // Scores ingeven
     public array $scores = [];
@@ -109,7 +109,7 @@ class Livescore extends Component
             ->orderBy('play_hour')
             ->get()
             ->groupBy('play_day')
-            ->first() ?? collect(); // <-- fallback naar lege Collection
+            ->first() ?? collect(); // <-- fallback naar lege collection
     }
 
     private function generateCalendarDays()
@@ -219,7 +219,6 @@ class Livescore extends Component
         }
     }
 
-    #[Layout('layouts.ttc-westel-layout')]
     public function render()
     {
         Carbon::setLocale('nl');

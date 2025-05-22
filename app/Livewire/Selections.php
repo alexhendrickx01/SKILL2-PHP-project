@@ -8,6 +8,7 @@ use Livewire\Attributes\Layout;
 use Livewire\Component;
 use App\Livewire\Forms\SelectionsForm;
 
+#[Layout('layouts.ttc-westel-layout', ['developer' => 'naam - Rxxxxx','title' => 'Inschrijvingen keuren'])]
 class Selections extends Component
 {
     use sweetAlertTrait;
@@ -58,8 +59,6 @@ class Selections extends Component
         return $result;
     }
 
-
-    #[Layout('layouts.ttc-westel-layout')]
     public function render()
     {
         $date = Carbon::createFromFormat('Y-m', "{$this->form->currentYear}-{$this->form->currentMonth}");

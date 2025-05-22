@@ -12,11 +12,10 @@ use Livewire\Attributes\Validate;
 use Livewire\Component;
 use function Laravel\Prompts\table;
 
+#[Layout('layouts.ttc-westel-layout', ['developer' => 'Ömer Ünlü - R0983508','title' => 'Aanwezigheid trainingen'])]
 class TrainingsAttendance extends Component
 {
-    //Ömer Ünlü
     public $comment= [];
-
 
     public function toggleAttendance($trainingDayId, $userId, $trainingTypeId)
     {
@@ -85,7 +84,6 @@ class TrainingsAttendance extends Component
         $this->resetErrorBag();
     }
 
-    #[Layout('layouts.ttc-westel-layout', ['title' => 'Training aanwezigheid'])]
     public function render()
     {
         $trainings = Training::with(  'trainingDay', 'trainingType', 'user', 'trainingAttendances')->get();

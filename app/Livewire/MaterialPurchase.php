@@ -11,9 +11,9 @@ use Illuminate\Support\Carbon;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 
+#[Layout('layouts.ttc-westel-layout', ['developer' => 'Ömer Ünlü - R0983508','title' => 'Materiaal aanvragen'])]
 class MaterialPurchase extends Component
 {
-    //Ömer Ünlü
     use SweetAlertTrait;
 
     public $sortColumn = 'name';
@@ -74,8 +74,6 @@ class MaterialPurchase extends Component
         $this->sortColumn = $column;
     }
 
-
-    #[Layout('layouts.ttc-westel-layout', ['title' => 'Materiaal aankopen'])]
     public function render()
     {
         $groupPurchases = PersonGroupPurchase::query()

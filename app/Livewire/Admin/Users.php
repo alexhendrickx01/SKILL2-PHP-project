@@ -10,6 +10,7 @@ use Livewire\Component;
 use Livewire\Attributes\Layout;
 use App\Livewire\Forms\UserForm;
 
+#[Layout('layouts.ttc-westel-layout', ['developer' => 'Brent Paessens - R0888481','title' => 'Leden beheren'])]
 class Users extends Component
 {
     use SweetAlertTrait;
@@ -106,7 +107,6 @@ class Users extends Component
             ]);
     }
 
-    #[Layout('layouts.ttc-westel-layout')]
     public function render()
     {
         // fetch unique types
