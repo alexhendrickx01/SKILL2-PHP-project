@@ -22,8 +22,6 @@ class Approval extends Component
     public $registrations;
     public $changes = [];
     public $showModal = false;
-
-    // Pagination properties per season type
     public $currentPage = [];
     public $perPage = 5;
 
@@ -101,7 +99,7 @@ class Approval extends Component
             $this->changes[$userId]['approval'] = [
                 'name' => $registration->user->first_name,
                 'season' => $registration->season->year,
-                'amount' => $registration->price ?? '€?', // optional
+                'amount' => $registration->price ?? '€?',
                 'old' => $wasApproved,
                 'new' => $newApproved,
             ];

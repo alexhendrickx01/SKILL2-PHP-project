@@ -3,7 +3,6 @@
     @php
         $showModal = $showModal ?? false;
     @endphp
-        <!-- Header Section -->
     <div class="bg-white">
         <div class="text-left p-6 bg-gray-100">
             <h1 class="text-3xl font-bold text-gray-800">Inschrijvingen Keuren</h1>
@@ -115,7 +114,6 @@
                         </div>
                     @endforeach
 
-                    <!-- Pagination for this season type -->
                     <!-- Pagination for this season type -->
                     @if ($totalPages > 1)
                         <div class="flex justify-between items-center mt-6 p-5 bg-white border border-gray-200 rounded-lg shadow-sm">
