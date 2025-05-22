@@ -9,7 +9,7 @@
     <meta name="developer" content="{{ $developer ?? 'Asan Yousoupov' }}">
     <title>{{ $title ?? 'TTC Westel' }}</title>
 
-    {{--    <x-layout.favicons />--}}
+    <x-layout.favicons/>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
 </head>
