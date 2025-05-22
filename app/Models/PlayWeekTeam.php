@@ -20,8 +20,6 @@ class PlayWeekTeam extends Model
         'opponent_id'
     ];
 
-
-
     public function team()
     {
         return $this->belongsTo(Team::class, 'team_id');
@@ -32,11 +30,10 @@ class PlayWeekTeam extends Model
         return $this->belongsTo(Playweek::class, 'play_week_id');
     }
 
-    public function gameAttendance() // we have a composite primary key
+    public function gameAttendances()
     {
-        return $this->hasMany(GameAttendance::class)
-            ->where('play_week_id', $this->play_week_id)
-            ->where('team_id', $this->team_id);
+        return $this->hasMany(GameAttendance::class, 'team_id', 'team_id')
+            ->whereColumn('play_week_id', 'play_week_id');
     }
 
     public function selection() // we have a composite primary key
