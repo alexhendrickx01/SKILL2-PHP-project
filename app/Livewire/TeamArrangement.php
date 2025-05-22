@@ -175,6 +175,7 @@ class TeamArrangement extends Component
     {
         $this->showTeamData = false; // Hide the team data
         $this->teamPlayers = []; // Reset the team players to clear the generated selections
+        $this->editTeam = null; // Reset the edit team
     }
 
     /**

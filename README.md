@@ -18,4 +18,4 @@
 | Member        | Ömer Ziya Ünlü      | r0983508@student.thomasmore.be | OmerUnlu2005    |
 
 ## Hosting: 
-- [https://myDomain.be](https://myDomain.be)
+- [https://app.ttcwestel.be/](https://app.ttcwestel.be/)
